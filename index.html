@@ -1058,7 +1058,7 @@
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <p class="eyebrow">Monthly Focus / Execution Board</p>
+        <p class="eyebrow">月度核心任务</p>
         <h1>月度任务与计划<br>作战面板</h1>
         <p class="hero-note">把一个月拆成三个冲刺，把每一天落到具体动作。</p>
       </div>
@@ -1087,7 +1087,7 @@
     <section class="workspace" aria-labelledby="phaseTitle">
       <header class="workspace-header">
         <div>
-          <p class="phase-kicker">Current Sprint</p>
+          <p class="phase-kicker">当前冲刺</p>
           <h2 id="phaseTitle"></h2>
           <p class="phase-range-copy" id="phaseRangeCopy"></p>
         </div>
@@ -1160,7 +1160,7 @@
       </footer>
     </section>
 
-    <p class="data-note">任务与勾选状态使用 localStorage 自动保存；语音提醒需保持本页面打开。</p>
+    <p class="data-note">任务与勾选状态使用浏览器本地存储自动保存；语音提醒需保持本页面打开。</p>
   </main>
 
   <dialog id="summaryDialog" aria-labelledby="summaryDialogTitle">
@@ -1199,6 +1199,11 @@
         todo: "未开始",
         doing: "进行中",
         done: "已完成"
+      };
+      const PHASE_NAMES = {
+        1: "第一阶段",
+        2: "第二阶段",
+        3: "第三阶段"
       };
 
       const today = new Date();
@@ -1440,7 +1445,7 @@
           const nameLine = document.createElement("span");
           nameLine.className = "phase-name";
           const name = document.createElement("span");
-          name.textContent = `Phase ${phase}`;
+          name.textContent = PHASE_NAMES[phase];
           nameLine.appendChild(name);
           if (currentMonth && todayPhase === phase) {
             const badge = document.createElement("span");
@@ -1473,7 +1478,7 @@
 
       function renderPhaseHeader() {
         const stats = completionStats(tasksForPhase());
-        phaseTitle.textContent = `Phase ${selectedPhase} · 冲刺任务`;
+        phaseTitle.textContent = `${PHASE_NAMES[selectedPhase]} · 冲刺任务`;
         phaseRangeCopy.textContent = formatPhaseRange(selectedPhase);
         totalMetric.textContent = String(stats.total);
         doneMetric.textContent = String(stats.done);
@@ -1716,7 +1721,7 @@
         const key = `${monthKey()}-P${selectedPhase}`;
         const saved = store.summaries[key];
 
-        summaryDialogTitle.textContent = `Phase ${selectedPhase} 阶段小结`;
+        summaryDialogTitle.textContent = `${PHASE_NAMES[selectedPhase]}小结`;
         summaryDialogSubtitle.textContent = `${monthTitle.textContent} · ${formatPhaseRange(
           selectedPhase
         )}`;
