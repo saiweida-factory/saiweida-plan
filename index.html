@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2447">
+  <title>月度任务与计划作战面板</title>
+  <style>
+    :root {
+      --navy-950: #071a33;
+      --navy-900: #0b2447;
+      --navy-800: #123a66;
+      --blue-600: #1b5da8;
+      --blue-100: #e9f2fc;
+      --ink: #10243e;
+      --muted: #64748b;
+      --line: #d9e2ee;
+      --paper: #ffffff;
+      --canvas: #f3f6fa;
+      --danger: #b42318;
+      --danger-bg: #fff3f0;
+      --success: #176b47;
+      --success-bg: #ecf8f2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 12px 32px rgba(11, 36, 71, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--canvas);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #edf3fa 0, var(--canvas) 340px);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(27, 93, 168, 0.25);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero {
+      color: #fff;
+      background: var(--navy-900);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 38px 0 34px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #a9c8e8;
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-note {
+      max-width: 440px;
+      margin: 14px 0 0;
+      color: #c7d8ea;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .hero-button {
+      min-height: 42px;
+      padding: 9px 15px;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .hero-button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 28px 0 68px;
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .month-title {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .month-title h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      letter-spacing: -0.025em;
+    }
+
+    .month-title p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .month-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-button,
+    .today-button {
+      min-height: 40px;
+      color: var(--navy-900);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-weight: 750;
+    }
+
+    .nav-button {
+      width: 42px;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    .today-button {
+      padding: 8px 13px;
+      font-size: 0.9rem;
+    }
+
+    .nav-button:hover,
+    .today-button:hover {
+      background: var(--blue-100);
+      border-color: #b9cfe6;
+    }
+
+    .phase-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .phase-button {
+      position: relative;
+      min-width: 0;
+      min-height: 112px;
+      padding: 18px;
+      overflow: hidden;
+      color: var(--ink);
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: transform 160ms ease, border-color 160ms ease,
+        box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    .phase-button:hover {
+      transform: translateY(-2px);
+      border-color: #9eb7d3;
+      box-shadow: 0 12px 24px rgba(11, 36, 71, 0.08);
+    }
+
+    .phase-button[aria-selected="true"] {
+      color: #fff;
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      box-shadow: 0 12px 24px rgba(11, 36, 71, 0.2);
+    }
+
+    .phase-button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -52px;
+      width: 130px;
+      height: 130px;
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: 50%;
+    }
+
+    .phase-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .phase-range {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .phase-button[aria-selected="true"] .phase-range {
+      color: #c5d7e9;
+    }
+
+    .phase-count {
+      display: block;
+      margin-top: 10px;
+      color: var(--blue-600);
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .phase-button[aria-selected="true"] .phase-count {
+      color: #d6e7f7;
+    }
+
+    .phase-today {
+      padding: 3px 7px;
+      color: var(--navy-900);
+      background: #dcecff;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .workspace {
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px 28px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .phase-kicker {
+      margin: 0 0 5px;
+      color: var(--blue-600);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .workspace-header h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+
+    .phase-range-copy {
+      margin: 7px 0 0;
+      color: var(--muted);
+    }
+
+    .phase-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .metric {
+      min-width: 78px;
+      padding: 9px 12px;
+      background: #f6f9fc;
+      border: 1px solid #e4ebf3;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .composer {
+      padding: 24px 28px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .composer-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .composer-heading h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .composer-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .task-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 0.8fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .field > label,
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #31445b;
+      font-size: 0.83rem;
+      font-weight: 750;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbd7e5;
+      border-radius: 10px;
+    }
+
+    .field input,
+    .field select {
+      min-height: 46px;
+      padding: 9px 12px;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      padding: 11px 12px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #93a1b2;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .reminder-options {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #31445b;
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-600);
+    }
+
+    .reminder-time {
+      width: 112px;
+      min-height: 40px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbd7e5;
+      border-radius: 9px;
+    }
+
+    .reminder-hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      color: #fff;
+      background: var(--navy-900);
+      border: 1px solid var(--navy-900);
+    }
+
+    .primary-button:hover {
+      background: var(--navy-800);
+    }
+
+    .secondary-button {
+      color: var(--navy-900);
+      background: #fff;
+      border: 1px solid #bfcde0;
+    }
+
+    .secondary-button:hover {
+      background: var(--blue-100);
+      border-color: #9eb7d3;
+    }
+
+    .danger-button {
+      color: var(--danger);
+      background: #fff;
+      border: 1px solid #f0b8b1;
+    }
+
+    .task-list {
+      min-height: 180px;
+      padding: 24px 28px 8px;
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed #c8d5e4;
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 1.06rem;
+    }
+
+    .task-day + .task-day {
+      margin-top: 24px;
+    }
+
+    .day-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      color: var(--navy-900);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .today-badge {
+      padding: 3px 8px;
+      color: var(--blue-600);
+      background: var(--blue-100);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .task-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 14px;
+      padding: 17px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .task-card + .task-card {
+      margin-top: 10px;
+    }
+
+    .task-check {
+      width: 21px;
+      height: 21px;
+      margin: 3px 0 0;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    .task-main {
+      min-width: 0;
+    }
+
+    .task-title-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .task-title {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 15px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .task-description {
+      margin: 10px 0 0;
+      color: #3e5269;
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .urgent-label,
+    .status-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .urgent-label {
+      color: var(--danger);
+      background: #ffe3df;
+    }
+
+    .status-chip[data-status="todo"] {
+      color: #59697c;
+      background: #eef2f6;
+    }
+
+    .status-chip[data-status="doing"] {
+      color: var(--blue-600);
+      background: var(--blue-100);
+    }
+
+    .status-chip[data-status="done"] {
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-select {
+      min-height: 38px;
+      padding: 7px 30px 7px 10px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbd7e5;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .delete-button {
+      min-height: 38px;
+      padding: 6px 9px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .delete-button:hover {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: #f4c8c2;
+    }
+
+    .task-card.is-done {
+      background: #f2f4f7;
+      border-color: #e0e5eb;
+    }
+
+    .task-card.is-done .task-title,
+    .task-card.is-done .task-description,
+    .task-card.is-done .task-meta {
+      color: #8b97a6;
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    .task-card.is-urgent,
+    .task-card.is-overdue {
+      background: var(--danger-bg);
+      border-color: #ef9d93;
+      box-shadow: inset 4px 0 0 var(--danger);
+    }
+
+    .task-card.is-urgent .task-title,
+    .task-card.is-overdue .task-title {
+      color: var(--danger);
+    }
+
+    .task-card.is-urgent {
+      animation: urgent-flash 1.8s ease-in-out infinite;
+    }
+
+    @keyframes urgent-flash {
+      0%,
+      100% {
+        box-shadow: inset 4px 0 0 var(--danger);
+      }
+      50% {
+        box-shadow: inset 7px 0 0 var(--danger), 0 0 0 3px rgba(180, 35, 24, 0.1);
+      }
+    }
+
+    .summary-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 20px 28px 28px;
+      padding: 20px;
+      background: #f6f9fc;
+      border: 1px solid #dce6f1;
+      border-radius: var(--radius-md);
+    }
+
+    .summary-copy h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .summary-copy p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .summary-note {
+      color: var(--blue-600) !important;
+      font-weight: 650;
+    }
+
+    .data-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .data-note::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    dialog {
+      width: min(640px, calc(100% - 32px));
+      padding: 0;
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 90px rgba(4, 19, 38, 0.34);
+    }
+
+    dialog::backdrop {
+      background: rgba(7, 26, 51, 0.68);
+    }
+
+    .dialog-header {
+      padding: 24px 26px 20px;
+      color: #fff;
+      background: var(--navy-900);
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .dialog-header p {
+      margin: 5px 0 0;
+      color: #c4d5e7;
+      font-size: 0.9rem;
+    }
+
+    .dialog-body {
+      padding: 24px 26px 26px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .summary-stat {
+      padding: 14px;
+      background: #f5f8fc;
+      border: 1px solid #e0e8f2;
+      border-radius: 12px;
+    }
+
+    .summary-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .summary-stat strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--navy-900);
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .summary-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .summary-field textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 13px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #bdcad9;
+      border-radius: 11px;
+      resize: vertical;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: min(380px, calc(100% - 40px));
+      padding: 12px 16px;
+      color: #fff;
+      background: var(--navy-950);
+      border-radius: 11px;
+      box-shadow: 0 16px 38px rgba(7, 26, 51, 0.25);
+      font-size: 0.9rem;
+      font-weight: 650;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .task-card {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .task-actions {
+        grid-column: 2;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-inner,
+      main {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .hero-inner {
+        padding: 28px 0 26px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+      }
+
+      main {
+        padding-top: 18px;
+      }
+
+      .month-bar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      .month-title {
+        order: -1;
+      }
+
+      .month-actions {
+        justify-content: space-between;
+      }
+
+      .phase-nav {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .phase-button {
+        min-height: 94px;
+        padding: 15px 17px;
+      }
+
+      .workspace-header {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 21px 18px 18px;
+      }
+
+      .phase-metrics {
+        justify-content: flex-start;
+      }
+
+      .metric {
+        flex: 1 1 0;
+      }
+
+      .composer,
+      .task-list {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .composer-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-wide {
+        grid-column: auto;
+      }
+
+      .form-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .reminder-time {
+        width: 100%;
+      }
+
+      .form-footer .primary-button {
+        width: 100%;
+      }
+
+      .task-card {
+        gap: 11px;
+        padding: 14px;
+      }
+
+      .task-actions {
+        flex-wrap: wrap;
+      }
+
+      .summary-panel {
+        align-items: stretch;
+        flex-direction: column;
+        margin: 18px;
+        padding: 17px;
+      }
+
+      .summary-panel .secondary-button {
+        width: 100%;
+      }
+
+      .summary-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .dialog-header,
+      .dialog-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Monthly Focus / Execution Board</p>
+        <h1>月度任务与计划<br>作战面板</h1>
+        <p class="hero-note">把一个月拆成三个冲刺，把每一天落到具体动作。</p>
+      </div>
+      <div class="hero-actions" aria-label="提醒设置">
+        <button class="hero-button" type="button" id="voiceTestButton">试听中文语音</button>
+        <button class="hero-button" type="button" id="notificationButton">开启系统通知</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="month-bar" aria-label="选择月份">
+      <button class="nav-button" type="button" id="prevMonthButton" aria-label="上个月">‹</button>
+      <div class="month-title">
+        <h2 id="monthTitle"></h2>
+        <p id="monthSubtitle"></p>
+      </div>
+      <div class="month-actions">
+        <button class="today-button" type="button" id="currentMonthButton">回到本月</button>
+        <button class="nav-button" type="button" id="nextMonthButton" aria-label="下个月">›</button>
+      </div>
+    </section>
+
+    <nav class="phase-nav" id="phaseNav" aria-label="月度冲刺阶段"></nav>
+
+    <section class="workspace" aria-labelledby="phaseTitle">
+      <header class="workspace-header">
+        <div>
+          <p class="phase-kicker">Current Sprint</p>
+          <h2 id="phaseTitle"></h2>
+          <p class="phase-range-copy" id="phaseRangeCopy"></p>
+        </div>
+        <div class="phase-metrics" aria-label="阶段任务统计">
+          <div class="metric"><strong id="totalMetric">0</strong><span>全部任务</span></div>
+          <div class="metric"><strong id="doneMetric">0</strong><span>已完成</span></div>
+          <div class="metric"><strong id="rateMetric">0%</strong><span>完成率</span></div>
+        </div>
+      </header>
+
+      <section class="composer" aria-labelledby="composerTitle">
+        <div class="composer-heading">
+          <h3 id="composerTitle">添加每日任务</h3>
+          <p>任务会自动保存到当前浏览器</p>
+        </div>
+        <form class="task-form" id="taskForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="taskName">任务名称</label>
+              <input id="taskName" name="name" type="text" maxlength="80"
+                placeholder="例如：完成月度经营复盘" required autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="taskDate">任务日期</label>
+              <input id="taskDate" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="taskTime">计划完成时间</label>
+              <input id="taskTime" name="time" type="time" required>
+            </div>
+            <div class="field">
+              <label for="taskStatus">当前状态</label>
+              <select id="taskStatus" name="status">
+                <option value="todo">未开始</option>
+                <option value="doing">进行中</option>
+                <option value="done">已完成</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="taskDescription">具体执行描述</label>
+              <textarea id="taskDescription" name="description" maxlength="500"
+                placeholder="写清楚交付结果和下一步动作，例如：整理本周数据，输出一页复盘结论。" required></textarea>
+            </div>
+          </div>
+          <div class="form-footer">
+            <div class="reminder-options">
+              <label class="check-label" for="reminderEnabled">
+                <input id="reminderEnabled" name="reminderEnabled" type="checkbox" checked>
+                到点语音播报
+              </label>
+              <label class="sr-only" for="reminderTime">提醒时间</label>
+              <input class="reminder-time" id="reminderTime" name="reminderTime" type="time"
+                aria-label="提醒时间">
+              <span class="reminder-hint">留空则按计划时间提醒</span>
+            </div>
+            <button class="primary-button" type="submit">添加任务</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="task-list" id="taskList" aria-live="polite"></div>
+
+      <footer class="summary-panel">
+        <div class="summary-copy">
+          <h3>阶段收束</h3>
+          <p>自动汇总完成情况，并记录老板的反思与下阶段调整。</p>
+          <p class="summary-note" id="summaryNote">本阶段尚未生成小结</p>
+        </div>
+        <button class="secondary-button" type="button" id="summaryButton">生成阶段小结</button>
+      </footer>
+    </section>
+
+    <p class="data-note">任务与勾选状态使用 localStorage 自动保存；语音提醒需保持本页面打开。</p>
+  </main>
+
+  <dialog id="summaryDialog" aria-labelledby="summaryDialogTitle">
+    <div class="dialog-header">
+      <h2 id="summaryDialogTitle">生成阶段小结</h2>
+      <p id="summaryDialogSubtitle"></p>
+    </div>
+    <div class="dialog-body">
+      <div class="summary-stats">
+        <div class="summary-stat"><span>总任务</span><strong id="dialogTotal">0</strong></div>
+        <div class="summary-stat"><span>已完成</span><strong id="dialogDone">0</strong></div>
+        <div class="summary-stat"><span>完成率</span><strong id="dialogRate">0%</strong></div>
+      </div>
+      <div class="summary-field">
+        <label for="summaryText">本阶段反思与调整方案</label>
+        <textarea id="summaryText" maxlength="3000"
+          placeholder="例如：本阶段执行节奏前松后紧。下阶段把重要任务前置到每天上午，并在每天 17:30 检查进度。"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" id="cancelSummaryButton">取消</button>
+        <button class="primary-button" type="button" id="saveSummaryButton">保存小结</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORE_KEY = "monthly-battle-board-v1";
+      const URGENT_WINDOW_MS = 30 * 60 * 1000;
+      const REMINDER_GRACE_MS = 10 * 60 * 1000;
+      const STATUS_LABELS = {
+        todo: "未开始",
+        doing: "进行中",
+        done: "已完成"
+      };
+
+      const today = new Date();
+      let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+      let selectedPhase = phaseForDay(today.getDate());
+      let reminderTimer = null;
+      let toastTimer = null;
+      let storageAvailable = true;
+
+      const phaseNav = document.getElementById("phaseNav");
+      const monthTitle = document.getElementById("monthTitle");
+      const monthSubtitle = document.getElementById("monthSubtitle");
+      const phaseTitle = document.getElementById("phaseTitle");
+      const phaseRangeCopy = document.getElementById("phaseRangeCopy");
+      const totalMetric = document.getElementById("totalMetric");
+      const doneMetric = document.getElementById("doneMetric");
+      const rateMetric = document.getElementById("rateMetric");
+      const taskForm = document.getElementById("taskForm");
+      const taskName = document.getElementById("taskName");
+      const taskDate = document.getElementById("taskDate");
+      const taskTime = document.getElementById("taskTime");
+      const taskStatus = document.getElementById("taskStatus");
+      const taskDescription = document.getElementById("taskDescription");
+      const reminderEnabled = document.getElementById("reminderEnabled");
+      const reminderTime = document.getElementById("reminderTime");
+      const taskList = document.getElementById("taskList");
+      const summaryButton = document.getElementById("summaryButton");
+      const summaryNote = document.getElementById("summaryNote");
+      const summaryDialog = document.getElementById("summaryDialog");
+      const summaryDialogTitle = document.getElementById("summaryDialogTitle");
+      const summaryDialogSubtitle = document.getElementById("summaryDialogSubtitle");
+      const dialogTotal = document.getElementById("dialogTotal");
+      const dialogDone = document.getElementById("dialogDone");
+      const dialogRate = document.getElementById("dialogRate");
+      const summaryText = document.getElementById("summaryText");
+      const toast = document.getElementById("toast");
+      const notificationButton = document.getElementById("notificationButton");
+
+      let store = loadStore();
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) {
+            return { tasks: [], summaries: {} };
+          }
+          const parsed = JSON.parse(raw);
+          const tasks = Array.isArray(parsed.tasks)
+            ? parsed.tasks.map(normalizeTask).filter(Boolean)
+            : [];
+          const summaries =
+            parsed.summaries && typeof parsed.summaries === "object"
+              ? parsed.summaries
+              : {};
+          return { tasks, summaries };
+        } catch (error) {
+          storageAvailable = false;
+          console.warn("读取本地任务数据失败：", error);
+          return { tasks: [], summaries: {} };
+        }
+      }
+
+      function normalizeTask(task) {
+        if (!task || typeof task !== "object" || !task.name || !task.date) {
+          return null;
+        }
+        const status = Object.prototype.hasOwnProperty.call(STATUS_LABELS, task.status)
+          ? task.status
+          : "todo";
+        return {
+          id: String(task.id || createId()),
+          date: String(task.date),
+          name: String(task.name).slice(0, 80),
+          time: /^\d{2}:\d{2}$/.test(task.time || "") ? task.time : "09:00",
+          status,
+          statusBeforeDone: task.statusBeforeDone === "doing" ? "doing" : "todo",
+          description: String(task.description || "").slice(0, 500),
+          reminderEnabled: task.reminderEnabled !== false,
+          reminderTime: /^\d{2}:\d{2}$/.test(task.reminderTime || "")
+            ? task.reminderTime
+            : "",
+          createdAt: Number(task.createdAt) || Date.now(),
+          remindedOn: typeof task.remindedOn === "string" ? task.remindedOn : ""
+        };
+      }
+
+      function saveStore(reportError = true) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(store));
+          storageAvailable = true;
+          return true;
+        } catch (error) {
+          storageAvailable = false;
+          console.warn("保存本地任务数据失败：", error);
+          if (reportError) {
+            showToast("本地保存失败，请检查浏览器存储权限或空间。");
+          }
+          return false;
+        }
+      }
+
+      function createId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return `task-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function phaseForDay(day) {
+        if (day <= 10) return 1;
+        if (day <= 20) return 2;
+        return 3;
+      }
+
+      function daysInViewMonth() {
+        return new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+      }
+
+      function phaseRange(phase) {
+        const lastDay = daysInViewMonth();
+        const start = phase === 1 ? 1 : phase === 2 ? 11 : 21;
+        const end = phase === 1 ? 10 : phase === 2 ? 20 : lastDay;
+        return { start, end };
+      }
+
+      function pad(number) {
+        return String(number).padStart(2, "0");
+      }
+
+      function toLocalISO(date) {
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      }
+
+      function monthKey() {
+        return `${viewDate.getFullYear()}-${pad(viewDate.getMonth() + 1)}`;
+      }
+
+      function dateInPhase(dateString, phase) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString);
+        if (!match) return false;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        if (year !== viewDate.getFullYear() || month !== viewDate.getMonth() + 1) {
+          return false;
+        }
+        const { start, end } = phaseRange(phase);
+        return day >= start && day <= end;
+      }
+
+      function dateObject(dateString) {
+        const parts = dateString.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function formatPhaseRange(phase) {
+        const { start, end } = phaseRange(phase);
+        return `${viewDate.getMonth() + 1}月${start}日－${viewDate.getMonth() + 1}月${end}日`;
+      }
+
+      function formatDayHeading(dateString) {
+        const date = dateObject(dateString);
+        const weekday = new Intl.DateTimeFormat("zh-CN", {
+          weekday: "short"
+        }).format(date);
+        return `${date.getMonth() + 1}月${date.getDate()}日 · ${weekday}`;
+      }
+
+      function formatSavedTime(timestamp) {
+        if (!timestamp) return "";
+        return new Intl.DateTimeFormat("zh-CN", {
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(timestamp));
+      }
+
+      function tasksForPhase(phase = selectedPhase) {
+        return store.tasks.filter((task) => dateInPhase(task.date, phase));
+      }
+
+      function sortedTasks(phase) {
+        return [...tasksForPhase(phase)].sort((a, b) => {
+          const dateCompare = a.date.localeCompare(b.date);
+          if (dateCompare !== 0) return dateCompare;
+          const timeCompare = a.time.localeCompare(b.time);
+          if (timeCompare !== 0) return timeCompare;
+          return a.createdAt - b.createdAt;
+        });
+      }
+
+      function completionStats(tasks) {
+        const total = tasks.length;
+        const done = tasks.filter((task) => task.status === "done").length;
+        const rate = total === 0 ? 0 : Math.round((done / total) * 100);
+        return { total, done, rate };
+      }
+
+      function renderAll() {
+        renderMonthHeader();
+        renderPhaseNav();
+        renderPhaseHeader();
+        syncDateInput();
+        renderTasks();
+        renderSummaryNote();
+        updateNotificationButton();
+      }
+
+      function renderMonthHeader() {
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth() + 1;
+        const isCurrentMonth =
+          year === today.getFullYear() && month === today.getMonth() + 1;
+        monthTitle.textContent = `${year} 年 ${month} 月`;
+        monthSubtitle.textContent = isCurrentMonth
+          ? `本月共 ${daysInViewMonth()} 天 · 今天是 ${month}月${today.getDate()}日`
+          : `共 ${daysInViewMonth()} 天 · 历史与未来计划`;
+        document.getElementById("currentMonthButton").disabled = isCurrentMonth;
+      }
+
+      function renderPhaseNav() {
+        phaseNav.replaceChildren();
+        const currentMonth =
+          viewDate.getFullYear() === today.getFullYear() &&
+          viewDate.getMonth() === today.getMonth();
+        const todayPhase = phaseForDay(today.getDate());
+
+        [1, 2, 3].forEach((phase) => {
+          const tasks = tasksForPhase(phase);
+          const stats = completionStats(tasks);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "phase-button";
+          button.setAttribute("aria-selected", String(phase === selectedPhase));
+          button.dataset.phase = String(phase);
+          button.setAttribute("role", "tab");
+
+          const nameLine = document.createElement("span");
+          nameLine.className = "phase-name";
+          const name = document.createElement("span");
+          name.textContent = `Phase ${phase}`;
+          nameLine.appendChild(name);
+          if (currentMonth && todayPhase === phase) {
+            const badge = document.createElement("span");
+            badge.className = "phase-today";
+            badge.textContent = "今日所在";
+            nameLine.appendChild(badge);
+          }
+
+          const range = document.createElement("span");
+          range.className = "phase-range";
+          const { start, end } = phaseRange(phase);
+          range.textContent = `${start}–${end}日`;
+
+          const count = document.createElement("span");
+          count.className = "phase-count";
+          count.textContent = `${stats.total} 个任务 · ${stats.done} 个完成`;
+
+          button.append(nameLine, range, count);
+          button.addEventListener("click", () => {
+            selectedPhase = phase;
+            renderPhaseNav();
+            renderPhaseHeader();
+            syncDateInput(true);
+            renderTasks();
+            renderSummaryNote();
+          });
+          phaseNav.appendChild(button);
+        });
+      }
+
+      function renderPhaseHeader() {
+        const stats = completionStats(tasksForPhase());
+        phaseTitle.textContent = `Phase ${selectedPhase} · 冲刺任务`;
+        phaseRangeCopy.textContent = formatPhaseRange(selectedPhase);
+        totalMetric.textContent = String(stats.total);
+        doneMetric.textContent = String(stats.done);
+        rateMetric.textContent = `${stats.rate}%`;
+      }
+
+      function syncDateInput(force = false) {
+        const { start, end } = phaseRange(selectedPhase);
+        const monthNumber = viewDate.getMonth() + 1;
+        const minDate = `${monthKey()}-${pad(start)}`;
+        const maxDate = `${monthKey()}-${pad(end)}`;
+        taskDate.min = minDate;
+        taskDate.max = maxDate;
+
+        if (
+          force ||
+          !taskDate.value ||
+          taskDate.value < minDate ||
+          taskDate.value > maxDate
+        ) {
+          const currentMonth =
+            viewDate.getFullYear() === today.getFullYear() &&
+            viewDate.getMonth() === today.getMonth();
+          const todayInPhase =
+            currentMonth && phaseForDay(today.getDate()) === selectedPhase;
+          taskDate.value = todayInPhase
+            ? toLocalISO(today)
+            : `${monthKey()}-${pad(start)}`;
+        }
+
+        const useCurrentDate = taskDate.value.startsWith(
+          `${viewDate.getFullYear()}-${pad(monthNumber)}`
+        );
+        taskDate.setAttribute(
+          "aria-label",
+          useCurrentDate
+            ? `任务日期，可选 ${monthNumber}月${start}日至${monthNumber}月${end}日`
+            : "任务日期"
+        );
+      }
+
+      function taskUrgency(task, now = new Date()) {
+        if (task.status === "done" || task.date !== toLocalISO(now)) {
+          return null;
+        }
+        const [hours, minutes] = task.time.split(":").map(Number);
+        const deadline = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+          hours,
+          minutes,
+          0,
+          0
+        );
+        const difference = deadline.getTime() - now.getTime();
+        if (difference < 0) {
+          return { className: "is-overdue", label: "已超时" };
+        }
+        if (difference <= URGENT_WINDOW_MS) {
+          const minutesLeft = Math.max(1, Math.ceil(difference / 60000));
+          return {
+            className: "is-urgent",
+            label: `即将到期 · ${minutesLeft} 分钟`
+          };
+        }
+        return null;
+      }
+
+      function renderTasks() {
+        const tasks = sortedTasks(selectedPhase);
+        taskList.replaceChildren();
+
+        if (tasks.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const content = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = "这个阶段还没有任务";
+          const copy = document.createElement("span");
+          copy.textContent = "从上方添加第一项，把计划变成可以执行的动作。";
+          content.append(title, copy);
+          empty.appendChild(content);
+          taskList.appendChild(empty);
+          return;
+        }
+
+        let currentDate = "";
+        let dayGroup = null;
+        tasks.forEach((task) => {
+          if (task.date !== currentDate) {
+            currentDate = task.date;
+            dayGroup = document.createElement("section");
+            dayGroup.className = "task-day";
+
+            const heading = document.createElement("h3");
+            heading.className = "day-heading";
+            heading.textContent = formatDayHeading(task.date);
+            if (task.date === toLocalISO(new Date())) {
+              const todayBadge = document.createElement("span");
+              todayBadge.className = "today-badge";
+              todayBadge.textContent = "今天";
+              heading.appendChild(todayBadge);
+            }
+
+            dayGroup.appendChild(heading);
+            taskList.appendChild(dayGroup);
+          }
+          dayGroup.appendChild(createTaskCard(task));
+        });
+      }
+
+      function createTaskCard(task) {
+        const card = document.createElement("article");
+        card.className = "task-card";
+        card.dataset.taskId = task.id;
+
+        const urgency = taskUrgency(task);
+        if (urgency) {
+          card.classList.add(urgency.className);
+        }
+        if (task.status === "done") {
+          card.classList.add("is-done");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.className = "task-check";
+        checkbox.type = "checkbox";
+        checkbox.checked = task.status === "done";
+        checkbox.setAttribute("aria-label", `将“${task.name}”标记为已完成`);
+        checkbox.addEventListener("change", () => {
+          setTaskStatus(task, checkbox.checked ? "done" : task.statusBeforeDone || "todo");
+          renderAll();
+          showToast(checkbox.checked ? "任务已完成。" : "任务已恢复。");
+        });
+
+        const main = document.createElement("div");
+        main.className = "task-main";
+
+        const titleLine = document.createElement("div");
+        titleLine.className = "task-title-line";
+        const title = document.createElement("h4");
+        title.className = "task-title";
+        title.textContent = task.name;
+        titleLine.appendChild(title);
+
+        const statusChip = document.createElement("span");
+        statusChip.className = "status-chip";
+        statusChip.dataset.status = task.status;
+        statusChip.textContent = STATUS_LABELS[task.status];
+        titleLine.appendChild(statusChip);
+
+        if (urgency) {
+          const urgent = document.createElement("span");
+          urgent.className = "urgent-label";
+          urgent.textContent = urgency.label;
+          titleLine.appendChild(urgent);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "task-meta";
+        const planTime = document.createElement("span");
+        planTime.textContent = `计划完成 ${task.time}`;
+        meta.appendChild(planTime);
+
+        const reminder = document.createElement("span");
+        if (task.reminderEnabled) {
+          reminder.textContent = `语音提醒 ${task.reminderTime || task.time}`;
+        } else {
+          reminder.textContent = "未开启提醒";
+        }
+        meta.appendChild(reminder);
+
+        const description = document.createElement("p");
+        description.className = "task-description";
+        description.textContent = task.description || "未填写执行描述";
+
+        main.append(titleLine, meta, description);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const statusSelect = document.createElement("select");
+        statusSelect.className = "status-select";
+        statusSelect.setAttribute("aria-label", `“${task.name}”的任务状态`);
+        Object.entries(STATUS_LABELS).forEach(([value, label]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          option.selected = task.status === value;
+          statusSelect.appendChild(option);
+        });
+        statusSelect.addEventListener("change", () => {
+          setTaskStatus(task, statusSelect.value);
+          renderAll();
+          showToast(`状态已更新为：${STATUS_LABELS[task.status]}`);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.type = "button";
+        deleteButton.textContent = "删除";
+        deleteButton.setAttribute("aria-label", `删除任务“${task.name}”`);
+        deleteButton.addEventListener("click", () => {
+          if (!window.confirm(`确定删除“${task.name}”吗？`)) return;
+          store.tasks = store.tasks.filter((item) => item.id !== task.id);
+          saveStore();
+          renderAll();
+          showToast("任务已删除。");
+        });
+
+        actions.append(statusSelect, deleteButton);
+        card.append(checkbox, main, actions);
+        return card;
+      }
+
+      function setTaskStatus(task, status) {
+        if (!Object.prototype.hasOwnProperty.call(STATUS_LABELS, status)) return;
+        if (status === "done" && task.status !== "done") {
+          task.statusBeforeDone = task.status === "doing" ? "doing" : "todo";
+        }
+        task.status = status;
+        saveStore();
+      }
+
+      function renderSummaryNote() {
+        const key = `${monthKey()}-P${selectedPhase}`;
+        const saved = store.summaries[key];
+        if (saved && saved.text) {
+          const savedAt = saved.savedAt ? ` · ${formatSavedTime(saved.savedAt)}` : "";
+          summaryNote.textContent = `已记录 · 完成率 ${saved.rate}%${savedAt}`;
+        } else {
+          summaryNote.textContent = "本阶段尚未生成小结";
+        }
+      }
+
+      function openSummary() {
+        const tasks = tasksForPhase();
+        const stats = completionStats(tasks);
+        const key = `${monthKey()}-P${selectedPhase}`;
+        const saved = store.summaries[key];
+
+        summaryDialogTitle.textContent = `Phase ${selectedPhase} 阶段小结`;
+        summaryDialogSubtitle.textContent = `${monthTitle.textContent} · ${formatPhaseRange(
+          selectedPhase
+        )}`;
+        dialogTotal.textContent = String(stats.total);
+        dialogDone.textContent = String(stats.done);
+        dialogRate.textContent = `${stats.rate}%`;
+        summaryText.value = saved ? saved.text || "" : "";
+        summaryDialog.dataset.summaryKey = key;
+
+        if (typeof summaryDialog.showModal === "function") {
+          summaryDialog.showModal();
+        } else {
+          summaryDialog.setAttribute("open", "");
+        }
+        window.setTimeout(() => summaryText.focus(), 0);
+      }
+
+      function closeSummary() {
+        if (typeof summaryDialog.close === "function") {
+          summaryDialog.close();
+        } else {
+          summaryDialog.removeAttribute("open");
+        }
+      }
+
+      function saveSummary() {
+        const key = summaryDialog.dataset.summaryKey;
+        if (!key) return;
+        const phase = Number(key.slice(-1));
+        const stats = completionStats(tasksForPhase(phase));
+        store.summaries[key] = {
+          text: summaryText.value.trim(),
+          total: stats.total,
+          done: stats.done,
+          rate: stats.rate,
+          savedAt: Date.now()
+        };
+        saveStore();
+        closeSummary();
+        renderSummaryNote();
+        showToast("阶段小结已保存。");
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      function speak(text) {
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          showToast("当前浏览器不支持中文语音合成。");
+          return false;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "zh-CN";
+        utterance.rate = 0.94;
+        utterance.pitch = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const chineseVoice = voices.find((voice) =>
+          /^(zh|cmn)/i.test(voice.lang)
+        );
+        if (chineseVoice) {
+          utterance.voice = chineseVoice;
+        }
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+        return true;
+      }
+
+      function sendSystemNotification(task) {
+        if (
+          !("Notification" in window) ||
+          Notification.permission !== "granted"
+        ) {
+          return;
+        }
+        const body = `老板，该做 ${task.name} 啦，请专注！`;
+        try {
+          const notification = new Notification("任务时间到了", {
+            body,
+            tag: `task-${task.id}-${task.date}`,
+            requireInteraction: false
+          });
+          notification.onclick = () => {
+            window.focus();
+            notification.close();
+          };
+        } catch (error) {
+          console.warn("系统通知发送失败：", error);
+        }
+      }
+
+      function reminderDateTime(task) {
+        const reminder = task.reminderTime || task.time;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(task.date) || !/^\d{2}:\d{2}$/.test(reminder)) {
+          return null;
+        }
+        const [year, month, day] = task.date.split("-").map(Number);
+        const [hours, minutes] = reminder.split(":").map(Number);
+        return new Date(year, month - 1, day, hours, minutes, 0, 0);
+      }
+
+      function checkReminders() {
+        const now = new Date();
+        const todayKey = toLocalISO(now);
+        let changed = false;
+
+        store.tasks.forEach((task) => {
+          if (
+            !task.reminderEnabled ||
+            task.status === "done" ||
+            task.date !== todayKey ||
+            task.remindedOn === todayKey
+          ) {
+            return;
+          }
+
+          const due = reminderDateTime(task);
+          if (!due) return;
+          const lateBy = now.getTime() - due.getTime();
+          if (lateBy < 0 || lateBy > REMINDER_GRACE_MS) return;
+
+          task.remindedOn = todayKey;
+          changed = true;
+          const message = `老板，该做 ${task.name} 啦，请专注！`;
+          speak(message);
+          sendSystemNotification(task);
+          showToast(`提醒：${task.name}`);
+        });
+
+        if (changed) {
+          saveStore(false);
+        }
+      }
+
+      async function enableNotifications() {
+        if (!("Notification" in window)) {
+          showToast("当前浏览器不支持系统通知，请使用语音提醒。");
+          return;
+        }
+        if (Notification.permission === "granted") {
+          showToast("系统通知已开启。");
+          updateNotificationButton();
+          return;
+        }
+        if (Notification.permission === "denied") {
+          showToast("系统通知已被浏览器拦截，请在站点设置中允许。");
+          updateNotificationButton();
+          return;
+        }
+        try {
+          const permission = await Notification.requestPermission();
+          showToast(
+            permission === "granted"
+              ? "系统通知已开启。"
+              : "未获得系统通知权限，语音提醒仍可使用。"
+          );
+        } catch (error) {
+          console.warn("申请通知权限失败：", error);
+          showToast("无法申请系统通知权限，语音提醒仍可使用。");
+        }
+        updateNotificationButton();
+      }
+
+      function updateNotificationButton() {
+        if (!("Notification" in window)) {
+          notificationButton.textContent = "通知不可用";
+          notificationButton.disabled = true;
+          return;
+        }
+        notificationButton.disabled = false;
+        if (Notification.permission === "granted") {
+          notificationButton.textContent = "系统通知已开启";
+        } else if (Notification.permission === "denied") {
+          notificationButton.textContent = "系统通知被拦截";
+        } else {
+          notificationButton.textContent = "开启系统通知";
+        }
+      }
+
+      taskForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = taskName.value.trim();
+        const description = taskDescription.value.trim();
+        const date = taskDate.value;
+
+        if (!name || !description) {
+          showToast("请填写任务名称和具体执行描述。");
+          return;
+        }
+        if (!dateInPhase(date, selectedPhase)) {
+          showToast("任务日期必须位于当前所选阶段内。");
+          syncDateInput(true);
+          return;
+        }
+
+        const task = {
+          id: createId(),
+          date,
+          name,
+          time: taskTime.value,
+          status: taskStatus.value,
+          statusBeforeDone: taskStatus.value === "doing" ? "doing" : "todo",
+          description,
+          reminderEnabled: reminderEnabled.checked,
+          reminderTime: reminderTime.value,
+          createdAt: Date.now(),
+          remindedOn: ""
+        };
+
+        store.tasks.push(task);
+        const saved = saveStore();
+        taskForm.reset();
+        reminderEnabled.checked = true;
+        reminderTime.disabled = false;
+        taskStatus.value = "todo";
+        syncDateInput(true);
+        renderAll();
+        showToast(
+          saved
+            ? "任务已添加并保存。"
+            : "任务已添加，但本地保存失败。"
+        );
+        taskName.focus();
+        window.setTimeout(checkReminders, 800);
+      });
+
+      reminderEnabled.addEventListener("change", () => {
+        reminderTime.disabled = !reminderEnabled.checked;
+      });
+
+      document.getElementById("prevMonthButton").addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        selectedPhase = 1;
+        renderAll();
+      });
+
+      document.getElementById("nextMonthButton").addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        selectedPhase = 1;
+        renderAll();
+      });
+
+      document.getElementById("currentMonthButton").addEventListener("click", () => {
+        const now = new Date();
+        viewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        selectedPhase = phaseForDay(now.getDate());
+        renderAll();
+      });
+
+      summaryButton.addEventListener("click", openSummary);
+      document.getElementById("cancelSummaryButton").addEventListener("click", closeSummary);
+      document.getElementById("saveSummaryButton").addEventListener("click", saveSummary);
+      document.getElementById("voiceTestButton").addEventListener("click", () => {
+        if (speak("老板，中文语音提醒已准备好。")) {
+          showToast("已播放语音试听。");
+        }
+      });
+      notificationButton.addEventListener("click", enableNotifications);
+
+      summaryDialog.addEventListener("click", (event) => {
+        if (event.target !== summaryDialog) return;
+        const rect = summaryDialog.getBoundingClientRect();
+        const inside =
+          event.clientX >= rect.left &&
+          event.clientX <= rect.right &&
+          event.clientY >= rect.top &&
+          event.clientY <= rect.bottom;
+        if (!inside) closeSummary();
+      });
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkReminders();
+      });
+
+      reminderTimer = window.setInterval(() => {
+        checkReminders();
+        renderTasks();
+      }, 30000);
+
+      renderAll();
+      checkReminders();
+      window.addEventListener("beforeunload", () => {
+        window.clearInterval(reminderTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
