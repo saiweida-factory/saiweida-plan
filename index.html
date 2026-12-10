@@ -21,6 +21,7 @@
       --danger-bg: #fff3f0;
       --success: #176b47;
       --success-bg: #ecf8f2;
+      --highlight: #f2c14e;
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow: 0 12px 32px rgba(11, 36, 71, 0.08);
@@ -81,6 +82,196 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+
+    .page-content.is-hidden {
+      display: none;
+    }
+
+    .password-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      overflow-y: auto;
+      color: #fff;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(242, 193, 78, 0.18), transparent 27%),
+        linear-gradient(145deg, #071a33 0%, #0b2447 58%, #123a66 100%);
+    }
+
+    .password-gate[hidden] {
+      display: none;
+    }
+
+    .password-card {
+      width: min(430px, 100%);
+      padding: clamp(26px, 5vw, 40px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(14px);
+    }
+
+    .password-kicker {
+      margin: 0 0 8px;
+      color: var(--highlight);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+    }
+
+    .password-card h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .password-copy {
+      margin: 12px 0 24px;
+      color: #c7d8ea;
+    }
+
+    .password-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .password-label {
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .password-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 15px;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .password-input:focus {
+      border-color: var(--highlight);
+      outline: none;
+    }
+
+    .password-submit {
+      min-height: 50px;
+      color: var(--navy-950);
+      background: var(--highlight);
+      border: 1px solid #ffda78;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .password-submit:hover {
+      background: #ffd46a;
+    }
+
+    .password-error {
+      min-height: 1.5em;
+      margin: 0;
+      color: #ffb4ab;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .outline-banner {
+      position: relative;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(242, 193, 78, 0.2), transparent 28%),
+        linear-gradient(135deg, #071a33 0%, #123a66 58%, #1b5da8 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 36px rgba(7, 26, 51, 0.22);
+    }
+
+    .outline-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: var(--highlight);
+    }
+
+    .outline-banner-inner {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 22px 0 24px;
+    }
+
+    .outline-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .outline-heading span {
+      color: var(--highlight);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .outline-heading h2 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      letter-spacing: -0.02em;
+    }
+
+    .outline-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .outline-input {
+      width: 100%;
+      min-height: 94px;
+      padding: 17px 20px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      font: inherit;
+      font-size: clamp(1.28rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      resize: vertical;
+    }
+
+    .outline-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .outline-save {
+      min-width: 138px;
+      padding: 14px 20px;
+      color: var(--navy-950);
+      background: var(--highlight);
+      border: 1px solid #ffda78;
+      border-radius: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(7, 26, 51, 0.2);
+    }
+
+    .outline-save:hover {
+      background: #ffd46a;
+      border-color: #ffe19a;
     }
 
     .hero {
@@ -638,6 +829,67 @@
       white-space: pre-wrap;
     }
 
+    .progress-note {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 10px;
+      align-items: end;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid #e5ebf2;
+    }
+
+    .progress-note label,
+    .progress-note-status {
+      grid-column: 1 / -1;
+    }
+
+    .progress-note label {
+      color: #31445b;
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .progress-note-input {
+      width: 100%;
+      min-height: 70px;
+      padding: 9px 11px;
+      color: var(--ink);
+      background: #fbfcfe;
+      border: 1px solid #cbd7e5;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .progress-note-input::placeholder {
+      color: #93a1b2;
+    }
+
+    .progress-note-button {
+      min-height: 40px;
+      padding: 8px 14px;
+      color: var(--navy-900);
+      background: var(--blue-100);
+      border: 1px solid #b7cce3;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .progress-note-button:hover {
+      background: #dcebfa;
+      border-color: #92b2d3;
+    }
+
+    .progress-note-status {
+      min-height: 1.2em;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
     .urgent-label,
     .status-chip {
       padding: 3px 8px;
@@ -877,7 +1129,7 @@
     .toast {
       position: fixed;
       right: 20px;
-      bottom: 20px;
+      bottom: 88px;
       z-index: 50;
       max-width: min(380px, calc(100% - 40px));
       padding: 12px 16px;
@@ -896,6 +1148,40 @@
     .toast.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      color: #fff;
+      background: var(--navy-900);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+      box-shadow: 0 12px 28px rgba(7, 26, 51, 0.3);
+      font-size: 1.45rem;
+      line-height: 1;
+      transition:
+        transform 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .music-toggle:hover {
+      transform: translateY(-2px);
+      background: var(--navy-800);
+      box-shadow: 0 16px 32px rgba(7, 26, 51, 0.36);
+    }
+
+    .music-toggle.is-playing {
+      background: var(--blue-600);
+      border-color: #b9dcff;
     }
 
     @media (max-width: 900px) {
@@ -930,6 +1216,31 @@
 
       .hero-inner {
         padding: 28px 0 26px;
+      }
+
+      .outline-banner-inner {
+        padding: 18px 0 20px;
+      }
+
+      .outline-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .outline-form {
+        grid-template-columns: 1fr;
+      }
+
+      .outline-input {
+        min-height: 104px;
+        padding: 15px 16px;
+        font-size: clamp(1.18rem, 5.5vw, 1.5rem);
+      }
+
+      .outline-save {
+        min-height: 48px;
+        width: 100%;
       }
 
       .hero h1 {
@@ -1020,6 +1331,14 @@
         flex-wrap: wrap;
       }
 
+      .progress-note {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-note-button {
+        width: 100%;
+      }
+
       .summary-panel {
         align-items: stretch;
         flex-direction: column;
@@ -1055,6 +1374,39 @@
   </style>
 </head>
 <body>
+  <section class="password-gate" id="passwordGate" role="dialog"
+    aria-modal="true" aria-labelledby="passwordTitle">
+    <div class="password-card">
+      <p class="password-kicker">PRIVATE WORKSPACE</p>
+      <h1 id="passwordTitle">请输入访问密码</h1>
+      <p class="password-copy">验证通过后即可进入月度任务面板。</p>
+      <form class="password-form" id="passwordForm">
+        <label class="password-label" for="passwordInput">访问密码</label>
+        <input class="password-input" id="passwordInput" type="password"
+          inputmode="numeric" autocomplete="current-password" maxlength="12"
+          aria-describedby="passwordError">
+        <button class="password-submit" type="submit">进入网页</button>
+        <p class="password-error" id="passwordError" role="alert" aria-live="assertive"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="page-content is-hidden" id="pageContent" aria-hidden="true">
+  <section class="outline-banner" aria-labelledby="outlineTitle">
+    <div class="outline-banner-inner">
+      <div class="outline-heading">
+        <span>MONTHLY FOCUS</span>
+        <h2 id="outlineTitle">本月作战大纲</h2>
+      </div>
+      <form class="outline-form" id="outlineForm">
+        <label class="sr-only" for="outlineInput">本月核心目标</label>
+        <textarea class="outline-input" id="outlineInput" maxlength="2000"
+          rows="2">本月核心目标：xxxx</textarea>
+        <button class="outline-save" type="submit">保存大纲</button>
+      </form>
+    </div>
+  </section>
+
   <header class="hero">
     <div class="hero-inner">
       <div>
@@ -1160,7 +1512,7 @@
       </footer>
     </section>
 
-    <p class="data-note">任务与勾选状态使用浏览器本地存储自动保存；语音提醒需保持本页面打开。</p>
+    <p class="data-note">任务、勾选状态与进度备注使用浏览器本地存储保存；语音提醒需保持本页面打开。</p>
   </main>
 
   <dialog id="summaryDialog" aria-labelledby="summaryDialogTitle">
@@ -1187,12 +1539,22 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="backgroundMusic" src="./bgm.mp3"
+    loop muted preload="none"></audio>
+  <button class="music-toggle" id="musicToggle" type="button"
+    aria-label="播放背景音乐" aria-pressed="false" title="播放背景音乐">
+    <span aria-hidden="true">🔇</span>
+  </button>
+  </div>
 
   <script>
     (() => {
       "use strict";
 
       const STORE_KEY = "monthly-battle-board-v1";
+      const OUTLINE_STORE_KEY = "monthly-battle-board-outline-v1";
+      const DEFAULT_OUTLINE = "本月核心目标：xxxx";
+      const PAGE_PASSWORD = "712518";
       const URGENT_WINDOW_MS = 30 * 60 * 1000;
       const REMINDER_GRACE_MS = 10 * 60 * 1000;
       const STATUS_LABELS = {
@@ -1212,6 +1574,7 @@
       let reminderTimer = null;
       let toastTimer = null;
       let storageAvailable = true;
+      const progressNoteDrafts = new Map();
 
       const phaseNav = document.getElementById("phaseNav");
       const monthTitle = document.getElementById("monthTitle");
@@ -1241,8 +1604,46 @@
       const summaryText = document.getElementById("summaryText");
       const toast = document.getElementById("toast");
       const notificationButton = document.getElementById("notificationButton");
+      const outlineForm = document.getElementById("outlineForm");
+      const outlineInput = document.getElementById("outlineInput");
+      const pageContent = document.getElementById("pageContent");
+      const passwordGate = document.getElementById("passwordGate");
+      const passwordForm = document.getElementById("passwordForm");
+      const passwordInput = document.getElementById("passwordInput");
+      const passwordError = document.getElementById("passwordError");
+      const backgroundMusic = document.getElementById("backgroundMusic");
+      const musicToggle = document.getElementById("musicToggle");
 
       let store = loadStore();
+
+      function initializePasswordGate() {
+        passwordInput.focus();
+        passwordForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (passwordInput.value !== PAGE_PASSWORD) {
+            passwordError.textContent = "密码错误，请重新输入。";
+            passwordInput.select();
+            return;
+          }
+
+          passwordError.textContent = "";
+          passwordInput.value = "";
+          passwordGate.hidden = true;
+          pageContent.classList.remove("is-hidden");
+          pageContent.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      function loadOutline() {
+        try {
+          const savedOutline = localStorage.getItem(OUTLINE_STORE_KEY);
+          outlineInput.value =
+            savedOutline === null ? DEFAULT_OUTLINE : savedOutline;
+        } catch (error) {
+          console.warn("读取本月大纲失败：", error);
+          outlineInput.value = DEFAULT_OUTLINE;
+        }
+      }
 
       function loadStore() {
         try {
@@ -1281,6 +1682,7 @@
           status,
           statusBeforeDone: task.statusBeforeDone === "doing" ? "doing" : "todo",
           description: String(task.description || "").slice(0, 500),
+          progressNote: String(task.progressNote || "").slice(0, 1000),
           reminderEnabled: task.reminderEnabled !== false,
           reminderTime: /^\d{2}:\d{2}$/.test(task.reminderTime || "")
             ? task.reminderTime
@@ -1302,6 +1704,16 @@
             showToast("本地保存失败，请检查浏览器存储权限或空间。");
           }
           return false;
+        }
+      }
+
+      function saveOutline() {
+        try {
+          localStorage.setItem(OUTLINE_STORE_KEY, outlineInput.value);
+          showToast("本月大纲已保存。");
+        } catch (error) {
+          console.warn("保存本月大纲失败：", error);
+          showToast("大纲保存失败，请检查浏览器存储权限或空间。");
         }
       }
 
@@ -1656,7 +2068,69 @@
         description.className = "task-description";
         description.textContent = task.description || "未填写执行描述";
 
-        main.append(titleLine, meta, description);
+        const progressNote = document.createElement("div");
+        progressNote.className = "progress-note";
+
+        const progressLabel = document.createElement("label");
+        progressLabel.htmlFor = `progress-note-${task.id}`;
+        progressLabel.textContent = "进度备注";
+
+        const progressInput = document.createElement("textarea");
+        progressInput.className = "progress-note-input";
+        progressInput.id = `progress-note-${task.id}`;
+        progressInput.maxLength = 1000;
+        progressInput.rows = 3;
+        progressInput.placeholder = "记录当前进展、阻塞点或下一步安排…";
+        progressInput.value = progressNoteDrafts.has(task.id)
+          ? progressNoteDrafts.get(task.id)
+          : task.progressNote;
+
+        const progressButton = document.createElement("button");
+        progressButton.className = "progress-note-button";
+        progressButton.type = "button";
+        progressButton.textContent = "保存备注";
+        progressButton.setAttribute("aria-label", `保存“${task.name}”的进度备注`);
+
+        const progressStatus = document.createElement("span");
+        progressStatus.className = "progress-note-status";
+        progressStatus.setAttribute("role", "status");
+        progressStatus.setAttribute("aria-live", "polite");
+
+        function updateProgressStatus() {
+          const draft = progressInput.value.trim();
+          if (draft === task.progressNote) {
+            progressStatus.textContent = task.progressNote
+              ? "备注已保存在当前任务中"
+              : "尚未填写进度备注";
+          } else {
+            progressStatus.textContent = "有未保存修改";
+          }
+        }
+
+        progressInput.addEventListener("input", () => {
+          progressNoteDrafts.set(task.id, progressInput.value);
+          updateProgressStatus();
+        });
+
+        progressButton.addEventListener("click", () => {
+          const nextNote = progressInput.value.trim();
+          const previousNote = task.progressNote;
+          task.progressNote = nextNote;
+          if (saveStore()) {
+            progressNoteDrafts.delete(task.id);
+            progressInput.value = nextNote;
+            updateProgressStatus();
+            showToast(nextNote ? "进度备注已保存。" : "进度备注已清空。");
+          } else {
+            task.progressNote = previousNote;
+            updateProgressStatus();
+          }
+        });
+
+        progressNote.append(progressLabel, progressInput, progressButton, progressStatus);
+        updateProgressStatus();
+
+        main.append(titleLine, meta, description, progressNote);
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
@@ -1697,11 +2171,15 @@
 
       function setTaskStatus(task, status) {
         if (!Object.prototype.hasOwnProperty.call(STATUS_LABELS, status)) return;
+        const wasDone = task.status === "done";
         if (status === "done" && task.status !== "done") {
           task.statusBeforeDone = task.status === "doing" ? "doing" : "todo";
         }
         task.status = status;
         saveStore();
+        if (status === "done" && !wasDone) {
+          speak(`老板，${task.name}完成啦，真棒！`);
+        }
       }
 
       function renderSummaryNote() {
@@ -1782,8 +2260,8 @@
 
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "zh-CN";
-        utterance.rate = 0.94;
-        utterance.pitch = 1;
+        utterance.rate = 1.1;
+        utterance.pitch = 1.5;
         const voices = window.speechSynthesis.getVoices();
         const chineseVoice = voices.find((voice) =>
           /^(zh|cmn)/i.test(voice.lang)
@@ -1794,6 +2272,36 @@
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(utterance);
         return true;
+      }
+
+      function updateMusicToggle() {
+        const isPlaying = !backgroundMusic.paused;
+        const label = isPlaying ? "暂停背景音乐" : "播放背景音乐";
+        musicToggle.querySelector("span").textContent = isPlaying ? "🔊" : "🔇";
+        musicToggle.setAttribute("aria-label", label);
+        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+        musicToggle.setAttribute("title", label);
+        musicToggle.classList.toggle("is-playing", isPlaying);
+      }
+
+      async function toggleBackgroundMusic() {
+        if (backgroundMusic.paused) {
+          backgroundMusic.muted = false;
+          try {
+            await backgroundMusic.play();
+            updateMusicToggle();
+          } catch (error) {
+            console.warn("背景音乐播放失败：", error);
+            backgroundMusic.muted = true;
+            updateMusicToggle();
+            showToast("背景音乐播放失败，请确认 bgm.mp3 与页面位于同一目录。");
+          }
+          return;
+        }
+
+        backgroundMusic.pause();
+        backgroundMusic.muted = true;
+        updateMusicToggle();
       }
 
       function sendSystemNotification(task) {
@@ -1931,6 +2439,7 @@
           status: taskStatus.value,
           statusBeforeDone: taskStatus.value === "doing" ? "doing" : "todo",
           description,
+          progressNote: "",
           reminderEnabled: reminderEnabled.checked,
           reminderTime: reminderTime.value,
           createdAt: Date.now(),
@@ -1952,6 +2461,11 @@
         );
         taskName.focus();
         window.setTimeout(checkReminders, 800);
+      });
+
+      outlineForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        saveOutline();
       });
 
       reminderEnabled.addEventListener("change", () => {
@@ -2005,15 +2519,25 @@
         };
       }
 
+      backgroundMusic.loop = true;
+      backgroundMusic.addEventListener("play", updateMusicToggle);
+      backgroundMusic.addEventListener("pause", updateMusicToggle);
+      musicToggle.addEventListener("click", toggleBackgroundMusic);
+      updateMusicToggle();
+
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) checkReminders();
       });
 
       reminderTimer = window.setInterval(() => {
         checkReminders();
-        renderTasks();
+        if (!document.activeElement?.matches(".progress-note-input")) {
+          renderTasks();
+        }
       }, 30000);
 
+      initializePasswordGate();
+      loadOutline();
       renderAll();
       checkReminders();
       window.addEventListener("beforeunload", () => {
