@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">人生编辑器</title>
+  <desc id="desc">黑金圆角底上的打开书本、向上笔尖与星轨</desc>
+  <defs>
+    <linearGradient id="bg" x1="68" y1="48" x2="446" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2114"/>
+      <stop offset=".48" stop-color="#120E08"/>
+      <stop offset="1" stop-color="#080604"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="134" y1="366" x2="382" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8C5E1E"/>
+      <stop offset=".48" stop-color="#C9963A"/>
+      <stop offset=".77" stop-color="#F6D47A"/>
+      <stop offset="1" stop-color="#FFD86B"/>
+    </linearGradient>
+    <linearGradient id="page" x1="104" y1="288" x2="402" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF7E6"/>
+      <stop offset=".55" stop-color="#F6D47A"/>
+      <stop offset="1" stop-color="#C9963A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(360 130) rotate(132) scale(230)">
+      <stop stop-color="#FFD86B" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#FFD86B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="106" fill="none" stroke="#F6D47A" stroke-opacity=".32" stroke-width="4"/>
+  <circle cx="356" cy="134" r="190" fill="url(#glow)"/>
+  <path d="M92 342c63-32 120-23 164 26 44-49 101-58 164-26v79c-63-27-117-19-164 25-47-44-101-52-164-25z" fill="url(#page)"/>
+  <path d="M256 367v80" stroke="#5C3D12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M121 361c51-20 91-12 135 25 44-37 84-45 135-25" fill="none" stroke="#9B6C25" stroke-width="4" opacity=".65"/>
+  <path d="M121 379c51-20 91-12 135 25 44-37 84-45 135-25" fill="none" stroke="#9B6C25" stroke-width="4" opacity=".5"/>
+  <g filter="url(#soft)" opacity=".54">
+    <path d="M195 314L349 112l18 14-112 235z" fill="#F6D47A"/>
+  </g>
+  <path d="M196 315L350 112l19 14-116 232-55 31 8-62z" fill="url(#gold)"/>
+  <path d="M196 315l57 43 9-59z" fill="#2B1D0B" opacity=".82"/>
+  <path d="M225 350l-2-24" stroke="#FFF7E6" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M113 249l11 23 25 4-19 17 5 25-22-12-22 12 5-25-19-17 25-4z" fill="#F6D47A"/>
+  <circle cx="377" cy="207" r="9" fill="#FFD86B"/>
+  <path d="M361 162l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z" fill="#FFF7E6" opacity=".88"/>
+  <path d="M119 137c54 7 92 35 114 84" fill="none" stroke="#F6D47A" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 18" opacity=".62"/>
+</svg>
