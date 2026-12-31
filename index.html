@@ -6,7 +6,7 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E0B07">
   <meta name="description" content="把日子过成作品。人生编辑器，记录目标、月度计划与年度成长。">
-  <meta name="app-version" content="v1.0.1">
+  <meta name="app-version" content="v1.0.2-t1a">
   <meta name="application-name" content="人生编辑器">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2859,6 +2859,311 @@
         height: 82px;
       }
     }
+
+    /* T1a: onboarding, daily grid, update banner */
+    .home-quote-card[hidden],
+    .update-banner[hidden] {
+      display: none !important;
+    }
+
+    .update-banner {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 50%;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(520px, calc(100vw - 24px));
+      padding: 10px 12px 10px 16px;
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border: 1px solid rgba(255, 241, 195, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38);
+      font-size: 0.86rem;
+      font-weight: 800;
+      transform: translateX(-50%);
+    }
+
+    .update-banner span {
+      flex: 1 1 auto;
+    }
+
+    .update-banner button {
+      min-height: 36px;
+      padding: 0 12px;
+      color: #1a1207;
+      background: rgba(255, 247, 230, 0.86);
+      border: 1px solid rgba(26, 18, 7, 0.16);
+      border-radius: 10px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .onboarding-dialog .layer-surface {
+      background:
+        radial-gradient(circle at 88% 0, rgba(246, 212, 122, 0.14),
+          transparent 22rem),
+        #14100a;
+    }
+
+    .onboarding-dialog .scroll-area {
+      padding: 28px 22px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .onboarding-body {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      color: var(--ink);
+    }
+
+    .onboarding-step-meta {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .onboarding-title {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    .onboarding-copy {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .onboarding-template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .onboarding-template {
+      min-height: 112px;
+      padding: 14px;
+      color: var(--ink);
+      text-align: left;
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .onboarding-template.is-selected {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(246, 212, 122, 0.18);
+    }
+
+    .onboarding-template strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .onboarding-template span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .onboarding-field {
+      margin-top: 16px;
+    }
+
+    .onboarding-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .onboarding-field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #0f0c08;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    .onboarding-error {
+      min-height: 1.4em;
+      margin: 10px 0 0;
+      color: var(--danger);
+      font-size: 0.84rem;
+    }
+
+    .onboarding-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .onboarding-preview {
+      margin: 18px 0 0;
+      padding: 18px;
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .onboarding-preview strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+    }
+
+    .onboarding-preview p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .daily-grid-section {
+      margin-bottom: 18px;
+      padding: 16px;
+      color: var(--ink);
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .daily-grid-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .daily-grid-kicker {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .daily-grid-title {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .daily-grid-streak {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 850;
+    }
+
+    .daily-grid-range {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .daily-grid-cells {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .daily-grid-cell {
+      display: flex;
+      min-height: 56px;
+      padding: 6px 2px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--muted);
+      background: #0f0c08;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    .daily-grid-cell.is-today {
+      color: var(--ink);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(246, 212, 122, 0.16);
+    }
+
+    .daily-grid-cell.is-done {
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-color: rgba(255, 241, 195, 0.5);
+    }
+
+    .daily-grid-cell.is-future,
+    .daily-grid-cell:disabled {
+      cursor: not-allowed;
+      opacity: 0.35;
+    }
+
+    .daily-grid-cell .grid-day {
+      font-size: 0.95rem;
+      font-weight: 850;
+    }
+
+    .daily-grid-cell .grid-mark {
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .daily-grid-quote {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: rgba(246, 212, 122, 0.06);
+      border-left: 2px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .daily-grid-hint {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .security-check {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .security-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+    }
+
+    @media (max-width: 420px) {
+      .onboarding-template-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2878,7 +3183,7 @@
             <span>LIFE EDITOR</span>
           </div>
         </div>
-        <span class="app-version" data-app-version>v1.0.1</span>
+        <span class="app-version" data-app-version>v1.0.2-t1a</span>
       </div>
       <p class="password-kicker">PRIVATE WORKSPACE / LIFE EDITOR</p>
       <p class="lock-date" id="lockDate">正在读取今日日期</p>
@@ -2921,6 +3226,11 @@
   </section>
 
   <div class="app-shell" id="appShell" hidden aria-hidden="true">
+    <div class="update-banner" id="updateBanner" role="status"
+      aria-live="polite" hidden>
+      <span>发现新版本，更新后会刷新页面</span>
+      <button id="updateNowButton" type="button">点击更新</button>
+    </div>
     <div class="home-view" id="homeView">
       <header class="brand-rail">
         <div class="brand-lockup">
@@ -2941,7 +3251,8 @@
         </button>
       </header>
 
-      <section class="home-quote-card" aria-label="每日励志语录">
+      <section class="home-quote-card" id="homeQuoteCard"
+        aria-label="每日励志语录">
         <blockquote class="daily-quote" id="dailyQuote">
           把日子过成作品，而不是流水账。
         </blockquote>
@@ -3140,6 +3451,12 @@
               <option value="0">不自动锁定</option>
             </select>
           </div>
+          <div class="field">
+            <label class="security-check" for="showDailyQuoteInput">
+              <input id="showDailyQuoteInput" type="checkbox" checked>
+              显示今日一句
+            </label>
+          </div>
           <p class="security-note">
             忘记私人密钥时，只能清除本机数据后重新设置；清除前请先回到
             “总任务 → 本机与数据”导出 JSON 备份。
@@ -3147,7 +3464,7 @@
           <p class="field-hint" id="securityStatus" role="status"
             aria-live="polite"></p>
           <p class="field-hint">
-            人生编辑器 <span data-app-version>v1.0.1</span>
+            人生编辑器 <span data-app-version>v1.0.2-t1a</span>
           </p>
           <div class="security-actions">
             <button class="button" id="manualLockButton" type="button">
@@ -3160,6 +3477,15 @@
     </div>
   </dialog>
 
+  <dialog class="layer-dialog full-dialog onboarding-dialog"
+    id="onboardingDialog" aria-labelledby="onboardingTitle">
+    <div class="layer-surface">
+      <div class="scroll-area">
+        <div class="onboarding-body" id="onboardingBody"></div>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="backgroundMusic" src="./bgm.mp3" loop preload="none"></audio>
 
@@ -3167,7 +3493,7 @@
     (() => {
       "use strict";
 
-      const APP_VERSION = "v1.0.1";
+      const APP_VERSION = "v1.0.2-t1a";
       const DEFAULT_PASSWORD = "712518";
       const SCHEMA_VERSION = 2;
       const LEGACY_TASK_KEY = "monthly-battle-board-v1";
@@ -3177,6 +3503,8 @@
       const MONTH_PREFIX = "monthly-plan-board-v2-month:";
       const ANNUAL_PREFIX = "life-editor-annual-v1:";
       const SECURITY_KEY = "life-editor-security-v1";
+      const ONBOARDING_KEY = "life-editor-onboarding-v1";
+      const DAILY_GRID_KEY = "life-editor-daily-grid-v1";
       const HISTORY_LAYER_KEY = "planBoardLayer";
       const REMINDER_WINDOW_MS = 10 * 60 * 1000;
       const DAILY_QUOTES = [
@@ -3556,6 +3884,29 @@
         2: "第二阶段",
         3: "第三阶段"
       };
+      const ONBOARDING_TEMPLATES = [
+        {
+          id: "reading",
+          keyword: "阅读",
+          title: "阅读",
+          goal: "今年读完 12 本书",
+          description: "每天留一点时间给阅读"
+        },
+        {
+          id: "movement",
+          keyword: "运动",
+          title: "运动",
+          goal: "今年累计运动 100 次",
+          description: "先完成今天这一格"
+        },
+        {
+          id: "learning",
+          keyword: "学习",
+          title: "学习",
+          goal: "今年完成一门课程的完整学习",
+          description: "把大目标放进 10 天节奏"
+        }
+      ];
 
       const dom = {
         passwordGate: document.getElementById("passwordGate"),
@@ -3582,6 +3933,7 @@
         currentMonthLabel: document.getElementById("currentMonthLabel"),
         annualTasksButton: document.getElementById("annualTasksButton"),
         securityOpenButton: document.getElementById("securityOpenButton"),
+        homeQuoteCard: document.getElementById("homeQuoteCard"),
         monthBackButton: document.getElementById("monthBackButton"),
         monthTitle: document.getElementById("monthTitle"),
         prevMonthButton: document.getElementById("prevMonthButton"),
@@ -3625,7 +3977,12 @@
         confirmPasswordInput: document.getElementById("confirmPasswordInput"),
         autoLockSelect: document.getElementById("autoLockSelect"),
         securityStatus: document.getElementById("securityStatus"),
+        showDailyQuoteInput: document.getElementById("showDailyQuoteInput"),
         manualLockButton: document.getElementById("manualLockButton"),
+        onboardingDialog: document.getElementById("onboardingDialog"),
+        onboardingBody: document.getElementById("onboardingBody"),
+        updateBanner: document.getElementById("updateBanner"),
+        updateNowButton: document.getElementById("updateNowButton"),
         audioDock: document.getElementById("audioDock"),
         audioRevealButton: document.getElementById("audioRevealButton"),
         audioPanel: document.getElementById("audioPanel"),
@@ -3648,8 +4005,23 @@
         passwordHash: "",
         hasPassword: false,
         usesLegacyDefault: false,
+        needsKeyUpgrade: false,
         autoLockMinutes: 15
       };
+      let dailyGrid = {
+        version: 1,
+        days: {}
+      };
+      let onboardingState = {
+        step: 1,
+        templateId: "",
+        keyword: "",
+        goal: ""
+      };
+      let pendingDailyAfterOnboarding = false;
+      let updateWorker = null;
+      let reloadingForUpdate = false;
+      let updateRegistration = null;
 
       const state = {
         todayKey: localDateKey(new Date()),
@@ -3663,7 +4035,8 @@
         annualAdding: false,
         settings: {
           muted: false,
-          audioDockCollapsed: true
+          audioDockCollapsed: true,
+          showDailyQuote: true
         },
         remindedThisSession: new Set(),
         drawer: {
@@ -3817,6 +4190,375 @@
         return `${month}月${range.start}日—${month}月${range.end}日`;
       }
 
+      /* T1a: daily grid */
+      function normalizeDailyGrid(raw) {
+        const days = {};
+        if (raw && raw.days && typeof raw.days === "object") {
+          Object.entries(raw.days).forEach(([dateKey, value]) => {
+            if (!validDateKey(dateKey)) return;
+            if (value === true || (value && value.done === true)) {
+              days[dateKey] = {
+                done: true,
+                completedAt: Number(value && value.completedAt) || 0,
+                makeup: Boolean(value && value.makeup),
+                updatedAt: Number(value && value.updatedAt) || 0
+              };
+            }
+          });
+        }
+        return { version: 1, days };
+      }
+
+      function loadDailyGrid() {
+        dailyGrid = normalizeDailyGrid(safeParse(storageGet(DAILY_GRID_KEY), null));
+      }
+
+      function saveDailyGrid() {
+        try {
+          storageSet(DAILY_GRID_KEY, JSON.stringify(dailyGrid));
+        } catch (error) {
+          console.warn("保存每日格子失败：", error);
+          showToast("打卡保存失败，请检查本地存储。", 3600);
+          throw error;
+        }
+      }
+
+      function isGridDayDone(dateKey) {
+        return Boolean(dailyGrid.days[dateKey] && dailyGrid.days[dateKey].done);
+      }
+
+      function gridPhaseInfo() {
+        const monthKey = state.todayKey.slice(0, 7);
+        const phase = phaseForDate(state.todayKey);
+        const range = phaseRange(monthKey, phase);
+        const dates = [];
+        for (let day = range.start; day <= range.end; day += 1) {
+          dates.push(`${monthKey}-${pad(day)}`);
+        }
+        return { monthKey, phase, range, dates };
+      }
+
+      function gridStreak() {
+        let cursor = state.todayKey;
+        if (!isGridDayDone(cursor)) cursor = addDaysToKey(cursor, -1);
+        let count = 0;
+        while (isGridDayDone(cursor)) {
+          count += 1;
+          cursor = addDaysToKey(cursor, -1);
+        }
+        return count;
+      }
+
+      function toggleGridDate(dateKey) {
+        const info = gridPhaseInfo();
+        if (!info.dates.includes(dateKey)) return;
+        if (dateKey > state.todayKey) return;
+        if (isMonthArchived(info.monthKey)) {
+          showToast("该阶段已归档，不可补卡。");
+          return;
+        }
+        const isToday = dateKey === state.todayKey;
+        const wasDone = isGridDayDone(dateKey);
+        if (!isToday) {
+          const message = wasDone
+            ? `撤销 ${formatDate(dateKey, false)} 的打卡？`
+            : `补卡 ${formatDate(dateKey, false)}？`;
+          if (!window.confirm(message)) return;
+        }
+        if (wasDone) {
+          delete dailyGrid.days[dateKey];
+        } else {
+          dailyGrid.days[dateKey] = {
+            done: true,
+            completedAt: Date.now(),
+            makeup: !isToday,
+            updatedAt: Date.now()
+          };
+        }
+        saveDailyGrid();
+        renderDaily();
+        showToast(wasDone ? "已撤销打卡。" : isToday ? "今日格子已完成。" : "已补卡。");
+      }
+
+      function renderDailyGridHtml() {
+        const info = gridPhaseInfo();
+        const archived = isMonthArchived(info.monthKey);
+        const streak = gridStreak();
+        const cells = info.dates.map((dateKey) => {
+          const day = Number(dateKey.slice(8, 10));
+          const isToday = dateKey === state.todayKey;
+          const isPast = dateKey < state.todayKey;
+          const isFuture = dateKey > state.todayKey;
+          const done = isGridDayDone(dateKey);
+          const disabled = isFuture || archived;
+          const classes = [
+            "daily-grid-cell",
+            isToday ? "is-today" : "",
+            done ? "is-done" : "",
+            isFuture ? "is-future" : ""
+          ].filter(Boolean).join(" ");
+          const mark = done ? "✓" : isToday ? "今天" : isPast ? "补" : "";
+          const label = `${formatDate(dateKey, false)}，${
+            done ? "已完成" : "未完成"
+          }${isToday ? "，今天" : isPast ? "，可补卡" : ""}`;
+          return `<button type="button" class="${classes}"${
+            disabled ? " disabled" : ""
+          } data-action="toggle-grid" data-grid-date="${dateKey}"
+            aria-label="${escapeHtml(label)}">
+            <span class="grid-day">${day}</span>
+            <span class="grid-mark">${mark}</span>
+          </button>`;
+        }).join("");
+        const quote = state.settings.showDailyQuote === false
+          ? ""
+          : `<p class="daily-grid-kicker" style="margin-top:14px">今日一句</p>
+             <blockquote class="daily-grid-quote">${
+               escapeHtml(getQuoteForDate(state.todayKey))
+             }</blockquote>`;
+        return `<section class="daily-grid-section" aria-label="今日格子打卡">
+          <div class="daily-grid-head">
+            <div>
+              <p class="daily-grid-kicker">TODAY GRID / ${escapeHtml(PHASE_NAMES[info.phase])}</p>
+              <h3 class="daily-grid-title">今日格子</h3>
+              <p class="daily-grid-range">${escapeHtml(formatPhaseRange(info.monthKey, info.phase))}</p>
+            </div>
+            <span class="daily-grid-streak">连续 ${streak} 天</span>
+          </div>
+          <div class="daily-grid-cells">${cells}</div>
+          <p class="daily-grid-hint">${
+            archived
+              ? "本阶段已归档，补卡不可用。"
+              : "点今天的格子完成；过去未完成的日期可补卡。"
+          }</p>
+          ${quote}
+        </section>`;
+      }
+
+      /* T1a: onboarding */
+      function isOnboardingDone() {
+        const raw = safeParse(storageGet(ONBOARDING_KEY), null);
+        return Boolean(raw && raw.done === true);
+      }
+
+      function markOnboardingDone() {
+        try {
+          storageSet(ONBOARDING_KEY, JSON.stringify({
+            done: true,
+            completedAt: Date.now()
+          }));
+        } catch (error) {
+          console.warn("保存引导完成标记失败：", error);
+        }
+      }
+
+      function hasUserContentData() {
+        try {
+          for (let index = 0; index < window.localStorage.length; index += 1) {
+            const key = window.localStorage.key(index);
+            if (
+              key &&
+              (
+                key.startsWith(MONTH_PREFIX) ||
+                key.startsWith(ANNUAL_PREFIX) ||
+                key === LEGACY_TASK_KEY ||
+                key === LEGACY_OUTLINE_KEY ||
+                key === DAILY_GRID_KEY
+              )
+            ) {
+              return true;
+            }
+          }
+        } catch (error) {
+          console.warn("检查引导数据失败：", error);
+        }
+        return false;
+      }
+
+      function renderOnboarding() {
+        const step = onboardingState.step;
+        const keyword = onboardingState.keyword || "";
+        const goal = onboardingState.goal || "";
+        const stepMeta = `<p class="onboarding-step-meta">${step} / 3</p>`;
+        let content = "";
+
+        if (step === 1) {
+          const templates = ONBOARDING_TEMPLATES.map((template) => `
+            <button type="button"
+              class="onboarding-template${
+                onboardingState.templateId === template.id ? " is-selected" : ""
+              }"
+              data-onboarding-template="${template.id}">
+              <strong>${escapeHtml(template.title)}</strong>
+              <span>${escapeHtml(template.goal)}</span>
+              <span>${escapeHtml(template.description)}</span>
+            </button>`).join("");
+          content = `${stepMeta}
+            <h1 class="onboarding-title" id="onboardingTitle">先定一个年度方向</h1>
+            <p class="onboarding-copy">选一个示例，或者直接写下你自己的年度目标。只需一分钟，今天就能开始第一格。</p>
+            <div class="onboarding-template-grid">${templates}</div>
+            <div class="onboarding-field">
+              <label for="onboardingKeyword">年度关键词（可选）</label>
+              <input id="onboardingKeyword" type="text" maxlength="32"
+                value="${escapeHtml(keyword)}" placeholder="例如：生长">
+            </div>
+            <div class="onboarding-field">
+              <label for="onboardingGoal">年度核心目标</label>
+              <input id="onboardingGoal" type="text" maxlength="1000"
+                value="${escapeHtml(goal)}" placeholder="今年最想完成的一件事">
+            </div>
+            <p class="onboarding-error" id="onboardingError" role="alert"></p>
+            <div class="onboarding-actions">
+              <span></span>
+              <button class="button primary" type="button"
+                data-onboarding-next>下一步</button>
+            </div>`;
+        } else if (step === 2) {
+          content = `${stepMeta}
+            <h1 class="onboarding-title" id="onboardingTitle">今天，从一格开始</h1>
+            <p class="onboarding-copy">完成后会进入今日页。今天对应的格子已经亮起，点一下就算完成第一个今日格子。过去未完成的日期，之后可以补卡。</p>
+            <div class="onboarding-preview">
+              <strong>${escapeHtml(formatFullDate(state.todayKey))}</strong>
+              <p>年度关键词：${escapeHtml(keyword || "未填写")}</p>
+              <p>年度核心目标：${escapeHtml(goal)}</p>
+              <p>下一步：进入今日页 → 点一下今天的格子。</p>
+            </div>
+            <div class="onboarding-actions">
+              <button class="button" type="button"
+                data-onboarding-back>上一步</button>
+              <button class="button primary" type="button"
+                data-onboarding-next>下一步</button>
+            </div>`;
+        } else {
+          content = `${stepMeta}
+            <h1 class="onboarding-title" id="onboardingTitle">确认你的起点</h1>
+            <p class="onboarding-copy">这些内容会写入当前年度的年度文档；随后进入今日页，完成第一个今日格子。</p>
+            <div class="onboarding-preview">
+              <strong>${escapeHtml(keyword || "未填写年度关键词")}</strong>
+              <p>${escapeHtml(goal)}</p>
+              <p>今天：${escapeHtml(formatFullDate(state.todayKey))}</p>
+            </div>
+            <div class="onboarding-actions">
+              <button class="button" type="button"
+                data-onboarding-back>上一步</button>
+              <button class="button primary" type="button"
+                data-onboarding-confirm>确认并进入</button>
+            </div>`;
+        }
+        dom.onboardingBody.innerHTML = content;
+      }
+
+      function readOnboardingInputs() {
+        const keywordInput = document.getElementById("onboardingKeyword");
+        const goalInput = document.getElementById("onboardingGoal");
+        if (keywordInput) onboardingState.keyword = keywordInput.value.trim();
+        if (goalInput) onboardingState.goal = goalInput.value.trim();
+      }
+
+      function openOnboarding() {
+        onboardingState = {
+          step: 1,
+          templateId: "",
+          keyword: "",
+          goal: ""
+        };
+        renderOnboarding();
+        openLayer(dom.onboardingDialog, "onboarding");
+      }
+
+      function maybeShowOnboarding() {
+        if (isOnboardingDone()) return;
+        if (hasUserContentData()) {
+          markOnboardingDone();
+          return;
+        }
+        if (activeLayer || dom.onboardingDialog.open) return;
+        openOnboarding();
+      }
+
+      function completeOnboarding() {
+        readOnboardingInputs();
+        if (!onboardingState.goal) {
+          onboardingState.step = 1;
+          renderOnboarding();
+          const error = document.getElementById("onboardingError");
+          if (error) error.textContent = "请先写下年度核心目标。";
+          const goalInput = document.getElementById("onboardingGoal");
+          if (goalInput) goalInput.focus();
+          return;
+        }
+        const year = state.todayKey.slice(0, 4);
+        const annual = getAnnualDocument(year);
+        annual.keyword = onboardingState.keyword.slice(0, 32);
+        annual.coreGoal = onboardingState.goal.slice(0, 1000);
+        persistAnnualDocument(annual);
+        markOnboardingDone();
+        state.view = "home";
+        renderAll();
+        pendingDailyAfterOnboarding = true;
+        closeApproved = true;
+        if (
+          window.history.state &&
+          window.history.state[HISTORY_LAYER_KEY] === "onboarding"
+        ) {
+          window.history.back();
+        } else {
+          closeLayerVisual();
+          pendingDailyAfterOnboarding = false;
+          openDailyPanel("today");
+        }
+      }
+
+      function bindOnboardingEvents() {
+        dom.onboardingDialog.addEventListener("click", (event) => {
+          const target = event.target.closest(
+            "[data-onboarding-template],[data-onboarding-next]," +
+            "[data-onboarding-back],[data-onboarding-confirm]"
+          );
+          if (!target) return;
+          if (target.dataset.onboardingTemplate) {
+            const template = ONBOARDING_TEMPLATES.find(
+              (item) => item.id === target.dataset.onboardingTemplate
+            );
+            if (!template) return;
+            onboardingState.templateId = template.id;
+            onboardingState.keyword = template.keyword;
+            onboardingState.goal = template.goal;
+            renderOnboarding();
+            return;
+          }
+          if (target.hasAttribute("data-onboarding-next")) {
+            readOnboardingInputs();
+            if (onboardingState.step === 1 && !onboardingState.goal) {
+              const error = document.getElementById("onboardingError");
+              if (error) error.textContent = "请先写下年度核心目标。";
+              const goalInput = document.getElementById("onboardingGoal");
+              if (goalInput) goalInput.focus();
+              return;
+            }
+            onboardingState.step = Math.min(3, onboardingState.step + 1);
+            renderOnboarding();
+            return;
+          }
+          if (target.hasAttribute("data-onboarding-back")) {
+            readOnboardingInputs();
+            onboardingState.step = Math.max(1, onboardingState.step - 1);
+            renderOnboarding();
+            return;
+          }
+          if (target.hasAttribute("data-onboarding-confirm")) {
+            completeOnboarding();
+          }
+        });
+        dom.onboardingDialog.addEventListener("input", (event) => {
+          if (
+            event.target.id === "onboardingKeyword" ||
+            event.target.id === "onboardingGoal"
+          ) {
+            readOnboardingInputs();
+          }
+        });
+      }
+
       function formatSavedTime(timestamp) {
         if (!timestamp) return "";
         return new Intl.DateTimeFormat("zh-CN", {
@@ -3935,6 +4677,26 @@
         return fallbackPasswordHash(text);
       }
 
+      function isWeakPrivateKey(value) {
+        const text = String(value || "");
+        if (text.length < 8 || text.length > 32) return true;
+        if (text === DEFAULT_PASSWORD) return true;
+        const common = [
+          "12345678", "123456789", "1234567890", "password", "password1",
+          "11111111", "00000000", "88888888", "qwertyui", "abcdefgh",
+          "87654321", "lifeeditor", "712518"
+        ];
+        if (common.includes(text.toLowerCase())) return true;
+        if (/^(.)\1+$/.test(text)) return true;
+        return false;
+      }
+
+      function isKeySetupMode() {
+        return !securityState.hasPassword ||
+          securityState.usesLegacyDefault ||
+          securityState.needsKeyUpgrade;
+      }
+
       function hasExistingWorkspaceData() {
         try {
           for (let index = 0; index < window.localStorage.length; index += 1) {
@@ -3947,7 +4709,9 @@
                 key === INDEX_KEY ||
                 key === SETTINGS_KEY ||
                 key === LEGACY_TASK_KEY ||
-                key === LEGACY_OUTLINE_KEY
+                key === LEGACY_OUTLINE_KEY ||
+                key === ONBOARDING_KEY ||
+                key === DAILY_GRID_KEY
               )
             ) {
               return true;
@@ -3973,6 +4737,7 @@
           passwordHash,
           hasPassword: isExistingWorkspace,
           usesLegacyDefault: isExistingWorkspace && !passwordHash,
+          needsKeyUpgrade: false,
           autoLockMinutes: [0, 1, 5, 15, 30].includes(minutes)
             ? minutes
             : 15
@@ -3991,9 +4756,7 @@
       async function verifyPassword(value) {
         const input = String(value || "");
         if (securityState.usesLegacyDefault || !securityState.passwordHash) {
-          const defaultHash = await hashPassword(DEFAULT_PASSWORD);
-          const inputHash = await hashPassword(input);
-          return inputHash === defaultHash;
+          return false;
         }
         if (securityState.passwordHash.startsWith("fnv1a$")) {
           return fallbackPasswordHash(input) === securityState.passwordHash;
@@ -4005,14 +4768,7 @@
         securityState.passwordHash = await hashPassword(value);
         securityState.hasPassword = true;
         securityState.usesLegacyDefault = false;
-        saveSecurityState();
-      }
-
-      async function migrateLegacyDefaultKey() {
-        if (!securityState.usesLegacyDefault) return;
-        securityState.passwordHash = await hashPassword(DEFAULT_PASSWORD);
-        securityState.hasPassword = true;
-        securityState.usesLegacyDefault = false;
+        securityState.needsKeyUpgrade = false;
         saveSecurityState();
       }
 
@@ -4412,7 +5168,8 @@
           muted: raw && raw.muted === true,
           audioDockCollapsed: raw && raw.audioDockCollapsed === false
             ? false
-            : true
+            : true,
+          showDailyQuote: !(raw && raw.showDailyQuote === false)
         };
       }
 
@@ -4585,6 +5342,7 @@
 
       function requestCloseLayer() {
         if (!activeLayer) return;
+        if (activeLayerName === "onboarding") return;
         if (
           layerHasDirtyForm() &&
           !window.confirm("当前有尚未保存的修改，确定退出吗？")
@@ -4637,6 +5395,7 @@
           `打开${formatMonth(currentMonth)}的月度详情`
         );
         dom.quoteDateLabel.textContent = `${month}月${day}日 · 今日语录`;
+        dom.homeQuoteCard.hidden = state.settings.showDailyQuote === false;
         if (dom.dailyQuote.dataset.quoteKey !== quoteKey) {
           dom.dailyQuote.textContent = quote;
           dom.dailyQuote.dataset.quoteKey = quoteKey;
@@ -4940,9 +5699,9 @@
       function openSecurityDialog() {
         dom.securityForm.reset();
         dom.autoLockSelect.value = String(securityState.autoLockMinutes);
-        dom.securityStatus.textContent = securityState.usesLegacyDefault
-          ? "当前仍兼容旧版私人密钥 712518，建议修改为自己的密钥。"
-          : "当前设备已启用私人密钥。";
+        dom.showDailyQuoteInput.checked = state.settings.showDailyQuote !== false;
+        dom.securityStatus.textContent =
+          "当前设备已启用私人密钥。建议使用 8 位以上、未在其他地方使用的密钥。";
         openLayer(dom.securityDialog, "security");
       }
 
@@ -5356,12 +6115,13 @@
           ? tasks.filter((task) => task.id !== hiddenTaskId)
           : tasks;
         const cards = visibleTasks.map(dailyTaskCardHtml).join("");
+        const gridHtml = isTomorrow ? "" : renderDailyGridHtml();
         const empty = !editorHtml && tasks.length === 0
           ? `<div class="empty-state">${
               isTomorrow ? "明天还没有布置任务" : "今天还没有任务"
             }</div>`
           : "";
-        dom.dailyBody.innerHTML = `${editorHtml}${cards}${empty}`;
+        dom.dailyBody.innerHTML = `${gridHtml}${editorHtml}${cards}${empty}`;
         hydrateEditorValues(dom.dailyBody);
       }
 
@@ -6325,6 +7085,7 @@
           exportedAt: new Date().toISOString(),
           months,
           annual,
+          dailyGrid: normalizeDailyGrid(dailyGrid),
           settings: {
             muted: state.settings.muted,
             audioDockCollapsed: state.settings.audioDockCollapsed
@@ -6438,7 +7199,8 @@
           tasks: 0,
           skippedTasks: 0,
           regroupedTasks: 0,
-          duplicateTasks: 0
+          duplicateTasks: 0,
+          dailyDays: 0
         };
         const groups = new Map();
 
@@ -6534,10 +7296,52 @@
         });
 
         report.months = documents.size;
-        if (!documents.size) {
+        const importedDailyGrid = normalizeDailyGrid(payload.dailyGrid);
+        report.dailyDays = Object.keys(importedDailyGrid.days).length;
+        if (!documents.size && !report.dailyDays) {
           throw new Error("文件中没有可导入的月份数据。");
         }
-        return { documents, report };
+        return { documents, report, dailyGrid: importedDailyGrid };
+      }
+
+      function dailyGridTimestamp(day) {
+        return Number(day && (day.updatedAt || day.completedAt)) || 0;
+      }
+
+      function mergeImportedDailyGrid(importedGrid) {
+        const normalized = normalizeDailyGrid(importedGrid);
+        let addedDays = 0;
+        let updatedDays = 0;
+
+        Object.entries(normalized.days).forEach(([dateKey, importedDay]) => {
+          const existingDay = dailyGrid.days[dateKey];
+          if (!existingDay) {
+            dailyGrid.days[dateKey] = importedDay;
+            addedDays += 1;
+            return;
+          }
+          if (
+            dailyGridTimestamp(importedDay) >
+            dailyGridTimestamp(existingDay)
+          ) {
+            dailyGrid.days[dateKey] = importedDay;
+            updatedDays += 1;
+          }
+        });
+
+        if (addedDays || updatedDays) saveDailyGrid();
+        return { addedDays, updatedDays };
+      }
+
+      function replaceAllImportedDailyGrid(importedGrid) {
+        const previous = normalizeDailyGrid(dailyGrid);
+        dailyGrid = normalizeDailyGrid(importedGrid);
+        try {
+          saveDailyGrid();
+        } catch (error) {
+          dailyGrid = previous;
+          throw error;
+        }
       }
 
       function mergeImportedDocuments(documents) {
@@ -6653,7 +7457,11 @@
         try {
           const text = await file.text();
           const payload = JSON.parse(text);
-          const { documents, report } = normalizeImportedBackup(payload);
+          const {
+            documents,
+            report,
+            dailyGrid: importedDailyGrid
+          } = normalizeImportedBackup(payload);
           const annualDocuments = normalizeAnnualBackup(payload.annual);
           const modeElement = document.getElementById("importMode");
           const mode = modeElement ? modeElement.value : "merge";
@@ -6661,6 +7469,7 @@
             (annualDocuments.size
               ? `、${annualDocuments.size} 个年度计划`
               : "") +
+            (report.dailyDays ? `、${report.dailyDays} 个每日格子` : "") +
             (report.skippedTasks ? `，跳过 ${report.skippedTasks} 条无效任务` : "") +
             (report.regroupedTasks ? `，按日期重分组 ${report.regroupedTasks} 条` : "");
 
@@ -6677,6 +7486,7 @@
             }
             replaceAllImportedDocuments(documents);
             replaceAllImportedAnnualDocuments(annualDocuments);
+            replaceAllImportedDailyGrid(importedDailyGrid);
             showToast("导入完成，已替换现有数据。", 3200);
           } else {
             if (!window.confirm(
@@ -6686,13 +7496,16 @@
             }
             const result = mergeImportedDocuments(documents);
             mergeImportedAnnualDocuments(annualDocuments);
+            const dailyResult = mergeImportedDailyGrid(importedDailyGrid);
             showToast(
-              `导入完成：新增 ${result.addedTasks}，更新 ${result.updatedTasks}。`,
+              `导入完成：新增 ${result.addedTasks}，更新 ${result.updatedTasks}；` +
+                `格子新增 ${dailyResult.addedDays}，更新 ${dailyResult.updatedDays}。`,
               3400
             );
           }
 
           renderMain();
+          if (dom.dailyDialog.open) renderDaily();
           renderDrawer({ preserveScroll: false, focusEditor: false });
           if (dom.annualDialog.open) renderAnnual();
         } catch (error) {
@@ -6768,7 +7581,7 @@
 
       function clearAllDataAndReset() {
         if (!window.confirm(
-          "确定清空全部月份、核心目标、任务和阶段小结吗？旧版本地数据也会删除，此操作不可恢复。"
+          "确定清空全部月份、核心目标、任务、阶段小结和每日格子吗？旧版本地数据也会删除，此操作不可恢复。"
         )) {
           return;
         }
@@ -6790,13 +7603,15 @@
                 key === INDEX_KEY ||
                 key === SETTINGS_KEY ||
                 key === LEGACY_TASK_KEY ||
-                key === LEGACY_OUTLINE_KEY
+                key === LEGACY_OUTLINE_KEY ||
+                key === DAILY_GRID_KEY
               )
             ) {
               keysToRemove.push(key);
             }
           }
           keysToRemove.forEach(storageRemove);
+          dailyGrid = { version: 1, days: {} };
 
           state.settings = {
             muted: false,
@@ -6864,14 +7679,21 @@
       }
 
       function configurePasswordGate(message = "") {
-        const setupMode = !securityState.hasPassword;
-        dom.passwordTitle.textContent = "解锁你的私人空间";
-        dom.passwordCopy.textContent =
-          "这里只属于你。记录今天，编辑未来。";
-        dom.passwordInputLabel.textContent = "私人密钥";
+        const setupMode = isKeySetupMode();
+        const legacyUpgrade = securityState.usesLegacyDefault ||
+          securityState.needsKeyUpgrade;
+        dom.passwordTitle.textContent = setupMode
+          ? legacyUpgrade ? "设置新的私人密钥" : "创建你的私人空间"
+          : "解锁你的私人空间";
+        dom.passwordCopy.textContent = setupMode
+          ? legacyUpgrade
+            ? "旧版默认口令已停用。请设置新的私人密钥（至少 8 位），旧数据会保留。"
+            : "先设置一个只有你知道的私人密钥（至少 8 位）。"
+          : "这里只属于你。记录今天，编辑未来。";
+        dom.passwordInputLabel.textContent = setupMode ? "新私人密钥" : "私人密钥";
         dom.passwordConfirmField.hidden = !setupMode;
         dom.passwordSubmitButton.textContent = setupMode
-          ? "设置并进入"
+          ? legacyUpgrade ? "设置新密钥并进入" : "设置并进入"
           : "进入我的空间";
         dom.passwordInput.value = "";
         dom.passwordConfirmInput.value = "";
@@ -6890,10 +7712,11 @@
           event.preventDefault();
           dom.passwordSubmitButton.disabled = true;
           const input = dom.passwordInput.value;
-          if (!securityState.hasPassword) {
-            if (input.length < 4) {
+          if (isKeySetupMode()) {
+            if (isWeakPrivateKey(input)) {
               dom.passwordSubmitButton.disabled = false;
-              dom.passwordError.textContent = "私人密钥至少需要 4 位。";
+              dom.passwordError.textContent =
+                "新私人密钥至少需要 8 位，且不能使用 712518 等弱口令。";
               dom.passwordInput.focus();
               return;
             }
@@ -6925,10 +7748,14 @@
             dom.passwordInput.select();
             return;
           }
-          try {
-            await migrateLegacyDefaultKey();
-          } catch (error) {
-            console.warn("旧口令迁移记录失败：", error);
+          if (input === DEFAULT_PASSWORD) {
+            securityState.needsKeyUpgrade = true;
+            dom.passwordError.textContent = "";
+            configurePasswordGate(
+              "旧版默认口令 712518 已停用，请设置新的私人密钥（至少 8 位）；旧数据会保留。"
+            );
+            dom.passwordInput.focus();
+            return;
           }
           dom.passwordError.textContent = "";
           dom.passwordInput.value = "";
@@ -6940,6 +7767,7 @@
         dom.dailyBody.textContent = "";
         dom.drawerBody.textContent = "";
         dom.annualBody.textContent = "";
+        dom.onboardingBody.textContent = "";
         dom.dailyListChrome.hidden = false;
         dom.todayCount.textContent = "0/0";
         dom.tomorrowCount.textContent = "0/0";
@@ -6996,6 +7824,7 @@
         } else {
           applyMutedState();
           renderAll();
+          maybeShowOnboarding();
         }
       }
 
@@ -7003,10 +7832,12 @@
         if (appStarted) return;
         appStarted = true;
         state.settings = loadSettings();
+        loadDailyGrid();
         const migrationReport = ensureStorage();
         applyMutedState();
         renderAll();
         updateViewportMetrics();
+        maybeShowOnboarding();
 
         if (migrationReport) {
           const parts = [];
@@ -7096,6 +7927,7 @@
           openDailyPanel("tomorrow");
         });
         dom.totalTasksButton.addEventListener("click", openDrawer);
+        dom.updateNowButton.addEventListener("click", requestServiceWorkerUpdate);
       }
 
       function bindLayerEvents() {
@@ -7108,7 +7940,8 @@
           dom.dailyDialog,
           dom.drawerDialog,
           dom.annualDialog,
-          dom.securityDialog
+          dom.securityDialog,
+          dom.onboardingDialog
         ].forEach((dialog) => {
           dialog.addEventListener("cancel", (event) => {
             event.preventDefault();
@@ -7117,6 +7950,7 @@
           dialog.addEventListener("click", (event) => {
             if (
               dialog !== dom.dailyDialog &&
+              dialog !== dom.onboardingDialog &&
               event.target === dialog
             ) {
               requestCloseLayer();
@@ -7126,6 +7960,22 @@
 
         window.addEventListener("popstate", () => {
           if (!activeLayer) return;
+          if (activeLayerName === "onboarding") {
+            if (closeApproved) {
+              closeApproved = false;
+              closeLayerVisual();
+              if (pendingDailyAfterOnboarding) {
+                pendingDailyAfterOnboarding = false;
+                openDailyPanel("today");
+              }
+              return;
+            }
+            window.history.pushState({
+              ...(window.history.state || {}),
+              [HISTORY_LAYER_KEY]: "onboarding"
+            }, "");
+            return;
+          }
           if (closeApproved || !layerHasDirtyForm()) {
             closeApproved = false;
             closeLayerVisual();
@@ -7181,6 +8031,12 @@
           if (!actionElement) return;
           const action = actionElement.dataset.action;
           const taskId = actionElement.dataset.taskId || "";
+
+          if (action === "toggle-grid") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            toggleGridDate(actionElement.dataset.gridDate || "");
+            return;
+          }
 
           if (action === "open-daily-task") {
             if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
@@ -7635,8 +8491,9 @@
             return;
           }
           if (newPassword || confirmPassword) {
-            if (newPassword.length < 4) {
-              dom.securityStatus.textContent = "新私人密钥至少需要 4 位。";
+            if (isWeakPrivateKey(newPassword)) {
+              dom.securityStatus.textContent =
+                "新私人密钥至少需要 8 位，且不能使用 712518 等弱口令。";
               dom.newPasswordInput.focus();
               return;
             }
@@ -7648,6 +8505,7 @@
             securityState.passwordHash = await hashPassword(newPassword);
             securityState.hasPassword = true;
             securityState.usesLegacyDefault = false;
+            securityState.needsKeyUpgrade = false;
           }
           securityState.autoLockMinutes = Number(
             dom.autoLockSelect.value
@@ -7657,6 +8515,10 @@
           }
           try {
             saveSecurityState();
+            state.settings.showDailyQuote =
+              dom.showDailyQuoteInput.checked !== false;
+            saveSettings();
+            renderAll();
             lastActivityAt = Date.now();
             dom.currentPasswordInput.value = "";
             dom.newPasswordInput.value = "";
@@ -7808,12 +8670,14 @@
           if (
             event.key !== INDEX_KEY &&
             event.key !== SETTINGS_KEY &&
+            event.key !== DAILY_GRID_KEY &&
             !event.key.startsWith(MONTH_PREFIX) &&
             !event.key.startsWith(ANNUAL_PREFIX)
           ) {
             return;
           }
           if (activeLayer && layerHasDirtyForm()) return;
+          if (event.key === DAILY_GRID_KEY) loadDailyGrid();
           if (event.key === SETTINGS_KEY) {
             state.settings = loadSettings();
             applyMutedState();
@@ -7844,6 +8708,53 @@
         });
       }
 
+      function showUpdateBanner(worker) {
+        updateWorker = worker;
+        dom.updateBanner.hidden = false;
+        dom.updateNowButton.disabled = false;
+      }
+
+      function bindServiceWorkerUpdates(registration) {
+        updateRegistration = registration;
+        const track = (worker) => {
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (
+              worker.state === "installed" &&
+              navigator.serviceWorker.controller
+            ) {
+              showUpdateBanner(worker);
+            }
+          });
+        };
+        if (registration.waiting) showUpdateBanner(registration.waiting);
+        if (registration.installing) track(registration.installing);
+        registration.addEventListener("updatefound", () => {
+          track(registration.installing);
+        });
+      }
+
+      function requestServiceWorkerUpdate() {
+        if (!updateWorker) {
+          window.location.reload();
+          return;
+        }
+        if (
+          activeLayer &&
+          layerHasDirtyForm() &&
+          !window.confirm("当前有未保存的修改，更新会刷新页面。继续吗？")
+        ) {
+          return;
+        }
+        dom.updateBanner.hidden = true;
+        dom.updateNowButton.disabled = true;
+        reloadingForUpdate = true;
+        updateWorker.postMessage({ type: "SKIP_WAITING" });
+        window.setTimeout(() => {
+          if (reloadingForUpdate) window.location.reload();
+        }, 2000);
+      }
+
       securityState = loadSecurityState();
       document.querySelectorAll("[data-app-version]").forEach((element) => {
         element.textContent = APP_VERSION;
@@ -7855,16 +8766,24 @@
       bindDrawerEvents();
       bindAnnualEvents();
       bindSecurityEvents();
+      bindOnboardingEvents();
       bindTaskForms();
       bindAudioEvents();
       bindViewportEvents();
       bindStorageEvents();
 
       if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (reloadingForUpdate) window.location.reload();
+        });
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch((error) => {
-            console.warn("离线服务注册失败：", error);
-          });
+          navigator.serviceWorker.register("./sw.js")
+            .then((registration) => {
+              bindServiceWorkerUpdates(registration);
+            })
+            .catch((error) => {
+              console.warn("离线服务注册失败：", error);
+            });
         });
       }
     })();

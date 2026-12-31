@@ -1,4 +1,4 @@
-const CACHE_NAME = "saiweda-life-editor-v1.0.1";
+const CACHE_NAME = "saiweda-life-editor-v1.0.2-t1a";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,11 +14,20 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
+  const isFirstInstall = !self.registration.active;
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+      .then(() => {
+        if (isFirstInstall) return self.skipWaiting();
+      })
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
