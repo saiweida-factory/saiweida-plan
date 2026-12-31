@@ -6,6 +6,7 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E0B07">
   <meta name="description" content="把日子过成作品。人生编辑器，记录目标、月度计划与年度成长。">
+  <meta name="app-version" content="v1.0.1">
   <meta name="application-name" content="人生编辑器">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1366,6 +1367,7 @@
 
     .password-card {
       position: relative;
+      z-index: 2;
       overflow: hidden;
       background:
         linear-gradient(145deg, rgba(255, 247, 230, 0.07),
@@ -1390,12 +1392,139 @@
       pointer-events: none;
     }
 
+    .password-gate::before,
+    .password-gate::after {
+      position: fixed;
+      z-index: 0;
+      content: "";
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .password-gate::before {
+      top: 10%;
+      left: 50%;
+      width: min(78vw, 470px);
+      height: min(78vw, 470px);
+      background: radial-gradient(circle, rgba(255, 216, 107, 0.13),
+        rgba(201, 150, 58, 0.04) 46%, transparent 70%);
+      filter: blur(12px);
+      transform: translateX(-50%);
+      animation: gateBreath 5.6s ease-in-out infinite;
+    }
+
+    .password-gate::after {
+      right: -130px;
+      bottom: -150px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(140, 94, 30, 0.18),
+        transparent 68%);
+      animation: gateBreathAfter 7.2s ease-in-out 1.2s infinite reverse;
+    }
+
+    @keyframes gateBreath {
+      0%, 100% {
+        opacity: 0.48;
+        transform: translateX(-50%) scale(0.94);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateX(-50%) scale(1.06);
+      }
+    }
+
+    @keyframes gateBreathAfter {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.94);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.08);
+      }
+    }
+
+    .gate-particle {
+      position: fixed;
+      z-index: 1;
+      width: 4px;
+      height: 4px;
+      background: #ffd86b;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 216, 107, 0.78);
+      opacity: 0.5;
+      pointer-events: none;
+      animation: particleFloat 7s ease-in-out infinite;
+    }
+
+    .particle-1 {
+      top: 14%;
+      left: 13%;
+    }
+
+    .particle-2 {
+      top: 26%;
+      right: 12%;
+      width: 3px;
+      height: 3px;
+      animation-delay: -2s;
+      animation-duration: 8.4s;
+    }
+
+    .particle-3 {
+      right: 22%;
+      bottom: 17%;
+      width: 5px;
+      height: 5px;
+      animation-delay: -4s;
+      animation-duration: 9.2s;
+    }
+
+    .particle-4 {
+      left: 19%;
+      bottom: 24%;
+      width: 3px;
+      height: 3px;
+      animation-delay: -5.5s;
+      animation-duration: 6.8s;
+    }
+
+    .particle-5 {
+      top: 48%;
+      left: 7%;
+      width: 2px;
+      height: 2px;
+      animation-delay: -1.2s;
+      animation-duration: 7.8s;
+    }
+
+    @keyframes particleFloat {
+      0%, 100% {
+        opacity: 0.22;
+        transform: translate3d(0, 5px, 0);
+      }
+      50% {
+        opacity: 0.78;
+        transform: translate3d(3px, -8px, 0);
+      }
+    }
+
+    .password-topline {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
     .password-brand {
       position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 0;
     }
 
     .password-brand img {
@@ -1403,6 +1532,28 @@
       height: 48px;
       border-radius: 14px;
       box-shadow: 0 8px 24px rgba(140, 94, 30, 0.35);
+      animation: iconGlow 4.4s ease-in-out infinite;
+    }
+
+    @keyframes iconGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 0 rgba(246, 212, 122, 0));
+      }
+      50% {
+        filter: drop-shadow(0 0 11px rgba(246, 212, 122, 0.3));
+      }
+    }
+
+    .app-version {
+      padding: 5px 9px;
+      color: var(--muted);
+      background: rgba(246, 212, 122, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     .password-brand strong {
@@ -1421,9 +1572,17 @@
     }
 
     .password-kicker {
-      margin-bottom: 7px;
+      margin-bottom: 10px;
       color: var(--gold-light);
       letter-spacing: 0.2em;
+    }
+
+    .lock-date {
+      margin: 0 0 18px;
+      color: #d8c294;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
     }
 
     .password-copy {
@@ -1443,6 +1602,40 @@
       box-shadow: inset 0 1px 8px rgba(0, 0, 0, 0.36);
     }
 
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap .password-input {
+      padding-right: 68px;
+    }
+
+    .password-visibility {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      min-width: 50px;
+      min-height: 38px;
+      padding: 0 9px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 750;
+      transform: translateY(-50%);
+    }
+
+    .password-visibility:hover,
+    .password-visibility[aria-pressed="true"] {
+      color: var(--gold-light);
+      background: rgba(246, 212, 122, 0.08);
+    }
+
+    .password-form .field {
+      margin-bottom: 0;
+    }
+
     .password-submit {
       min-height: 54px;
       color: #171006;
@@ -1456,6 +1649,47 @@
 
     .password-error {
       color: #ffb5a7;
+    }
+
+    .lock-local-note,
+    .lock-forgot-note {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding-top: 18px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 0.74rem;
+      line-height: 1.65;
+    }
+
+    .lock-local-note {
+      margin-top: 22px;
+    }
+
+    .lock-forgot-note {
+      margin-top: 9px;
+      padding-top: 0;
+      color: rgba(201, 180, 138, 0.72);
+      border-top: 0;
+      font-size: 0.69rem;
+    }
+
+    @media (max-height: 700px) {
+      .password-gate {
+        place-items: start center;
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+      }
+
+      .password-card {
+        padding-top: 22px;
+        padding-bottom: 22px;
+      }
+
+      .password-topline {
+        margin-bottom: 20px;
+      }
     }
 
     .app-shell {
@@ -2010,6 +2244,285 @@
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
     }
 
+    /* 今日任务列表与任务子页面 */
+    .daily-task-card {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .task-quick-toggle {
+      display: grid;
+      width: 100%;
+      min-height: 66px;
+      place-items: center;
+      padding: 0;
+      color: transparent;
+      background: rgba(246, 212, 122, 0.025);
+      border: 0;
+      border-right: 1px solid rgba(246, 212, 122, 0.1);
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .task-quick-toggle::before {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      content: "";
+      background: #100d08;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .task-quick-toggle[aria-pressed="true"] {
+      color: #1a1207;
+      background: rgba(201, 150, 58, 0.09);
+    }
+
+    .task-quick-toggle[aria-pressed="true"]::before {
+      content: "✓";
+      background: var(--gold-gradient);
+      border-color: rgba(255, 241, 195, 0.46);
+      box-shadow: 0 5px 14px rgba(104, 67, 18, 0.25);
+    }
+
+    .daily-task-card .task-card-button {
+      min-height: 66px;
+      padding: 13px 14px;
+    }
+
+    .daily-task-card .task-card-title {
+      color: var(--ink);
+    }
+
+    .daily-task-card .task-card-note {
+      margin-top: 3px;
+      color: var(--muted);
+    }
+
+    .daily-task-state {
+      align-self: center;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .daily-task-card.is-done .task-card-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .daily-task-card.is-done .daily-task-state {
+      color: var(--gold-light);
+    }
+
+    .daily-start-editor .editor-title {
+      margin-bottom: 12px;
+    }
+
+    .daily-start-editor .more-fields {
+      margin-bottom: 12px;
+    }
+
+    .daily-detail {
+      display: grid;
+      gap: 14px;
+    }
+
+    .daily-detail-back {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      color: var(--gold-light);
+      background: rgba(246, 212, 122, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .daily-detail-hero {
+      position: relative;
+      padding: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(255, 216, 107, 0.14),
+          transparent 40%),
+        linear-gradient(145deg, #241b10, #171109);
+      border: 1px solid rgba(246, 212, 122, 0.24);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .daily-detail-kicker {
+      margin: 0 0 8px;
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .daily-detail-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.45rem, 6.5vw, 2rem);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .daily-detail-summary {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .daily-detail-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+
+    .daily-detail-status {
+      color: #ead49f;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .daily-detail-status.is-done {
+      color: var(--gold-bright);
+    }
+
+    .daily-detail-edit {
+      min-height: 36px;
+      padding: 0 12px;
+      color: var(--gold-light);
+      background: rgba(246, 212, 122, 0.07);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .daily-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .daily-status-action {
+      min-height: 44px;
+      padding: 0 15px;
+      color: var(--gold-light);
+      background: #21190f;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .daily-status-action.is-primary {
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-color: rgba(255, 241, 195, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .daily-detail-card {
+      padding: 18px;
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 247, 230, 0.04);
+    }
+
+    .daily-detail-card h4 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .daily-detail-note-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .daily-detail-note-form .field {
+      margin-bottom: 0;
+    }
+
+    .daily-detail-note-form textarea {
+      min-height: 132px;
+    }
+
+    .daily-detail-meta {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .daily-detail-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .daily-detail-meta dt,
+    .daily-detail-meta dd {
+      margin: 0;
+    }
+
+    .daily-detail-meta dd {
+      color: #e8d8b5;
+      text-align: right;
+    }
+
+    .daily-detail-delete {
+      justify-self: start;
+      min-height: 42px;
+      padding: 0 14px;
+      color: #ffb2a4;
+      background: rgba(174, 53, 34, 0.12);
+      border: 1px solid rgba(255, 155, 135, 0.25);
+      border-radius: 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 380px) {
+      .daily-task-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+      }
+
+      .daily-task-card .task-card-button {
+        padding-right: 11px;
+        padding-left: 11px;
+      }
+
+      .daily-detail-hero,
+      .daily-detail-card {
+        padding: 16px;
+      }
+    }
+
     /* 年度任务与隐私设置 */
     .annual-dialog .layer-surface,
     .security-dialog .layer-surface {
@@ -2351,26 +2864,59 @@
 <body>
   <section class="password-gate" id="passwordGate" role="dialog"
     aria-modal="true" aria-labelledby="passwordTitle">
+    <span class="gate-particle particle-1" aria-hidden="true"></span>
+    <span class="gate-particle particle-2" aria-hidden="true"></span>
+    <span class="gate-particle particle-3" aria-hidden="true"></span>
+    <span class="gate-particle particle-4" aria-hidden="true"></span>
+    <span class="gate-particle particle-5" aria-hidden="true"></span>
     <div class="password-card">
-      <div class="password-brand">
-        <img src="./icons/icon-192.png" alt="">
-        <div>
-          <strong>人生编辑器</strong>
-          <span>LIFE EDITOR</span>
+      <div class="password-topline">
+        <div class="password-brand">
+          <img src="./icons/icon-192.png" alt="">
+          <div>
+            <strong>人生编辑器</strong>
+            <span>LIFE EDITOR</span>
+          </div>
         </div>
+        <span class="app-version" data-app-version>v1.0.1</span>
       </div>
-      <p class="password-kicker">PRIVATE WORKSPACE</p>
-      <h1 id="passwordTitle">请输入访问密码</h1>
-      <p class="password-copy">验证通过后，继续编辑你的人生。</p>
+      <p class="password-kicker">PRIVATE WORKSPACE / LIFE EDITOR</p>
+      <p class="lock-date" id="lockDate">正在读取今日日期</p>
+      <h1 id="passwordTitle">解锁你的私人空间</h1>
+      <p class="password-copy" id="passwordCopy">
+        这里只属于你。记录今天，编辑未来。
+      </p>
       <form class="password-form" id="passwordForm">
-        <label class="password-label" for="passwordInput">访问密码</label>
-        <input class="password-input" id="passwordInput" type="password"
-          autocomplete="current-password" maxlength="32"
-          aria-describedby="passwordError">
-        <button class="password-submit" type="submit">进入编辑器</button>
+        <div class="field">
+          <label class="password-label" id="passwordInputLabel"
+            for="passwordInput">私人密钥</label>
+          <div class="password-input-wrap">
+            <input class="password-input" id="passwordInput" type="password"
+              autocomplete="current-password" maxlength="32"
+              aria-describedby="passwordError">
+            <button class="password-visibility" id="passwordVisibilityButton"
+              type="button" aria-label="显示私人密钥"
+              aria-pressed="false">显示</button>
+          </div>
+        </div>
+        <div class="field" id="passwordConfirmField" hidden>
+          <label class="password-label" for="passwordConfirmInput">
+            再次确认私人密钥
+          </label>
+          <input class="password-input" id="passwordConfirmInput"
+            type="password" autocomplete="new-password" maxlength="32">
+        </div>
+        <button class="password-submit" id="passwordSubmitButton"
+          type="submit">进入我的空间</button>
         <p class="password-error" id="passwordError" role="alert"
           aria-live="assertive"></p>
       </form>
+      <p class="lock-local-note">
+        数据默认保存在本机，可随时导出备份，避免清缓存丢失。
+      </p>
+      <p class="lock-forgot-note">
+        忘记密钥需清除本机数据后重置；建议先在空间内导出 JSON 备份。
+      </p>
     </div>
   </section>
 
@@ -2385,7 +2931,8 @@
           </div>
         </div>
         <button class="privacy-button" id="securityOpenButton" type="button"
-          aria-label="隐私与自动锁定设置" title="隐私与自动锁定">
+          aria-label="修改私人密钥或立即锁定"
+          title="修改私人密钥或立即锁定">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10M6 10h12v9H6z"
               fill="none" stroke="currentColor" stroke-width="1.8"
@@ -2496,28 +3043,30 @@
         <span></span>
       </header>
       <div class="scroll-area" id="dailyScroll">
-        <div class="daily-top">
-          <div>
-            <p class="section-kicker">任务日期</p>
-            <h3 class="panel-date" id="dailyDateTitle">今天</h3>
+        <div id="dailyListChrome">
+          <div class="daily-top">
+            <div>
+              <p class="section-kicker">任务日期</p>
+              <h3 class="panel-date" id="dailyDateTitle">今天</h3>
+            </div>
+            <div class="date-switch" role="tablist"
+              aria-label="选择今天或明天">
+              <button id="todayTab" type="button" role="tab"
+                aria-selected="true" data-daily-kind="today">
+                今天 <span id="todayTabCount">0/0</span>
+              </button>
+              <button id="tomorrowTab" type="button" role="tab"
+                aria-selected="false" data-daily-kind="tomorrow">
+                明天 <span id="tomorrowTabCount">0/0</span>
+              </button>
+            </div>
           </div>
-          <div class="date-switch" role="tablist"
-            aria-label="选择今天或明天">
-            <button id="todayTab" type="button" role="tab"
-              aria-selected="true" data-daily-kind="today">
-              今天 <span id="todayTabCount">0/0</span>
-            </button>
-            <button id="tomorrowTab" type="button" role="tab"
-              aria-selected="false" data-daily-kind="tomorrow">
-              明天 <span id="tomorrowTabCount">0/0</span>
-            </button>
+          <div id="dailyNotice"></div>
+          <div class="section-heading">
+            <h3 id="dailyListTitle">今日任务</h3>
+            <button class="button primary compact" id="dailyAddButton"
+              type="button">＋ 新增</button>
           </div>
-        </div>
-        <div id="dailyNotice"></div>
-        <div class="section-heading">
-          <h3 id="dailyListTitle">今日任务</h3>
-          <button class="button primary compact" id="dailyAddButton"
-            type="button">＋ 新增</button>
         </div>
         <div id="dailyBody"></div>
       </div>
@@ -2556,28 +3105,28 @@
       <header class="layer-header">
         <button class="layer-close" type="button" data-close-layer="security"
           aria-label="关闭隐私设置">‹</button>
-        <h2 id="securityTitle">隐私与访问密码</h2>
+        <h2 id="securityTitle">私人密钥与隐私</h2>
         <span></span>
       </header>
       <div class="scroll-area">
         <form class="security-form" id="securityForm">
           <p class="security-note">
-            密码只保存在当前设备，以哈希形式记录。离开时仍处于未解锁状态，
-            重新进入页面需要再次输入密码。
+            这里的私人密钥只是当前设备上的前端本地门禁，不替代后端登录。
+            密钥以哈希形式保存在本机，离开后需重新验证。
           </p>
           <div class="field">
-            <label for="currentPasswordInput">当前密码</label>
+            <label for="currentPasswordInput">当前私人密钥</label>
             <input id="currentPasswordInput" name="currentPassword"
               type="password" autocomplete="current-password" maxlength="32"
               required>
           </div>
           <div class="field">
-            <label for="newPasswordInput">新密码（不改可留空）</label>
+            <label for="newPasswordInput">新的私人密钥（不修改可留空）</label>
             <input id="newPasswordInput" name="newPassword" type="password"
               autocomplete="new-password" maxlength="32">
           </div>
           <div class="field">
-            <label for="confirmPasswordInput">确认新密码</label>
+            <label for="confirmPasswordInput">再次确认新密钥</label>
             <input id="confirmPasswordInput" name="confirmPassword"
               type="password" autocomplete="new-password" maxlength="32">
           </div>
@@ -2591,13 +3140,20 @@
               <option value="0">不自动锁定</option>
             </select>
           </div>
+          <p class="security-note">
+            忘记私人密钥时，只能清除本机数据后重新设置；清除前请先回到
+            “总任务 → 本机与数据”导出 JSON 备份。
+          </p>
           <p class="field-hint" id="securityStatus" role="status"
             aria-live="polite"></p>
+          <p class="field-hint">
+            人生编辑器 <span data-app-version>v1.0.1</span>
+          </p>
           <div class="security-actions">
             <button class="button" id="manualLockButton" type="button">
               立即锁定
             </button>
-            <button class="button primary" type="submit">保存隐私设置</button>
+            <button class="button primary" type="submit">保存密钥与隐私设置</button>
           </div>
         </form>
       </div>
@@ -2611,6 +3167,7 @@
     (() => {
       "use strict";
 
+      const APP_VERSION = "v1.0.1";
       const DEFAULT_PASSWORD = "712518";
       const SCHEMA_VERSION = 2;
       const LEGACY_TASK_KEY = "monthly-battle-board-v1";
@@ -3004,6 +3561,16 @@
         passwordGate: document.getElementById("passwordGate"),
         passwordForm: document.getElementById("passwordForm"),
         passwordInput: document.getElementById("passwordInput"),
+        passwordInputLabel: document.getElementById("passwordInputLabel"),
+        passwordConfirmField: document.getElementById("passwordConfirmField"),
+        passwordConfirmInput: document.getElementById("passwordConfirmInput"),
+        passwordVisibilityButton: document.getElementById(
+          "passwordVisibilityButton"
+        ),
+        passwordSubmitButton: document.getElementById("passwordSubmitButton"),
+        passwordTitle: document.getElementById("passwordTitle"),
+        passwordCopy: document.getElementById("passwordCopy"),
+        lockDate: document.getElementById("lockDate"),
         passwordError: document.getElementById("passwordError"),
         appShell: document.getElementById("appShell"),
         homeView: document.getElementById("homeView"),
@@ -3035,6 +3602,7 @@
         dailyDialog: document.getElementById("dailyDialog"),
         dailyTitle: document.getElementById("dailyTitle"),
         dailyScroll: document.getElementById("dailyScroll"),
+        dailyListChrome: document.getElementById("dailyListChrome"),
         dailyDateTitle: document.getElementById("dailyDateTitle"),
         todayTab: document.getElementById("todayTab"),
         tomorrowTab: document.getElementById("tomorrowTab"),
@@ -3078,6 +3646,8 @@
       let lastActivityAt = Date.now();
       let securityState = {
         passwordHash: "",
+        hasPassword: false,
+        usesLegacyDefault: false,
         autoLockMinutes: 15
       };
 
@@ -3088,6 +3658,7 @@
         view: "home",
         panelKind: "today",
         dailyEditing: null,
+        dailyDetailId: "",
         annualEditingId: null,
         annualAdding: false,
         settings: {
@@ -3364,13 +3935,44 @@
         return fallbackPasswordHash(text);
       }
 
+      function hasExistingWorkspaceData() {
+        try {
+          for (let index = 0; index < window.localStorage.length; index += 1) {
+            const key = window.localStorage.key(index);
+            if (
+              key &&
+              (
+                key.startsWith(MONTH_PREFIX) ||
+                key.startsWith(ANNUAL_PREFIX) ||
+                key === INDEX_KEY ||
+                key === SETTINGS_KEY ||
+                key === LEGACY_TASK_KEY ||
+                key === LEGACY_OUTLINE_KEY
+              )
+            ) {
+              return true;
+            }
+          }
+        } catch (error) {
+          console.warn("检查本地工作区失败：", error);
+        }
+        return false;
+      }
+
       function loadSecurityState() {
-        const raw = safeParse(storageGet(SECURITY_KEY), {});
+        const stored = storageGet(SECURITY_KEY);
+        const raw = safeParse(stored, {});
         const minutes = Number(raw && raw.autoLockMinutes);
+        const passwordHash = raw && typeof raw.passwordHash === "string"
+          ? raw.passwordHash
+          : "";
+        const hasExistingKeyRecord = stored !== null;
+        const isExistingWorkspace = hasExistingKeyRecord ||
+          hasExistingWorkspaceData();
         return {
-          passwordHash: raw && typeof raw.passwordHash === "string"
-            ? raw.passwordHash
-            : "",
+          passwordHash,
+          hasPassword: isExistingWorkspace,
+          usesLegacyDefault: isExistingWorkspace && !passwordHash,
           autoLockMinutes: [0, 1, 5, 15, 30].includes(minutes)
             ? minutes
             : 15
@@ -3380,6 +3982,7 @@
       function saveSecurityState() {
         storageSet(SECURITY_KEY, JSON.stringify({
           passwordHash: securityState.passwordHash,
+          hasPassword: securityState.hasPassword !== false,
           autoLockMinutes: securityState.autoLockMinutes,
           updatedAt: Date.now()
         }));
@@ -3387,7 +3990,7 @@
 
       async function verifyPassword(value) {
         const input = String(value || "");
-        if (!securityState.passwordHash) {
+        if (securityState.usesLegacyDefault || !securityState.passwordHash) {
           const defaultHash = await hashPassword(DEFAULT_PASSWORD);
           const inputHash = await hashPassword(input);
           return inputHash === defaultHash;
@@ -3396,6 +3999,21 @@
           return fallbackPasswordHash(input) === securityState.passwordHash;
         }
         return (await hashPassword(input)) === securityState.passwordHash;
+      }
+
+      async function saveNewPrivateKey(value) {
+        securityState.passwordHash = await hashPassword(value);
+        securityState.hasPassword = true;
+        securityState.usesLegacyDefault = false;
+        saveSecurityState();
+      }
+
+      async function migrateLegacyDefaultKey() {
+        if (!securityState.usesLegacyDefault) return;
+        securityState.passwordHash = await hashPassword(DEFAULT_PASSWORD);
+        securityState.hasPassword = true;
+        securityState.usesLegacyDefault = false;
+        saveSecurityState();
       }
 
       function normalizeTask(raw) {
@@ -4322,9 +4940,9 @@
       function openSecurityDialog() {
         dom.securityForm.reset();
         dom.autoLockSelect.value = String(securityState.autoLockMinutes);
-        dom.securityStatus.textContent = securityState.passwordHash
-          ? "当前设备已启用自定义访问密码。"
-          : "当前仍使用初始访问密码 712518。";
+        dom.securityStatus.textContent = securityState.usesLegacyDefault
+          ? "当前仍兼容旧版私人密钥 712518，建议修改为自己的密钥。"
+          : "当前设备已启用私人密钥。";
         openLayer(dom.securityDialog, "security");
       }
 
@@ -4341,23 +4959,144 @@
       }
 
       function dailyTaskCardHtml(task) {
-        const note = task.progressNote
-          ? escapeHtml(task.progressNote)
-          : (task.description
-            ? escapeHtml(task.description)
-            : (task.planTime ? `计划 ${escapeHtml(task.planTime)}` : "暂无进度备注"));
+        const summary = task.description || task.progressNote || "暂无摘要";
+        const completed = task.status === "done";
         return `
-          <article class="task-card">
+          <article class="task-card daily-task-card${
+            completed ? " is-done" : ""
+          }">
+            <button class="task-quick-toggle" type="button"
+              data-action="toggle-daily-task"
+              data-task-id="${escapeHtml(task.id)}"
+              aria-pressed="${completed}"
+              aria-label="${
+                completed ? "将任务恢复为未完成" : "快速完成任务"
+              }"></button>
             <button class="task-card-button" type="button"
-              data-action="edit-daily-task"
+              data-action="open-daily-task"
               data-task-id="${escapeHtml(task.id)}">
               <span>
                 <span class="task-card-title">${escapeHtml(task.name)}</span>
-                <span class="task-card-note">${note}</span>
+                <span class="task-card-note">${escapeHtml(summary)}</span>
               </span>
-              ${statusChip(task.status)}
+              <span class="daily-task-state">${
+                completed ? "已完成" : "待完成"
+              }</span>
             </button>
           </article>
+        `;
+      }
+
+      function formatTaskTimestamp(timestamp) {
+        if (!timestamp) return "暂无记录";
+        return new Intl.DateTimeFormat("zh-CN", {
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(timestamp));
+      }
+
+      function dailyTaskDetailHtml(task) {
+        const sourceMonth = monthFromKey(task.date);
+        const statusActions = [];
+        if (task.status === "todo") {
+          statusActions.push(`
+            <button class="daily-status-action is-primary" type="button"
+              data-action="set-daily-task-status" data-status="doing"
+              data-task-id="${escapeHtml(task.id)}">开始</button>
+          `);
+        }
+        if (task.status !== "done") {
+          statusActions.push(`
+            <button class="daily-status-action${
+              task.status === "doing" ? " is-primary" : ""
+            }" type="button"
+              data-action="set-daily-task-status" data-status="done"
+              data-task-id="${escapeHtml(task.id)}">完成</button>
+          `);
+        } else {
+          statusActions.push(`
+            <button class="daily-status-action is-primary" type="button"
+              data-action="restore-daily-task"
+              data-task-id="${escapeHtml(task.id)}">恢复</button>
+          `);
+        }
+        const planTimeMeta = task.planTime
+          ? `<div><dt>计划时间</dt><dd>${escapeHtml(task.planTime)}</dd></div>`
+          : "";
+        return `
+          <section class="daily-detail" data-daily-detail
+            data-task-id="${escapeHtml(task.id)}"
+            data-source-month="${escapeHtml(sourceMonth)}">
+            <button class="daily-detail-back" type="button"
+              data-action="back-daily-list">‹ 返回任务列表</button>
+
+            <header class="daily-detail-hero">
+              <p class="daily-detail-kicker">TASK NOTE · ${
+                escapeHtml(formatDate(task.date))
+              }</p>
+              <h3 class="daily-detail-title">${escapeHtml(task.name)}</h3>
+              <p class="daily-detail-summary">${
+                task.description
+                  ? escapeHtml(task.description)
+                  : "这件事还没有补充摘要，可以直接写下当前进度。"
+              }</p>
+              <div class="daily-detail-statusbar">
+                <span class="daily-detail-status${
+                  task.status === "done" ? " is-done" : ""
+                }">${escapeHtml(STATUS_LABELS[task.status] || "未开始")}</span>
+                <button class="daily-detail-edit" type="button"
+                  data-action="edit-daily-task"
+                  data-task-id="${escapeHtml(task.id)}">编辑任务</button>
+              </div>
+            </header>
+
+            <div class="daily-detail-actions" aria-label="任务状态操作">
+              ${statusActions.join("")}
+            </div>
+
+            <form class="daily-detail-card daily-detail-note-form"
+              data-daily-note-form data-task-id="${escapeHtml(task.id)}"
+              data-source-month="${escapeHtml(sourceMonth)}"
+              data-dirty="false">
+              <h4>进度备注</h4>
+              <div class="field">
+                <label class="sr-only" for="dailyProgressNote">进度备注</label>
+                <textarea id="dailyProgressNote" name="progressNote"
+                  maxlength="1000"
+                  placeholder="记录当前进度、卡点或下一步">${
+                    escapeHtml(task.progressNote || "")
+                  }</textarea>
+              </div>
+              <div class="editor-actions">
+                <span></span>
+                <button class="button primary compact" type="submit">
+                  保存进度
+                </button>
+              </div>
+            </form>
+
+            <section class="daily-detail-card">
+              <h4>任务记录</h4>
+              <dl class="daily-detail-meta">
+                ${planTimeMeta}
+                <div>
+                  <dt>创建时间</dt>
+                  <dd>${escapeHtml(formatTaskTimestamp(task.createdAt))}</dd>
+                </div>
+                <div>
+                  <dt>更新时间</dt>
+                  <dd>${escapeHtml(formatTaskTimestamp(task.updatedAt))}</dd>
+                </div>
+              </dl>
+            </section>
+
+            <button class="daily-detail-delete" type="button"
+              data-action="delete-daily-detail-task"
+              data-task-id="${escapeHtml(task.id)}">删除这项任务</button>
+          </section>
         `;
       }
 
@@ -4373,13 +5112,10 @@
           .slice(0, 16);
         const prefix = `${safeEditorId}-${idPart}`;
         const beforeDone = task.statusBeforeDone === "doing" ? "doing" : "todo";
-        const statusButtons = ["todo", "doing", "done"].map((status) => `
-          <button type="button" role="radio"
-            aria-checked="${task.status === status ? "true" : "false"}"
-            data-status-choice="${status}">
-            ${STATUS_LABELS[status]}
-          </button>
-        `).join("");
+        const isDailyEditor = options.context === "daily";
+        const submitLabel = isDailyEditor
+          ? (editing ? "保存并开始" : "开始")
+          : (editing ? "保存修改" : "添加任务");
 
         const dateControl = dateEditable
           ? `
@@ -4398,7 +5134,8 @@
           `;
 
         return `
-          <form class="task-editor" data-task-editor
+          <form class="task-editor${isDailyEditor ? " daily-start-editor" : ""}"
+            data-task-editor
             data-context="${escapeHtml(options.context)}"
             data-task-id="${escapeHtml(task.id || "")}"
             data-source-month="${escapeHtml(sourceMonth)}"
@@ -4408,8 +5145,12 @@
             <h3 class="editor-title">${
               editing ? "编辑任务" : "新增任务"
             }</h3>
-            <input name="status" type="hidden"
-              value="${escapeHtml(task.status || "todo")}">
+            ${isDailyEditor ? `
+              <input name="status" type="hidden"
+                value="${escapeHtml(task.status || "todo")}">
+            ` : ""}
+            <input name="progressNote" type="hidden"
+              value="${escapeHtml(task.progressNote || "")}">
 
             <div class="field">
               <label for="${prefix}-name">任务名称 *</label>
@@ -4422,26 +5163,23 @@
                 data-error-for="name"></p>
             </div>
 
-            <div class="field">
-              <span class="field-label" id="${prefix}-status-label">状态</span>
-              <div class="segmented" role="radiogroup"
-                aria-labelledby="${prefix}-status-label">
-                ${statusButtons}
-              </div>
-              <p class="field-error" data-error-for="status"></p>
-            </div>
-
-            <div class="field">
-              <label for="${prefix}-progress">进度备注</label>
-              <textarea id="${prefix}-progress" name="progressNote"
-                maxlength="1000"
-                placeholder="记录当前进度、卡点或下一步"></textarea>
-              <p class="field-error" data-error-for="progressNote"></p>
-            </div>
-
             <details class="more-fields">
               <summary>更多字段</summary>
               <div class="more-fields-content">
+                ${!isDailyEditor ? `
+                  <div class="field">
+                    <label for="${prefix}-status">任务状态</label>
+                    <select id="${prefix}-status" name="status">
+                      ${Object.entries(STATUS_LABELS).map(([value, label]) => `
+                        <option value="${value}"${
+                          (task.status || "todo") === value ? " selected" : ""
+                        }>${label}</option>
+                      `).join("")}
+                    </select>
+                    <p class="field-error"
+                      data-error-for="status"></p>
+                  </div>
+                ` : ""}
                 <div class="field">
                   ${dateControl}
                   <p class="field-error"
@@ -4461,7 +5199,9 @@
                   <label for="${prefix}-description">执行描述</label>
                   <textarea id="${prefix}-description" name="description"
                     maxlength="500"
-                    placeholder="写清楚交付结果或下一步动作"></textarea>
+                    placeholder="写清楚交付结果或下一步动作">${
+                      escapeHtml(task.description || "")
+                    }</textarea>
                   <p class="field-error"
                     data-error-for="description"></p>
                 </div>
@@ -4493,7 +5233,7 @@
             <p class="form-storage-error" data-form-storage-error
               role="alert"></p>
             <div class="editor-actions">
-              ${editing ? `
+              ${editing && options.context === "drawer" ? `
                 <button class="button danger compact" type="button"
                   data-action="delete-task">删除</button>
               ` : "<span></span>"}
@@ -4501,7 +5241,7 @@
                 <button class="button compact" type="button"
                   data-action="cancel-task-editor">取消</button>
                 <button class="button primary" type="submit">
-                  ${editing ? "保存修改" : "添加任务"}
+                  ${submitLabel}
                 </button>
               </div>
             </div>
@@ -4556,7 +5296,22 @@
         const monthKey = monthFromKey(dateKey);
         const archived = isMonthArchived(monthKey);
 
+        if (state.dailyDetailId) {
+          const detailTask = tasks.find(
+            (task) => task.id === state.dailyDetailId
+          );
+          if (detailTask) {
+            dom.dailyTitle.textContent = "任务详情";
+            dom.dailyListChrome.hidden = true;
+            dom.dailyNotice.innerHTML = "";
+            dom.dailyBody.innerHTML = dailyTaskDetailHtml(detailTask);
+            return;
+          }
+          state.dailyDetailId = "";
+        }
+
         dom.dailyTitle.textContent = "每日任务单";
+        dom.dailyListChrome.hidden = false;
         dom.dailyDateTitle.textContent = `${formatDate(dateKey)} · ${
           isTomorrow ? "明天" : "今天"
         }`;
@@ -4695,6 +5450,11 @@
 
       function handleTaskSubmit(form) {
         const data = collectTaskForm(form);
+        const context = form.dataset.context;
+        if (context === "daily") {
+          data.status = "doing";
+          data.statusBeforeDone = "doing";
+        }
         const errors = validateTaskData(data);
         setFormErrors(form, errors);
         setFormStorageError(form, "");
@@ -4703,20 +5463,22 @@
         const editing = form.dataset.editing === "true";
         const taskId = form.dataset.taskId;
         const sourceMonth = form.dataset.sourceMonth;
-        const context = form.dataset.context;
 
         try {
+          let savedTask;
           if (editing) {
-            updateTask(sourceMonth, taskId, data);
+            savedTask = updateTask(sourceMonth, taskId, data);
           } else {
-            createTask(data);
+            savedTask = createTask(data);
           }
 
           if (context === "daily") {
             state.dailyEditing = null;
+            state.dailyDetailId = savedTask.id;
             renderDaily();
             renderMain();
-            showToast(editing ? "任务已保存。" : "任务已添加。");
+            dom.dailyScroll.scrollTop = 0;
+            showToast("已开始，任务保存成功。");
           } else if (context === "drawer") {
             state.drawer.editingTaskId = null;
             state.drawer.editingNew = false;
@@ -4735,9 +5497,74 @@
         }
       }
 
+      function findDailyTask(taskId) {
+        return tasksForDate(currentPanelDate()).find(
+          (task) => task.id === taskId
+        ) || null;
+      }
+
+      function changeDailyTaskStatus(taskId, nextStatus) {
+        const task = findDailyTask(taskId);
+        if (!task) throw new Error("没有找到这条任务。");
+        const status = Object.prototype.hasOwnProperty.call(
+          STATUS_LABELS,
+          nextStatus
+        )
+          ? nextStatus
+          : "todo";
+        const previousStatus = task.status === "done"
+          ? task.statusBeforeDone
+          : task.status;
+        const statusBeforeDone = previousStatus === "doing" ? "doing" : "todo";
+        return updateTask(monthFromKey(task.date), task.id, {
+          ...task,
+          status,
+          statusBeforeDone
+        });
+      }
+
+      function toggleDailyTaskStatus(taskId) {
+        const task = findDailyTask(taskId);
+        if (!task) return;
+        const nextStatus = task.status === "done"
+          ? (task.statusBeforeDone === "doing" ? "doing" : "todo")
+          : "done";
+        try {
+          changeDailyTaskStatus(taskId, nextStatus);
+          renderDaily();
+          renderMain();
+          showToast(nextStatus === "done" ? "任务已完成。" : "任务已恢复。");
+        } catch (error) {
+          showToast(error.message || "任务状态更新失败。", 3200);
+        }
+      }
+
+      function saveDailyTaskNote(form) {
+        const taskId = form.dataset.taskId;
+        const sourceMonth = form.dataset.sourceMonth;
+        const textarea = form.querySelector('[name="progressNote"]');
+        const documentData = getMonthDocument(sourceMonth);
+        const task = documentData.tasks.find((item) => item.id === taskId);
+        if (!task) {
+          showToast("没有找到这条任务。", 3200);
+          return;
+        }
+        try {
+          updateTask(sourceMonth, taskId, {
+            ...task,
+            progressNote: textarea.value.trim().slice(0, 1000)
+          });
+          form.dataset.dirty = "false";
+          renderDaily();
+          showToast("进度备注已保存。");
+        } catch (error) {
+          showToast(error.message || "进度备注保存失败。", 3600);
+        }
+      }
+
       function hasDirtyDailyEditor() {
         return Boolean(
-          dom.dailyBody.querySelector('[data-task-editor][data-dirty="true"]')
+          dom.dailyBody.querySelector('[data-dirty="true"]')
         );
       }
 
@@ -4751,6 +5578,7 @@
         }
         state.panelKind = kind;
         state.dailyEditing = null;
+        state.dailyDetailId = "";
         renderDaily();
         dom.dailyScroll.scrollTop = 0;
       }
@@ -6016,45 +6844,91 @@
         }
       }
 
-      function updateStatusChoice(button) {
-        const control = button.closest(".segmented");
-        const form = button.closest("form");
-        const hidden = form && form.querySelector('[name="status"]');
-        if (!control || !form || !hidden) return;
-        const next = button.dataset.statusChoice;
-        const current = hidden.value;
-        if (!Object.prototype.hasOwnProperty.call(STATUS_LABELS, next)) return;
+      function renderLockScreenDate() {
+        dom.lockDate.textContent = formatFullDate(state.todayKey);
+      }
 
-        if (next === "done" && current !== "done") {
-          form.dataset.beforeDone = current === "doing" ? "doing" : "todo";
-        } else if (next !== "done") {
-          form.dataset.beforeDone = next === "doing" ? "doing" : "todo";
-        }
+      function setPasswordVisibility(visible) {
+        const type = visible ? "text" : "password";
+        dom.passwordInput.type = type;
+        dom.passwordConfirmInput.type = type;
+        dom.passwordVisibilityButton.textContent = visible ? "隐藏" : "显示";
+        dom.passwordVisibilityButton.setAttribute(
+          "aria-pressed",
+          String(visible)
+        );
+        dom.passwordVisibilityButton.setAttribute(
+          "aria-label",
+          visible ? "隐藏私人密钥" : "显示私人密钥"
+        );
+      }
 
-        hidden.value = next;
-        control.querySelectorAll("[data-status-choice]").forEach((choice) => {
-          choice.setAttribute(
-            "aria-checked",
-            String(choice.dataset.statusChoice === next)
-          );
-        });
-        markFormDirty(form);
+      function configurePasswordGate(message = "") {
+        const setupMode = !securityState.hasPassword;
+        dom.passwordTitle.textContent = "解锁你的私人空间";
+        dom.passwordCopy.textContent =
+          "这里只属于你。记录今天，编辑未来。";
+        dom.passwordInputLabel.textContent = "私人密钥";
+        dom.passwordConfirmField.hidden = !setupMode;
+        dom.passwordSubmitButton.textContent = setupMode
+          ? "设置并进入"
+          : "进入我的空间";
+        dom.passwordInput.value = "";
+        dom.passwordConfirmInput.value = "";
+        dom.passwordError.textContent = message;
+        setPasswordVisibility(false);
+        renderLockScreenDate();
       }
 
       function bindPasswordGate() {
+        configurePasswordGate();
         dom.passwordInput.focus();
+        dom.passwordVisibilityButton.addEventListener("click", () => {
+          setPasswordVisibility(dom.passwordInput.type === "password");
+        });
         dom.passwordForm.addEventListener("submit", async (event) => {
           event.preventDefault();
-          const submitButton = dom.passwordForm.querySelector(
-            'button[type="submit"]'
-          );
-          submitButton.disabled = true;
-          const verified = await verifyPassword(dom.passwordInput.value);
-          submitButton.disabled = false;
+          dom.passwordSubmitButton.disabled = true;
+          const input = dom.passwordInput.value;
+          if (!securityState.hasPassword) {
+            if (input.length < 4) {
+              dom.passwordSubmitButton.disabled = false;
+              dom.passwordError.textContent = "私人密钥至少需要 4 位。";
+              dom.passwordInput.focus();
+              return;
+            }
+            if (input !== dom.passwordConfirmInput.value) {
+              dom.passwordSubmitButton.disabled = false;
+              dom.passwordError.textContent = "两次输入不一致，请再确认一次。";
+              dom.passwordConfirmInput.focus();
+              return;
+            }
+            try {
+              await saveNewPrivateKey(input);
+            } catch (error) {
+              dom.passwordSubmitButton.disabled = false;
+              dom.passwordError.textContent =
+                error.message || "私人密钥保存失败，请再试一次。";
+              return;
+            }
+            dom.passwordError.textContent = "";
+            dom.passwordInput.value = "";
+            dom.passwordConfirmInput.value = "";
+            dom.passwordSubmitButton.disabled = false;
+            unlockWorkspace();
+            return;
+          }
+          const verified = await verifyPassword(input);
+          dom.passwordSubmitButton.disabled = false;
           if (!verified) {
-            dom.passwordError.textContent = "密码错误，请重新输入。";
+            dom.passwordError.textContent = "口令不对，再试一次";
             dom.passwordInput.select();
             return;
+          }
+          try {
+            await migrateLegacyDefaultKey();
+          } catch (error) {
+            console.warn("旧口令迁移记录失败：", error);
           }
           dom.passwordError.textContent = "";
           dom.passwordInput.value = "";
@@ -6066,9 +6940,12 @@
         dom.dailyBody.textContent = "";
         dom.drawerBody.textContent = "";
         dom.annualBody.textContent = "";
+        dom.dailyListChrome.hidden = false;
         dom.todayCount.textContent = "0/0";
         dom.tomorrowCount.textContent = "0/0";
         dom.stageCount.textContent = "0/0";
+        state.dailyEditing = null;
+        state.dailyDetailId = "";
       }
 
       function lockWorkspace(message = "", options = {}) {
@@ -6089,9 +6966,8 @@
         dom.appShell.hidden = true;
         dom.appShell.setAttribute("aria-hidden", "true");
         dom.passwordGate.hidden = false;
-        dom.passwordInput.value = "";
-        dom.passwordError.textContent = message;
         clearSensitiveContent();
+        configurePasswordGate(message);
         dom.passwordInput.focus();
         return true;
       }
@@ -6163,12 +7039,16 @@
         reminderTimer = window.setInterval(() => {
           const nextToday = localDateKey(new Date());
           if (syncTodayContext(nextToday)) {
-            renderMain();
-            if (dom.dailyDialog.open) renderDaily();
-            if (dom.drawerDialog.open) {
-              renderDrawer({ preserveScroll: true, focusEditor: false });
+            if (dom.appShell.hidden) {
+              renderLockScreenDate();
+            } else {
+              renderMain();
+              if (dom.dailyDialog.open) renderDaily();
+              if (dom.drawerDialog.open) {
+                renderDrawer({ preserveScroll: true, focusEditor: false });
+              }
+              if (dom.annualDialog.open) renderAnnual();
             }
-            if (dom.annualDialog.open) renderAnnual();
           }
           checkReminders();
           maybeAutoLock();
@@ -6180,6 +7060,7 @@
       function openDailyPanel(kind) {
         state.panelKind = kind === "tomorrow" ? "tomorrow" : "today";
         state.dailyEditing = null;
+        state.dailyDetailId = "";
         renderDaily();
         openLayer(dom.dailyDialog, "daily");
         dom.dailyScroll.scrollTop = 0;
@@ -6288,14 +7169,84 @@
           if (nameInput) nameInput.focus();
         });
 
+        dom.dailyBody.addEventListener("submit", (event) => {
+          const noteForm = event.target.closest("[data-daily-note-form]");
+          if (!noteForm) return;
+          event.preventDefault();
+          saveDailyTaskNote(noteForm);
+        });
+
         dom.dailyBody.addEventListener("click", (event) => {
-          const editButton = event.target.closest('[data-action="edit-daily-task"]');
-          if (editButton) {
+          const actionElement = event.target.closest("[data-action]");
+          if (!actionElement) return;
+          const action = actionElement.dataset.action;
+          const taskId = actionElement.dataset.taskId || "";
+
+          if (action === "open-daily-task") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            state.dailyEditing = null;
+            state.dailyDetailId = taskId;
+            renderDaily();
+            dom.dailyScroll.scrollTop = 0;
+            return;
+          }
+
+          if (action === "toggle-daily-task") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            toggleDailyTaskStatus(taskId);
+            return;
+          }
+
+          if (action === "set-daily-task-status") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            try {
+              changeDailyTaskStatus(taskId, actionElement.dataset.status);
+              renderDaily();
+              renderMain();
+              showToast(
+                actionElement.dataset.status === "done"
+                  ? "任务已完成。"
+                  : "任务已开始。"
+              );
+            } catch (error) {
+              showToast(error.message || "任务状态更新失败。", 3200);
+            }
+            return;
+          }
+
+          if (action === "restore-daily-task") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            const task = findDailyTask(taskId);
+            if (!task) return;
+            const restoredStatus = task.statusBeforeDone === "doing"
+              ? "doing"
+              : "todo";
+            try {
+              changeDailyTaskStatus(taskId, restoredStatus);
+              renderDaily();
+              renderMain();
+              showToast("任务已恢复。");
+            } catch (error) {
+              showToast(error.message || "任务恢复失败。", 3200);
+            }
+            return;
+          }
+
+          if (action === "back-daily-list") {
+            if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
+            state.dailyDetailId = "";
+            renderDaily();
+            dom.dailyScroll.scrollTop = 0;
+            return;
+          }
+
+          if (action === "edit-daily-task") {
             if (hasDirtyDailyEditor() && !confirmDiscardEditor()) return;
             state.dailyEditing = {
               mode: "edit",
-              id: editButton.dataset.taskId
+              id: taskId
             };
+            state.dailyDetailId = "";
             renderDaily();
             dom.dailyScroll.scrollTop = 0;
             const nameInput = dom.dailyBody.querySelector('[name="name"]');
@@ -6303,34 +7254,32 @@
             return;
           }
 
-          const cancelButton = event.target.closest(
-            '[data-action="cancel-task-editor"]'
-          );
-          if (cancelButton) {
+          if (action === "cancel-task-editor") {
             if (!confirmDiscardEditor()) return;
             state.dailyEditing = null;
             renderDaily();
             return;
           }
 
-          const deleteButton = event.target.closest(
-            '[data-action="delete-task"]'
-          );
-          if (!deleteButton) return;
-          const form = deleteButton.closest("[data-task-editor]");
-          if (!form) return;
-          if (!window.confirm("确定删除这条任务吗？删除后不可恢复。")) return;
-          try {
-            deleteTask(form.dataset.sourceMonth, form.dataset.taskId);
-            state.dailyEditing = null;
-            renderDaily();
-            renderMain();
-            showToast("任务已删除。");
-          } catch (error) {
-            setFormStorageError(
-              form,
-              error.message || "删除失败，请重试。"
-            );
+          if (action === "delete-daily-detail-task") {
+            const task = findDailyTask(taskId);
+            if (!task) return;
+            if (!window.confirm("确定删除这条任务吗？")) return;
+            if (!window.confirm(
+              "最后确认：删除后无法恢复，确定继续吗？"
+            )) {
+              return;
+            }
+            try {
+              deleteTask(monthFromKey(task.date), task.id);
+              state.dailyDetailId = "";
+              state.dailyEditing = null;
+              renderDaily();
+              renderMain();
+              showToast("任务已删除。");
+            } catch (error) {
+              showToast(error.message || "删除失败，请重试。", 3600);
+            }
           }
         });
       }
@@ -6681,22 +7630,24 @@
           dom.securityStatus.textContent = "正在验证当前密码…";
           const verified = await verifyPassword(currentPassword);
           if (!verified) {
-            dom.securityStatus.textContent = "当前密码不正确。";
+            dom.securityStatus.textContent = "口令不对，再试一次";
             dom.currentPasswordInput.select();
             return;
           }
           if (newPassword || confirmPassword) {
             if (newPassword.length < 4) {
-              dom.securityStatus.textContent = "新密码至少需要 4 位。";
+              dom.securityStatus.textContent = "新私人密钥至少需要 4 位。";
               dom.newPasswordInput.focus();
               return;
             }
             if (newPassword !== confirmPassword) {
-              dom.securityStatus.textContent = "两次输入的新密码不一致。";
+              dom.securityStatus.textContent = "两次输入的新私人密钥不一致。";
               dom.confirmPasswordInput.focus();
               return;
             }
             securityState.passwordHash = await hashPassword(newPassword);
+            securityState.hasPassword = true;
+            securityState.usesLegacyDefault = false;
           }
           securityState.autoLockMinutes = Number(
             dom.autoLockSelect.value
@@ -6711,7 +7662,7 @@
             dom.newPasswordInput.value = "";
             dom.confirmPasswordInput.value = "";
             dom.securityStatus.textContent = newPassword
-              ? "访问密码与自动锁定设置已保存。"
+              ? "私人密钥与自动锁定设置已保存。"
               : "自动锁定设置已保存。";
             showToast("隐私设置已保存。");
           } catch (error) {
@@ -6721,7 +7672,7 @@
         });
 
         dom.manualLockButton.addEventListener("click", () => {
-          lockWorkspace("已手动锁定，请重新输入访问密码。");
+          lockWorkspace("已手动锁定，请重新输入私人密钥。");
         });
 
         ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
@@ -6732,42 +7683,6 @@
       }
 
       function bindTaskForms() {
-        document.addEventListener("click", (event) => {
-          const statusButton = event.target.closest("[data-status-choice]");
-          if (!statusButton) return;
-          updateStatusChoice(statusButton);
-        });
-
-        document.addEventListener("keydown", (event) => {
-          const statusButton = event.target.closest(
-            ".segmented [data-status-choice]"
-          );
-          if (
-            !statusButton ||
-            !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(
-              event.key
-            )
-          ) {
-            return;
-          }
-          event.preventDefault();
-          const buttons = [
-            ...statusButton.closest(".segmented")
-              .querySelectorAll("[data-status-choice]")
-          ];
-          const currentIndex = buttons.indexOf(statusButton);
-          const direction = ["ArrowRight", "ArrowDown"].includes(event.key)
-            ? 1
-            : -1;
-          const next = buttons[
-            (currentIndex + direction + buttons.length) % buttons.length
-          ];
-          if (next) {
-            updateStatusChoice(next);
-            next.focus();
-          }
-        });
-
         document.addEventListener("input", (event) => {
           const form = event.target.closest("form[data-dirty]");
           markFormDirty(form);
@@ -6914,8 +7829,11 @@
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && appStarted) {
             maybeAutoLock();
-            if (dom.appShell.hidden) return;
             const nextToday = localDateKey(new Date());
+            if (dom.appShell.hidden) {
+              if (syncTodayContext(nextToday)) renderLockScreenDate();
+              return;
+            }
             if (syncTodayContext(nextToday)) {
               renderMain();
               if (dom.dailyDialog.open) renderDaily();
@@ -6927,6 +7845,9 @@
       }
 
       securityState = loadSecurityState();
+      document.querySelectorAll("[data-app-version]").forEach((element) => {
+        element.textContent = APP_VERSION;
+      });
       bindPasswordGate();
       bindMainEvents();
       bindLayerEvents();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "life-editor-gold-v4";
+const CACHE_NAME = "saiweda-life-editor-v1.0.1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -26,7 +26,10 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.startsWith("life-editor-") && key !== CACHE_NAME)
+          .filter((key) => (
+            key.startsWith("life-editor-") ||
+            key.startsWith("saiweda-life-editor-")
+          ) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
