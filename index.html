@@ -6,7 +6,7 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E0B07">
   <meta name="description" content="把日子过成作品。人生编辑器，记录目标、月度计划与年度成长。">
-  <meta name="app-version" content="v1.0.4-t2">
+  <meta name="app-version" content="v1.0.4">
   <meta name="application-name" content="人生编辑器">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3594,8 +3594,94 @@
       opacity: 0.78;
     }
 
+    /* T3: optional access verification and local body records */
+    .body-record-entry {
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      margin: 10px 0 4px;
+      padding: 12px 14px;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-align: left;
+      background:
+        linear-gradient(145deg, rgba(246, 212, 122, 0.09), transparent 60%),
+        #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .body-record-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .body-record-entry > span:nth-child(2) {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .body-record-entry strong,
+    .body-record-entry small {
+      display: block;
+    }
+
+    .body-record-entry strong {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .body-record-entry small {
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.73rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .body-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .body-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .body-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+
+    .body-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .archive-entry.is-wide {
+      grid-column: 1 / -1;
+    }
+
     @media (max-width: 560px) {
       .capsule-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .body-form-grid {
         grid-template-columns: 1fr;
       }
 
@@ -3625,7 +3711,7 @@
   </style>
 </head>
 <body>
-  <section class="password-gate" id="passwordGate" role="dialog"
+  <section class="password-gate" id="passwordGate" role="dialog" hidden
     aria-modal="true" aria-labelledby="passwordTitle">
     <span class="gate-particle particle-1" aria-hidden="true"></span>
     <span class="gate-particle particle-2" aria-hidden="true"></span>
@@ -3641,13 +3727,13 @@
             <span>LIFE EDITOR</span>
           </div>
         </div>
-        <span class="app-version" data-app-version>v1.0.4-t2</span>
+        <span class="app-version" data-app-version>v1.0.4</span>
       </div>
       <p class="password-kicker">PRIVATE WORKSPACE / LIFE EDITOR</p>
       <p class="lock-date" id="lockDate">正在读取今日日期</p>
-      <h1 id="passwordTitle">解锁你的私人空间</h1>
+      <h1 id="passwordTitle">输入私人密钥</h1>
       <p class="password-copy" id="passwordCopy">
-        这里只属于你。记录今天，编辑未来。
+        当前设备已开启打开验证，请输入私人密钥。
       </p>
       <form class="password-form" id="passwordForm">
         <div class="field">
@@ -3678,7 +3764,7 @@
         数据默认保存在本机，可随时导出备份，避免清缓存丢失。
       </p>
       <p class="lock-forgot-note">
-        忘记密钥需清除本机数据后重置；建议先在空间内导出 JSON 备份。
+        私人密钥仅用于本机打开验证，不影响数据的离线保存与导出。
       </p>
     </div>
   </section>
@@ -3757,6 +3843,14 @@
           <span>
             <strong>年度册</strong>
             <small>年度产出</small>
+          </span>
+        </button>
+        <button class="archive-entry is-wide" id="trustCommitmentButton"
+          type="button">
+          <span class="archive-entry-mark" aria-hidden="true">§</span>
+          <span>
+            <strong>承诺与条款</strong>
+            <small>定价 · 退款 · 停服可读 · 随时导出</small>
           </span>
         </button>
       </div>
@@ -3857,6 +3951,15 @@
             </div>
           </div>
           <div id="dailyNotice"></div>
+          <button class="body-record-entry" id="bodyRecordEntryButton"
+            type="button" hidden>
+            <span class="body-record-mark" aria-hidden="true">♡</span>
+            <span>
+              <strong>身体轻记录</strong>
+              <small id="bodyRecordSummary">今日尚未记录</small>
+            </span>
+            <span aria-hidden="true">›</span>
+          </button>
           <div class="section-heading">
             <h3 id="dailyListTitle">今日任务</h3>
             <button class="button primary compact" id="dailyAddButton"
@@ -3900,20 +4003,24 @@
       <header class="layer-header">
         <button class="layer-close" type="button" data-close-layer="security"
           aria-label="关闭隐私设置">‹</button>
-        <h2 id="securityTitle">私人密钥与隐私</h2>
+        <h2 id="securityTitle">隐私与访问设置</h2>
         <span></span>
       </header>
       <div class="scroll-area">
         <form class="security-form" id="securityForm">
           <p class="security-note">
-            这里的私人密钥只是当前设备上的前端本地门禁，不替代后端登录。
-            密钥以哈希形式保存在本机，离开后需重新验证。
+            默认直接打开本机工作区。你可以按需开启打开验证；密钥只以哈希形式保存在本机。
           </p>
           <div class="field">
-            <label for="currentPasswordInput">当前私人密钥</label>
+            <label class="security-check" for="requirePasswordOnOpenInput">
+              <input id="requirePasswordOnOpenInput" type="checkbox">
+              打开时需要私人密钥
+            </label>
+          </div>
+          <div class="field">
+            <label for="currentPasswordInput">当前私人密钥（修改或开启时填写）</label>
             <input id="currentPasswordInput" name="currentPassword"
-              type="password" autocomplete="current-password" maxlength="32"
-              required>
+              type="password" autocomplete="current-password" maxlength="32">
           </div>
           <div class="field">
             <label for="newPasswordInput">新的私人密钥（不修改可留空）</label>
@@ -3947,9 +4054,14 @@
               播放背景音乐
             </label>
           </div>
+          <div class="field">
+            <label class="security-check" for="bodyRecordsEnabledInput">
+              <input id="bodyRecordsEnabledInput" type="checkbox">
+              启用身体轻记录（仅保存在本机）
+            </label>
+          </div>
           <p class="security-note">
-            忘记私人密钥时，只能清除本机数据后重新设置；清除前请先回到
-            “总任务 → 本机与数据”导出 JSON 备份。
+            身体记录不会进入通用 JSON 备份或年度册。关闭入口不会删除已经保存在本机的数据。
           </p>
           <p class="field-hint" id="securityStatus" role="status"
             aria-live="polite"></p>
@@ -3957,13 +4069,13 @@
             当前权益：<span id="entitlementStatus">免费版</span>
           </p>
           <p class="field-hint">
-            人生编辑器 <span data-app-version>v1.0.4-t2</span>
+            人生编辑器 <span data-app-version>v1.0.4</span>
           </p>
           <div class="security-actions">
             <button class="button" id="manualLockButton" type="button">
               立即锁定
             </button>
-            <button class="button primary" type="submit">保存密钥与隐私设置</button>
+            <button class="button primary" type="submit">保存隐私设置</button>
           </div>
         </form>
       </div>
@@ -4005,15 +4117,32 @@
     </div>
   </dialog>
 
+  <dialog class="layer-dialog drawer-dialog body-dialog"
+    id="bodyDialog" aria-labelledby="bodyDialogTitle">
+    <div class="layer-surface">
+      <header class="layer-header">
+        <button class="layer-close" type="button" data-close-layer="body"
+          aria-label="关闭身体轻记录">‹</button>
+        <h2 id="bodyDialogTitle">身体轻记录</h2>
+        <span></span>
+      </header>
+      <div class="scroll-area" id="bodyBody"></div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="backgroundMusic" src="./assets/bgm/bgm.mp3" loop
     preload="none"></audio>
 
+  <script src="./src/version.js"></script>
   <script>
     (() => {
       "use strict";
 
-      const APP_VERSION = "v1.0.4-t2";
+      const APP_VERSION = (
+        window.LifeEditorVersion &&
+        window.LifeEditorVersion.app
+      ) || "v1.0.4";
       const DEFAULT_PASSWORD = "712518";
       const SCHEMA_VERSION = 2;
       const LEGACY_TASK_KEY = "monthly-battle-board-v1";
@@ -4028,6 +4157,7 @@
       const TIME_CAPSULES_KEY = "life-editor-time-capsules-v1";
       const YEARBOOKS_KEY = "life-editor-yearbooks-v1";
       const ENTITLEMENT_KEY = "life-editor-entitlement-v1";
+      const BODY_RECORDS_KEY = "life-editor-body-v1";
       const HISTORY_LAYER_KEY = "planBoardLayer";
       const REMINDER_WINDOW_MS = 10 * 60 * 1000;
       const CAPSULE_TERMS = [1, 3, 5];
@@ -4091,6 +4221,9 @@
         annualTasksButton: document.getElementById("annualTasksButton"),
         timeCapsulesButton: document.getElementById("timeCapsulesButton"),
         yearbookButton: document.getElementById("yearbookButton"),
+        trustCommitmentButton: document.getElementById(
+          "trustCommitmentButton"
+        ),
         securityOpenButton: document.getElementById("securityOpenButton"),
         homeQuoteCard: document.getElementById("homeQuoteCard"),
         monthBackButton: document.getElementById("monthBackButton"),
@@ -4123,6 +4256,10 @@
         dailyListTitle: document.getElementById("dailyListTitle"),
         dailyAddButton: document.getElementById("dailyAddButton"),
         dailyBody: document.getElementById("dailyBody"),
+        bodyRecordEntryButton: document.getElementById(
+          "bodyRecordEntryButton"
+        ),
+        bodyRecordSummary: document.getElementById("bodyRecordSummary"),
         drawerDialog: document.getElementById("drawerDialog"),
         drawerTitle: document.getElementById("drawerTitle"),
         drawerBody: document.getElementById("drawerBody"),
@@ -4133,16 +4270,24 @@
         capsuleBody: document.getElementById("capsuleBody"),
         yearbookDialog: document.getElementById("yearbookDialog"),
         yearbookBody: document.getElementById("yearbookBody"),
+        bodyDialog: document.getElementById("bodyDialog"),
+        bodyBody: document.getElementById("bodyBody"),
         securityDialog: document.getElementById("securityDialog"),
         securityForm: document.getElementById("securityForm"),
         currentPasswordInput: document.getElementById("currentPasswordInput"),
         newPasswordInput: document.getElementById("newPasswordInput"),
         confirmPasswordInput: document.getElementById("confirmPasswordInput"),
+        requirePasswordOnOpenInput: document.getElementById(
+          "requirePasswordOnOpenInput"
+        ),
         autoLockSelect: document.getElementById("autoLockSelect"),
         securityStatus: document.getElementById("securityStatus"),
         showDailyQuoteInput: document.getElementById("showDailyQuoteInput"),
         backgroundMusicEnabledInput: document.getElementById(
           "backgroundMusicEnabledInput"
+        ),
+        bodyRecordsEnabledInput: document.getElementById(
+          "bodyRecordsEnabledInput"
         ),
         entitlementStatus: document.getElementById("entitlementStatus"),
         manualLockButton: document.getElementById("manualLockButton"),
@@ -4179,8 +4324,7 @@
       let securityState = {
         passwordHash: "",
         hasPassword: false,
-        usesLegacyDefault: false,
-        needsKeyUpgrade: false,
+        requirePasswordOnOpen: false,
         autoLockMinutes: 15
       };
       let dailyGrid = {
@@ -4201,6 +4345,10 @@
         active: true,
         codeId: "",
         activatedAt: 0
+      };
+      let bodyRecordStore = {
+        version: 1,
+        records: {}
       };
       const quotesState = {
         status: "idle",
@@ -4235,7 +4383,8 @@
           muted: false,
           audioDockCollapsed: true,
           showDailyQuote: true,
-          backgroundMusicEnabled: true
+          backgroundMusicEnabled: true,
+          bodyRecordsEnabled: false
         },
         remindedThisSession: new Set(),
         drawer: {
@@ -4770,7 +4919,8 @@
                 key === LEGACY_TASK_KEY ||
                 key === LEGACY_OUTLINE_KEY ||
                 key === DAILY_GRID_KEY ||
-                key === TIME_CAPSULES_KEY
+                key === TIME_CAPSULES_KEY ||
+                key === BODY_RECORDS_KEY
               )
             ) {
               return true;
@@ -5100,12 +5250,6 @@
         return false;
       }
 
-      function isKeySetupMode() {
-        return !securityState.hasPassword ||
-          securityState.usesLegacyDefault ||
-          securityState.needsKeyUpgrade;
-      }
-
       function hasExistingWorkspaceData() {
         try {
           for (let index = 0; index < window.localStorage.length; index += 1) {
@@ -5122,6 +5266,8 @@
                 key === ONBOARDING_KEY ||
                 key === DAILY_GRID_KEY ||
                 key === TIME_CAPSULES_KEY ||
+                key === YEARBOOKS_KEY ||
+                key === BODY_RECORDS_KEY ||
                 key === ENTITLEMENT_KEY
               )
             ) {
@@ -5136,29 +5282,38 @@
 
       function loadSecurityState() {
         const stored = storageGet(SECURITY_KEY);
-        const raw = safeParse(stored, {});
+        const raw = safeParse(stored, null);
         const minutes = Number(raw && raw.autoLockMinutes);
         const passwordHash = raw && typeof raw.passwordHash === "string"
           ? raw.passwordHash
           : "";
-        const hasExistingKeyRecord = stored !== null;
-        const isExistingWorkspace = hasExistingKeyRecord ||
-          hasExistingWorkspaceData();
+        const hasPassword = Boolean(passwordHash);
         return {
           passwordHash,
-          hasPassword: isExistingWorkspace,
-          usesLegacyDefault: isExistingWorkspace && !passwordHash,
-          needsKeyUpgrade: false,
+          hasPassword,
+          requirePasswordOnOpen: Boolean(
+            hasPassword &&
+            raw &&
+            raw.requirePasswordOnOpen === true
+          ),
           autoLockMinutes: [0, 1, 5, 15, 30].includes(minutes)
             ? minutes
             : 15
         };
       }
 
+      function requiresPasswordOnOpen() {
+        return Boolean(
+          securityState.requirePasswordOnOpen &&
+          securityState.passwordHash
+        );
+      }
+
       function saveSecurityState() {
         storageSet(SECURITY_KEY, JSON.stringify({
           passwordHash: securityState.passwordHash,
-          hasPassword: securityState.hasPassword !== false,
+          hasPassword: Boolean(securityState.passwordHash),
+          requirePasswordOnOpen: requiresPasswordOnOpen(),
           autoLockMinutes: securityState.autoLockMinutes,
           updatedAt: Date.now()
         }));
@@ -5166,21 +5321,13 @@
 
       async function verifyPassword(value) {
         const input = String(value || "");
-        if (securityState.usesLegacyDefault || !securityState.passwordHash) {
+        if (!securityState.passwordHash) {
           return false;
         }
         if (securityState.passwordHash.startsWith("fnv1a$")) {
           return fallbackPasswordHash(input) === securityState.passwordHash;
         }
         return (await hashPassword(input)) === securityState.passwordHash;
-      }
-
-      async function saveNewPrivateKey(value) {
-        securityState.passwordHash = await hashPassword(value);
-        securityState.hasPassword = true;
-        securityState.usesLegacyDefault = false;
-        securityState.needsKeyUpgrade = false;
-        saveSecurityState();
       }
 
       function normalizeTask(raw) {
@@ -5680,6 +5827,9 @@
           showDailyQuote: !(raw && raw.showDailyQuote === false),
           backgroundMusicEnabled: !(
             raw && raw.backgroundMusicEnabled === false
+          ),
+          bodyRecordsEnabled: Boolean(
+            raw && raw.bodyRecordsEnabled === true
           )
         };
       }
@@ -5899,6 +6049,247 @@
           (capsule) => capsule.dueDate <= todayKey &&
             capsule.status !== "locked"
         );
+      }
+
+      /* T3: local-only body light records */
+      function normalizeBodyNumber(value, min, max, integer = false) {
+        if (value === "" || value === null || value === undefined) return null;
+        const number = Number(value);
+        if (
+          !Number.isFinite(number) ||
+          number < min ||
+          number > max
+        ) {
+          return null;
+        }
+        return integer ? Math.round(number) : Math.round(number * 100) / 100;
+      }
+
+      function normalizeBodyRecord(raw, dateKey) {
+        if (!validDateKey(dateKey) || !raw || typeof raw !== "object") {
+          return null;
+        }
+        const record = {
+          date: dateKey,
+          weightKg: normalizeBodyNumber(raw.weightKg, 0.01, 500),
+          sleepHours: normalizeBodyNumber(raw.sleepHours, 0, 24),
+          exerciseMinutes: normalizeBodyNumber(
+            raw.exerciseMinutes,
+            0,
+            1440,
+            true
+          ),
+          waterMl: normalizeBodyNumber(raw.waterMl, 0, 20000, true),
+          mood: normalizeBodyNumber(raw.mood, 1, 5, true),
+          createdAt: Math.max(0, Number(raw.createdAt) || 0),
+          updatedAt: Math.max(0, Number(raw.updatedAt) || 0)
+        };
+        const hasValue = [
+          record.weightKg,
+          record.sleepHours,
+          record.exerciseMinutes,
+          record.waterMl,
+          record.mood
+        ].some((value) => value !== null);
+        return hasValue ? record : null;
+      }
+
+      function normalizeBodyRecordStore(raw) {
+        const records = {};
+        if (raw && raw.records && typeof raw.records === "object") {
+          Object.entries(raw.records).forEach(([dateKey, value]) => {
+            const record = normalizeBodyRecord(value, dateKey);
+            if (record) records[dateKey] = record;
+          });
+        }
+        return { version: 1, records };
+      }
+
+      function loadBodyRecords() {
+        bodyRecordStore = normalizeBodyRecordStore(
+          safeParse(storageGet(BODY_RECORDS_KEY), null)
+        );
+      }
+
+      function saveBodyRecords() {
+        bodyRecordStore = normalizeBodyRecordStore(bodyRecordStore);
+        try {
+          storageSet(
+            BODY_RECORDS_KEY,
+            JSON.stringify(bodyRecordStore)
+          );
+        } catch (error) {
+          console.warn("保存身体记录失败：", error);
+          showToast("身体记录保存失败，请检查本地存储。", 3600);
+          throw error;
+        }
+      }
+
+      function getBodyRecord(dateKey) {
+        return bodyRecordStore.records[dateKey] || null;
+      }
+
+      function parseBodyRecordForm(form) {
+        const readNumber = (name, min, max, integer, label) => {
+          const input = form.querySelector(`[name="${name}"]`);
+          const raw = input ? String(input.value || "").trim() : "";
+          if (!raw) return null;
+          const value = Number(raw);
+          if (
+            !Number.isFinite(value) ||
+            value < min ||
+            value > max ||
+            (integer && !Number.isInteger(value))
+          ) {
+            throw new Error(`${label}超出可记录范围。`);
+          }
+          return integer ? value : Math.round(value * 100) / 100;
+        };
+        const values = {
+          weightKg: readNumber("weightKg", 0.01, 500, false, "体重"),
+          sleepHours: readNumber("sleepHours", 0, 24, false, "睡眠"),
+          exerciseMinutes: readNumber(
+            "exerciseMinutes",
+            0,
+            1440,
+            true,
+            "运动分钟"
+          ),
+          waterMl: readNumber("waterMl", 0, 20000, true, "喝水量"),
+          mood: readNumber("mood", 1, 5, true, "情绪")
+        };
+        if (Object.values(values).every((value) => value === null)) {
+          throw new Error("请至少填写一项身体记录。");
+        }
+        return values;
+      }
+
+      function saveBodyRecord(dateKey, values) {
+        if (!validDateKey(dateKey)) {
+          throw new Error("日期无效，无法保存身体记录。");
+        }
+        const previous = getBodyRecord(dateKey);
+        const now = Date.now();
+        const record = normalizeBodyRecord({
+          ...values,
+          createdAt: previous ? previous.createdAt : now,
+          updatedAt: now
+        }, dateKey);
+        if (!record) throw new Error("请至少填写一项身体记录。");
+        bodyRecordStore.records[dateKey] = record;
+        saveBodyRecords();
+        return record;
+      }
+
+      function bodyRecordSummaryText(record) {
+        if (!record) return "今日尚未记录";
+        const parts = [];
+        if (record.weightKg !== null) parts.push(`${record.weightKg} kg`);
+        if (record.sleepHours !== null) parts.push(`${record.sleepHours} h`);
+        if (record.exerciseMinutes !== null) {
+          parts.push(`${record.exerciseMinutes} 分钟`);
+        }
+        if (record.waterMl !== null) parts.push(`${record.waterMl} ml`);
+        if (record.mood !== null) parts.push(`情绪 ${record.mood}/5`);
+        return parts.join(" · ") || "今日尚未记录";
+      }
+
+      function renderBodyRecordEntry() {
+        const visible = state.settings.bodyRecordsEnabled === true &&
+          state.panelKind === "today";
+        dom.bodyRecordEntryButton.hidden = !visible;
+        if (!visible) return;
+        dom.bodyRecordSummary.textContent = bodyRecordSummaryText(
+          getBodyRecord(state.todayKey)
+        );
+      }
+
+      function bodyFieldValue(record, field) {
+        return record && record[field] !== null && record[field] !== undefined
+          ? String(record[field])
+          : "";
+      }
+
+      function renderBodyRecordDialog() {
+        if (state.settings.bodyRecordsEnabled !== true) {
+          if (dom.bodyDialog.open) closeLayerVisual();
+          return;
+        }
+        const record = getBodyRecord(state.todayKey);
+        const moodOptions = [
+          ["", "未选择"],
+          ["1", "1 / 5"],
+          ["2", "2 / 5"],
+          ["3", "3 / 5"],
+          ["4", "4 / 5"],
+          ["5", "5 / 5"]
+        ].map(([value, label]) => `
+          <option value="${value}"${
+            bodyFieldValue(record, "mood") === value ? " selected" : ""
+          }>${label}</option>
+        `).join("");
+        dom.bodyBody.innerHTML = `
+          <section class="body-form">
+            <div>
+              <p class="section-kicker">DAILY LIGHT LOG</p>
+              <h3>${escapeHtml(formatDate(state.todayKey))}</h3>
+              <p class="body-note">
+                每天只保留一条记录；同一天再次保存会覆盖当天内容。
+                数据仅保存在当前设备，不进入通用备份或年度册。
+              </p>
+            </div>
+            <form data-body-form data-dirty="false">
+              <div class="body-form-grid">
+                <div class="field">
+                  <label for="bodyWeight">体重（kg）</label>
+                  <input id="bodyWeight" name="weightKg" type="number"
+                    inputmode="decimal" min="0.01" max="500" step="0.01"
+                    value="${escapeHtml(bodyFieldValue(record, "weightKg"))}"
+                    placeholder="例如 65.2">
+                </div>
+                <div class="field">
+                  <label for="bodySleep">睡眠（h）</label>
+                  <input id="bodySleep" name="sleepHours" type="number"
+                    inputmode="decimal" min="0" max="24" step="0.1"
+                    value="${escapeHtml(bodyFieldValue(record, "sleepHours"))}"
+                    placeholder="例如 7.5">
+                </div>
+                <div class="field">
+                  <label for="bodyExercise">运动（分钟）</label>
+                  <input id="bodyExercise" name="exerciseMinutes"
+                    type="number" inputmode="numeric" min="0" max="1440"
+                    step="1"
+                    value="${
+                      escapeHtml(bodyFieldValue(record, "exerciseMinutes"))
+                    }" placeholder="例如 30">
+                </div>
+                <div class="field">
+                  <label for="bodyWater">喝水（ml）</label>
+                  <input id="bodyWater" name="waterMl" type="number"
+                    inputmode="numeric" min="0" max="20000" step="1"
+                    value="${escapeHtml(bodyFieldValue(record, "waterMl"))}"
+                    placeholder="例如 1500">
+                </div>
+                <div class="field">
+                  <label for="bodyMood">情绪（1–5）</label>
+                  <select id="bodyMood" name="mood">${moodOptions}</select>
+                </div>
+              </div>
+              <p class="field-error" data-body-error role="alert"></p>
+              <div class="body-form-actions">
+                <button class="button primary compact" type="submit">
+                  保存今日记录
+                </button>
+              </div>
+            </form>
+          </section>
+        `;
+      }
+
+      function openBodyRecordDialog() {
+        if (state.settings.bodyRecordsEnabled !== true) return;
+        renderBodyRecordDialog();
+        openLayer(dom.bodyDialog, "body");
       }
 
       function normalizeYearbookStore(raw) {
@@ -6425,6 +6816,7 @@
         if (dom.annualDialog.open) renderAnnual();
         if (dom.capsuleDialog.open) renderTimeCapsules();
         if (dom.yearbookDialog.open) renderYearbook();
+        if (dom.bodyDialog.open) renderBodyRecordDialog();
         renderAudioDock();
         renderCapsuleDueBanner();
       }
@@ -7579,17 +7971,35 @@
         openLayer(dom.annualDialog, "annual");
       }
 
+      function updateSecurityFormControls() {
+        const enabled = dom.requirePasswordOnOpenInput.checked;
+        const needsNewPassword = enabled && !securityState.passwordHash;
+        dom.autoLockSelect.disabled = !enabled;
+        dom.manualLockButton.disabled = !enabled;
+        dom.newPasswordInput.required = needsNewPassword;
+        dom.confirmPasswordInput.required = needsNewPassword;
+      }
+
       function openSecurityDialog() {
         dom.securityForm.reset();
+        dom.requirePasswordOnOpenInput.checked =
+          securityState.requirePasswordOnOpen &&
+          Boolean(securityState.passwordHash);
         dom.autoLockSelect.value = String(securityState.autoLockMinutes);
         dom.showDailyQuoteInput.checked = state.settings.showDailyQuote !== false;
         dom.backgroundMusicEnabledInput.checked =
           state.settings.backgroundMusicEnabled !== false;
+        dom.bodyRecordsEnabledInput.checked =
+          state.settings.bodyRecordsEnabled === true;
         dom.entitlementStatus.textContent = isPaidVersion()
-          ? "付费版 · 本地已授权"
-          : "免费版";
-        dom.securityStatus.textContent =
-          "当前设备已启用私人密钥。建议使用 8 位以上、未在其他地方使用的密钥。";
+          ? "完整版 · 本地已授权"
+          : "基础版";
+        dom.securityStatus.textContent = securityState.passwordHash
+          ? securityState.requirePasswordOnOpen
+            ? "打开验证已开启，刷新或重新进入时需要输入私人密钥。"
+            : "已保留本机密钥记录；打开验证当前关闭，可直接进入。"
+          : "尚未设置打开验证。开启后可创建至少 8 位私人密钥。";
+        updateSecurityFormControls();
         openLayer(dom.securityDialog, "security");
       }
 
@@ -8010,6 +8420,7 @@
             }</div>`
           : "";
         dom.dailyBody.innerHTML = `${gridHtml}${editorHtml}${cards}${empty}`;
+        renderBodyRecordEntry();
         hydrateEditorValues(dom.dailyBody);
       }
 
@@ -9671,7 +10082,7 @@
 
       function clearAllDataAndReset() {
         if (!window.confirm(
-          "确定清空全部月份、年度任务、阶段小结、每日格子、时间胶囊和年度册吗？旧版本地数据也会删除，此操作不可恢复。"
+          "确定清空全部月份、年度任务、阶段小结、每日格子、身体记录、时间胶囊和年度册吗？旧版本地数据也会删除，此操作不可恢复。"
         )) {
           return;
         }
@@ -9697,7 +10108,8 @@
                 key === DAILY_GRID_KEY ||
                 key === TIME_CAPSULES_KEY ||
                 key === YEARBOOKS_KEY ||
-                key === ENTITLEMENT_KEY
+                key === ENTITLEMENT_KEY ||
+                key === BODY_RECORDS_KEY
               )
             ) {
               keysToRemove.push(key);
@@ -9708,12 +10120,14 @@
           timeCapsuleStore = { version: 1, capsules: [] };
           yearbookSnapshots = { version: 1, books: {} };
           entitlementState = normalizeEntitlement(null);
+          bodyRecordStore = { version: 1, records: {} };
 
           state.settings = {
             muted: false,
             audioDockCollapsed: true,
             showDailyQuote: true,
-            backgroundMusicEnabled: true
+            backgroundMusicEnabled: true,
+            bodyRecordsEnabled: false
           };
           applyMutedState();
           loadQuotesIfNeeded();
@@ -9780,22 +10194,12 @@
       }
 
       function configurePasswordGate(message = "") {
-        const setupMode = isKeySetupMode();
-        const legacyUpgrade = securityState.usesLegacyDefault ||
-          securityState.needsKeyUpgrade;
-        dom.passwordTitle.textContent = setupMode
-          ? legacyUpgrade ? "设置新的私人密钥" : "创建你的私人空间"
-          : "解锁你的私人空间";
-        dom.passwordCopy.textContent = setupMode
-          ? legacyUpgrade
-            ? "旧版默认口令已停用。请设置新的私人密钥（至少 8 位），旧数据会保留。"
-            : "先设置一个只有你知道的私人密钥（至少 8 位）。"
-          : "这里只属于你。记录今天，编辑未来。";
-        dom.passwordInputLabel.textContent = setupMode ? "新私人密钥" : "私人密钥";
-        dom.passwordConfirmField.hidden = !setupMode;
-        dom.passwordSubmitButton.textContent = setupMode
-          ? legacyUpgrade ? "设置新密钥并进入" : "设置并进入"
-          : "进入我的空间";
+        dom.passwordTitle.textContent = "输入私人密钥";
+        dom.passwordCopy.textContent =
+          "当前设备已开启打开验证，请输入私人密钥。";
+        dom.passwordInputLabel.textContent = "私人密钥";
+        dom.passwordConfirmField.hidden = true;
+        dom.passwordSubmitButton.textContent = "进入";
         dom.passwordInput.value = "";
         dom.passwordConfirmInput.value = "";
         dom.passwordError.textContent = message;
@@ -9805,7 +10209,6 @@
 
       function bindPasswordGate() {
         configurePasswordGate();
-        dom.passwordInput.focus();
         dom.passwordVisibilityButton.addEventListener("click", () => {
           setPasswordVisibility(dom.passwordInput.type === "password");
         });
@@ -9813,49 +10216,11 @@
           event.preventDefault();
           dom.passwordSubmitButton.disabled = true;
           const input = dom.passwordInput.value;
-          if (isKeySetupMode()) {
-            if (isWeakPrivateKey(input)) {
-              dom.passwordSubmitButton.disabled = false;
-              dom.passwordError.textContent =
-                "新私人密钥至少需要 8 位，且不能使用 712518 等弱口令。";
-              dom.passwordInput.focus();
-              return;
-            }
-            if (input !== dom.passwordConfirmInput.value) {
-              dom.passwordSubmitButton.disabled = false;
-              dom.passwordError.textContent = "两次输入不一致，请再确认一次。";
-              dom.passwordConfirmInput.focus();
-              return;
-            }
-            try {
-              await saveNewPrivateKey(input);
-            } catch (error) {
-              dom.passwordSubmitButton.disabled = false;
-              dom.passwordError.textContent =
-                error.message || "私人密钥保存失败，请再试一次。";
-              return;
-            }
-            dom.passwordError.textContent = "";
-            dom.passwordInput.value = "";
-            dom.passwordConfirmInput.value = "";
-            dom.passwordSubmitButton.disabled = false;
-            unlockWorkspace();
-            return;
-          }
           const verified = await verifyPassword(input);
           dom.passwordSubmitButton.disabled = false;
           if (!verified) {
-            dom.passwordError.textContent = "口令不对，再试一次";
+            dom.passwordError.textContent = "私人密钥不正确，请重试";
             dom.passwordInput.select();
-            return;
-          }
-          if (input === DEFAULT_PASSWORD) {
-            securityState.needsKeyUpgrade = true;
-            dom.passwordError.textContent = "";
-            configurePasswordGate(
-              "旧版默认口令 712518 已停用，请设置新的私人密钥（至少 8 位）；旧数据会保留。"
-            );
-            dom.passwordInput.focus();
             return;
           }
           dom.passwordError.textContent = "";
@@ -9870,6 +10235,7 @@
         dom.annualBody.textContent = "";
         dom.capsuleBody.textContent = "";
         dom.yearbookBody.textContent = "";
+        dom.bodyBody.textContent = "";
         dom.onboardingBody.textContent = "";
         dom.capsuleDueBanner.hidden = true;
         dom.dailyListChrome.hidden = false;
@@ -9882,6 +10248,7 @@
       }
 
       function lockWorkspace(message = "", options = {}) {
+        if (!requiresPasswordOnOpen()) return false;
         if (
           !options.force &&
           activeLayer &&
@@ -9909,6 +10276,7 @@
         if (
           !appStarted ||
           dom.appShell.hidden ||
+          !requiresPasswordOnOpen() ||
           !securityState.autoLockMinutes
         ) {
           return;
@@ -9929,6 +10297,7 @@
         } else {
           state.capsuleReminderDismissed = false;
           loadEntitlement();
+          loadBodyRecords();
           applyMutedState();
           if (isOnboardingDone() || hasUserContentData()) {
             ensurePhaseSettlementDrafts();
@@ -9949,6 +10318,7 @@
         state.settings = loadSettings();
         loadEntitlement();
         loadDailyGrid();
+        loadBodyRecords();
         loadTimeCapsules();
         loadYearbookSnapshots();
         const migrationReport = ensureStorage();
@@ -10060,12 +10430,19 @@
           openTimeCapsulesDialog
         );
         dom.yearbookButton.addEventListener("click", openYearbookDialog);
+        dom.trustCommitmentButton.addEventListener("click", () => {
+          window.location.href = "./trust.html";
+        });
         dom.securityOpenButton.addEventListener("click", openSecurityDialog);
         dom.todayEntry.addEventListener("click", () => openDailyPanel("today"));
         dom.tomorrowEntry.addEventListener("click", () => {
           openDailyPanel("tomorrow");
         });
         dom.totalTasksButton.addEventListener("click", openDrawer);
+        dom.bodyRecordEntryButton.addEventListener(
+          "click",
+          openBodyRecordDialog
+        );
         dom.updateNowButton.addEventListener("click", requestServiceWorkerUpdate);
         dom.capsuleDueOpenButton.addEventListener(
           "click",
@@ -10089,6 +10466,7 @@
           dom.annualDialog,
           dom.capsuleDialog,
           dom.yearbookDialog,
+          dom.bodyDialog,
           dom.securityDialog,
           dom.onboardingDialog
         ].forEach((dialog) => {
@@ -10501,6 +10879,37 @@
         });
       }
 
+      function bindBodyEvents() {
+        dom.bodyBody.addEventListener("input", (event) => {
+          const form = event.target.closest("form[data-dirty]");
+          markFormDirty(form);
+        });
+        dom.bodyBody.addEventListener("change", (event) => {
+          const form = event.target.closest("form[data-dirty]");
+          markFormDirty(form);
+        });
+        dom.bodyBody.addEventListener("submit", (event) => {
+          const form = event.target.closest("[data-body-form]");
+          if (!form) return;
+          event.preventDefault();
+          const errorElement = form.querySelector("[data-body-error]");
+          errorElement.textContent = "";
+          try {
+            const values = parseBodyRecordForm(form);
+            saveBodyRecord(state.todayKey, values);
+            form.dataset.dirty = "false";
+            renderBodyRecordDialog();
+            renderDaily();
+            showToast("今日身体记录已保存。");
+          } catch (error) {
+            errorElement.textContent =
+              error && error.message
+                ? error.message
+                : "身体记录保存失败，请重试。";
+          }
+        });
+      }
+
       function bindYearbookEvents() {
         dom.yearbookBody.addEventListener("click", async (event) => {
           const actionElement = event.target.closest("[data-action]");
@@ -10735,22 +11144,45 @@
       }
 
       function bindSecurityEvents() {
+        dom.requirePasswordOnOpenInput.addEventListener(
+          "change",
+          updateSecurityFormControls
+        );
         dom.securityForm.addEventListener("submit", async (event) => {
           event.preventDefault();
+          const requireOnOpen = dom.requirePasswordOnOpenInput.checked;
           const currentPassword = dom.currentPasswordInput.value;
           const newPassword = dom.newPasswordInput.value;
           const confirmPassword = dom.confirmPasswordInput.value;
-          dom.securityStatus.textContent = "正在验证当前密码…";
-          const verified = await verifyPassword(currentPassword);
-          if (!verified) {
-            dom.securityStatus.textContent = "口令不对，再试一次";
-            dom.currentPasswordInput.select();
-            return;
+          let nextPasswordHash = securityState.passwordHash;
+          const wantsPasswordChange = Boolean(newPassword || confirmPassword);
+          const needsInitialPassword = requireOnOpen && !nextPasswordHash;
+          const enablingExistingKey = requireOnOpen &&
+            !requiresPasswordOnOpen() &&
+            Boolean(nextPasswordHash);
+          const shouldVerifyCurrent = Boolean(
+            nextPasswordHash &&
+            (wantsPasswordChange || enablingExistingKey)
+          );
+          if (shouldVerifyCurrent) {
+            if (!currentPassword) {
+              dom.securityStatus.textContent =
+                "修改或开启打开验证时，请先填写当前私人密钥。";
+              dom.currentPasswordInput.focus();
+              return;
+            }
+            dom.securityStatus.textContent = "正在验证当前私人密钥…";
+            const verified = await verifyPassword(currentPassword);
+            if (!verified) {
+              dom.securityStatus.textContent = "当前私人密钥不正确，请重试。";
+              dom.currentPasswordInput.select();
+              return;
+            }
           }
-          if (newPassword || confirmPassword) {
+          if (wantsPasswordChange || needsInitialPassword) {
             if (isWeakPrivateKey(newPassword)) {
               dom.securityStatus.textContent =
-                "新私人密钥至少需要 8 位，且不能使用 712518 等弱口令。";
+                "新私人密钥至少需要 8 位，且不能是常见弱口令。";
               dom.newPasswordInput.focus();
               return;
             }
@@ -10759,24 +11191,35 @@
               dom.confirmPasswordInput.focus();
               return;
             }
-            securityState.passwordHash = await hashPassword(newPassword);
-            securityState.hasPassword = true;
-            securityState.usesLegacyDefault = false;
-            securityState.needsKeyUpgrade = false;
+            nextPasswordHash = await hashPassword(newPassword);
           }
-          securityState.autoLockMinutes = Number(
-            dom.autoLockSelect.value
-          );
-          if (![0, 1, 5, 15, 30].includes(securityState.autoLockMinutes)) {
-            securityState.autoLockMinutes = 15;
+          if (requireOnOpen && !nextPasswordHash) {
+            dom.securityStatus.textContent =
+              "开启打开验证前，请先设置私人密钥。";
+            dom.newPasswordInput.focus();
+            return;
+          }
+          let nextAutoLockMinutes = Number(dom.autoLockSelect.value);
+          if (![0, 1, 5, 15, 30].includes(nextAutoLockMinutes)) {
+            nextAutoLockMinutes = 15;
           }
           try {
             const previousQuoteSetting = state.settings.showDailyQuote;
-            saveSecurityState();
+            const securityChanged =
+              nextPasswordHash !== securityState.passwordHash ||
+              requireOnOpen !== requiresPasswordOnOpen() ||
+              nextAutoLockMinutes !== securityState.autoLockMinutes;
+            securityState.passwordHash = nextPasswordHash;
+            securityState.hasPassword = Boolean(nextPasswordHash);
+            securityState.requirePasswordOnOpen = requireOnOpen;
+            securityState.autoLockMinutes = nextAutoLockMinutes;
+            if (securityChanged) saveSecurityState();
             state.settings.showDailyQuote =
               dom.showDailyQuoteInput.checked !== false;
             state.settings.backgroundMusicEnabled =
               dom.backgroundMusicEnabledInput.checked !== false;
+            state.settings.bodyRecordsEnabled =
+              dom.bodyRecordsEnabledInput.checked === true;
             saveSettings();
             applyMutedState();
             if (state.settings.showDailyQuote) {
@@ -10785,14 +11228,15 @@
               quotesState.status = "idle";
               quotesState.quotes = [];
             }
+            updateSecurityFormControls();
             renderAll();
             lastActivityAt = Date.now();
             dom.currentPasswordInput.value = "";
             dom.newPasswordInput.value = "";
             dom.confirmPasswordInput.value = "";
-            dom.securityStatus.textContent = newPassword
-              ? "私人密钥与自动锁定设置已保存。"
-              : "自动锁定设置已保存。";
+            dom.securityStatus.textContent = requiresPasswordOnOpen()
+              ? "设置已保存；下次打开时需要输入私人密钥。"
+              : "设置已保存；下次打开时将直接进入。";
             showToast("隐私设置已保存。");
           } catch (error) {
             dom.securityStatus.textContent =
@@ -10801,7 +11245,11 @@
         });
 
         dom.manualLockButton.addEventListener("click", () => {
-          lockWorkspace("已手动锁定，请重新输入私人密钥。");
+          if (!requiresPasswordOnOpen()) {
+            showToast("请先在设置中开启“打开时需要私人密钥”。", 3200);
+            return;
+          }
+          lockWorkspace("已手动锁定，请输入私人密钥。");
         });
 
         ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
@@ -10971,12 +11419,15 @@
         window.addEventListener("storage", (event) => {
           if (!appStarted || !event.key) return;
           if (event.key === SECURITY_KEY) {
+            const wasLocked = dom.appShell.hidden;
             securityState = loadSecurityState();
-            if (!dom.appShell.hidden) {
+            if (requiresPasswordOnOpen() && !wasLocked) {
               lockWorkspace(
-                "访问密码已在其他页面更新，请重新验证。",
+                "打开验证已在其他页面开启，请输入私人密钥。",
                 { force: true }
               );
+            } else if (!requiresPasswordOnOpen() && wasLocked) {
+              unlockWorkspace();
             }
             return;
           }
@@ -10987,6 +11438,7 @@
             event.key !== TIME_CAPSULES_KEY &&
             event.key !== YEARBOOKS_KEY &&
             event.key !== ENTITLEMENT_KEY &&
+            event.key !== BODY_RECORDS_KEY &&
             !event.key.startsWith(MONTH_PREFIX) &&
             !event.key.startsWith(ANNUAL_PREFIX)
           ) {
@@ -11001,6 +11453,7 @@
           }
           if (event.key === YEARBOOKS_KEY) loadYearbookSnapshots();
           if (event.key === ENTITLEMENT_KEY) loadEntitlement();
+          if (event.key === BODY_RECORDS_KEY) loadBodyRecords();
           if (event.key === SETTINGS_KEY) {
             const wasShowingQuote = state.settings.showDailyQuote !== false;
             state.settings = loadSettings();
@@ -11020,6 +11473,7 @@
           if (dom.annualDialog.open) renderAnnual();
           if (dom.capsuleDialog.open) renderTimeCapsules();
           if (dom.yearbookDialog.open) renderYearbook();
+          if (dom.bodyDialog.open) renderBodyRecordDialog();
           renderAudioDock();
           renderCapsuleDueBanner();
         });
@@ -11111,6 +11565,7 @@
       bindDrawerEvents();
       bindAnnualEvents();
       bindCapsuleEvents();
+      bindBodyEvents();
       bindYearbookEvents();
       bindSecurityEvents();
       bindOnboardingEvents();
@@ -11118,6 +11573,15 @@
       bindAudioEvents();
       bindViewportEvents();
       bindStorageEvents();
+
+      if (requiresPasswordOnOpen()) {
+        dom.passwordGate.hidden = false;
+        dom.appShell.hidden = true;
+        configurePasswordGate();
+        dom.passwordInput.focus();
+      } else {
+        unlockWorkspace();
+      }
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.addEventListener("controllerchange", () => {

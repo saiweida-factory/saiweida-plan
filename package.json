@@ -1,0 +1,8 @@
+{
+  "name": "life-editor",
+  "version": "1.0.4",
+  "private": true,
+  "scripts": {
+    "test:min": "node scripts/test-min.mjs"
+  }
+}
