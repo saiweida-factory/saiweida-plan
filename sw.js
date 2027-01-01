@@ -1,4 +1,4 @@
-const CACHE_NAME = "saiweda-life-editor-v1.0.2-t1a";
+const CACHE_NAME = "saiweda-life-editor-v1.0.3-t1b";
 const APP_SHELL = [
   "./",
   "./index.html",
