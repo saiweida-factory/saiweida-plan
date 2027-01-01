@@ -6,7 +6,7 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E0B07">
   <meta name="description" content="把日子过成作品。人生编辑器，记录目标、月度计划与年度成长。">
-  <meta name="app-version" content="v1.0.2-t1a">
+  <meta name="app-version" content="v1.0.3-t1b">
   <meta name="application-name" content="人生编辑器">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3183,7 +3183,7 @@
             <span>LIFE EDITOR</span>
           </div>
         </div>
-        <span class="app-version" data-app-version>v1.0.2-t1a</span>
+        <span class="app-version" data-app-version>v1.0.3-t1b</span>
       </div>
       <p class="password-kicker">PRIVATE WORKSPACE / LIFE EDITOR</p>
       <p class="lock-date" id="lockDate">正在读取今日日期</p>
@@ -3464,7 +3464,7 @@
           <p class="field-hint" id="securityStatus" role="status"
             aria-live="polite"></p>
           <p class="field-hint">
-            人生编辑器 <span data-app-version>v1.0.2-t1a</span>
+            人生编辑器 <span data-app-version>v1.0.3-t1b</span>
           </p>
           <div class="security-actions">
             <button class="button" id="manualLockButton" type="button">
@@ -3493,7 +3493,7 @@
     (() => {
       "use strict";
 
-      const APP_VERSION = "v1.0.2-t1a";
+      const APP_VERSION = "v1.0.3-t1b";
       const DEFAULT_PASSWORD = "712518";
       const SCHEMA_VERSION = 2;
       const LEGACY_TASK_KEY = "monthly-battle-board-v1";
@@ -4190,6 +4190,30 @@
         return `${month}月${range.start}日—${month}月${range.end}日`;
       }
 
+      function phaseEndDateKey(monthKey, phase) {
+        if (!validMonthKey(monthKey) || ![1, 2, 3].includes(phase)) {
+          return "";
+        }
+        return `${monthKey}-${pad(phaseRange(monthKey, phase).end)}`;
+      }
+
+      function phaseHasEnded(monthKey, phase, todayKey = state.todayKey) {
+        const endDateKey = phaseEndDateKey(monthKey, phase);
+        return Boolean(endDateKey && todayKey > endDateKey);
+      }
+
+      function phaseDates(monthKey, phase) {
+        if (!validMonthKey(monthKey) || ![1, 2, 3].includes(phase)) {
+          return [];
+        }
+        const range = phaseRange(monthKey, phase);
+        const dates = [];
+        for (let day = range.start; day <= range.end; day += 1) {
+          dates.push(`${monthKey}-${pad(day)}`);
+        }
+        return dates;
+      }
+
       /* T1a: daily grid */
       function normalizeDailyGrid(raw) {
         const days = {};
@@ -4227,15 +4251,43 @@
         return Boolean(dailyGrid.days[dateKey] && dailyGrid.days[dateKey].done);
       }
 
+      function phaseGridMetrics(monthKey, phase) {
+        const dates = phaseDates(monthKey, phase);
+        const total = dates.length;
+        const completed = Math.min(
+          total,
+          dates.filter((dateKey) => isGridDayDone(dateKey)).length
+        );
+        const due = Math.max(0, total - completed);
+        return {
+          completed,
+          total,
+          due,
+          rate: total > 0 ? Math.round(completed / total * 100) : 0
+        };
+      }
+
+      function phaseSettlementText(metrics, phase) {
+        const nextStep = metrics.due > 0
+          ? `下一步：优先补齐本阶段欠下的 ${metrics.due} 格，并记录下一阶段的重点。`
+          : `下一步：保持本阶段节奏，为${PHASE_NAMES[phase]}后的行动确定重点。`;
+        return [
+          `完成 ${metrics.completed}/${metrics.total}`,
+          `欠 ${metrics.due}`,
+          nextStep
+        ].join("\n");
+      }
+
       function gridPhaseInfo() {
         const monthKey = state.todayKey.slice(0, 7);
         const phase = phaseForDate(state.todayKey);
         const range = phaseRange(monthKey, phase);
-        const dates = [];
-        for (let day = range.start; day <= range.end; day += 1) {
-          dates.push(`${monthKey}-${pad(day)}`);
-        }
-        return { monthKey, phase, range, dates };
+        return {
+          monthKey,
+          phase,
+          range,
+          dates: phaseDates(monthKey, phase)
+        };
       }
 
       function gridStreak() {
@@ -4250,10 +4302,17 @@
       }
 
       function toggleGridDate(dateKey) {
+        if (!validDateKey(dateKey)) return;
         const info = gridPhaseInfo();
-        if (!info.dates.includes(dateKey)) return;
+        const monthKey = monthFromKey(dateKey);
+        const phase = phaseForDate(dateKey);
+        const dates = phaseDates(monthKey, phase);
+        if (monthKey !== info.monthKey || !dates.includes(dateKey)) return;
         if (dateKey > state.todayKey) return;
-        if (isMonthArchived(info.monthKey)) {
+        if (
+          isMonthArchived(monthKey) ||
+          isPhaseArchived(monthKey, phase)
+        ) {
           showToast("该阶段已归档，不可补卡。");
           return;
         }
@@ -4276,13 +4335,91 @@
           };
         }
         saveDailyGrid();
+        syncPhaseSettlementDraftsForMonth(monthKey);
         renderDaily();
+        renderMain();
+        if (dom.drawerDialog.open) {
+          renderDrawer({ preserveScroll: true, focusEditor: false });
+        }
         showToast(wasDone ? "已撤销打卡。" : isToday ? "今日格子已完成。" : "已补卡。");
+      }
+
+      function renderGridPhaseHtml(monthKey, phase, options = {}) {
+        const range = phaseRange(monthKey, phase);
+        const dates = phaseDates(monthKey, phase);
+        const completed = dates.filter((dateKey) => isGridDayDone(dateKey)).length;
+        const archivedMonth = isMonthArchived(monthKey);
+        const archivedPhase = isPhaseArchived(monthKey, phase);
+        const locked = archivedMonth || archivedPhase;
+        const cells = dates.map((dateKey) => {
+          const day = Number(dateKey.slice(8, 10));
+          const isToday = dateKey === state.todayKey;
+          const isPast = dateKey < state.todayKey;
+          const isFuture = dateKey > state.todayKey;
+          const done = isGridDayDone(dateKey);
+          const disabled = isFuture || locked;
+          const classes = [
+            "daily-grid-cell",
+            isToday ? "is-today" : "",
+            done ? "is-done" : "",
+            isFuture ? "is-future" : ""
+          ].filter(Boolean).join(" ");
+          const mark = done ? "✓" : isToday ? "今天" : isPast ? "补" : "";
+          const label = `${formatDate(dateKey, false)}，${
+            done ? "已完成" : "未完成"
+          }${isToday ? "，今天" : isPast ? "，可补卡" : ""}`;
+          return `<button type="button" class="${classes}"${
+            disabled ? " disabled" : ""
+          } data-action="toggle-grid" data-grid-date="${dateKey}"
+            aria-label="${escapeHtml(label)}">
+            <span class="grid-day">${day}</span>
+            <span class="grid-mark">${mark}</span>
+          </button>`;
+        }).join("");
+        const kicker = options.makeupOnly
+          ? `MAKEUP GRID / ${PHASE_NAMES[phase]}`
+          : `TODAY GRID / ${PHASE_NAMES[phase]}`;
+        const title = options.makeupOnly
+          ? `${PHASE_NAMES[phase]}补卡`
+          : "今日格子";
+        const hint = archivedPhase
+          ? "本阶段已归档，补卡不可用。"
+          : archivedMonth
+            ? "本月已归档，补卡不可用。"
+            : options.makeupOnly
+              ? "阶段已结束但仍可补卡；保存并归档后将锁定。"
+              : "点今天的格子完成；过去未完成的日期可补卡。";
+        return `<section class="daily-grid-section" aria-label="${
+          escapeHtml(title)
+        }">
+          <div class="daily-grid-head">
+            <div>
+              <p class="daily-grid-kicker">${escapeHtml(kicker)}</p>
+              <h3 class="daily-grid-title">${escapeHtml(title)}</h3>
+              <p class="daily-grid-range">${
+                escapeHtml(formatPhaseRange(monthKey, phase))
+              }</p>
+            </div>
+            ${
+              options.makeupOnly
+                ? `<span class="daily-grid-streak">完成 ${
+                    completed
+                  }/${dates.length}</span>`
+                : `<span class="daily-grid-streak">连续 ${
+                    gridStreak()
+                  } 天</span>`
+            }
+          </div>
+          <div class="daily-grid-cells">${cells}</div>
+          <p class="daily-grid-hint">${escapeHtml(hint)}</p>
+        </section>`;
       }
 
       function renderDailyGridHtml() {
         const info = gridPhaseInfo();
         const archived = isMonthArchived(info.monthKey);
+        const phaseArchived = isPhaseArchived(info.monthKey, info.phase);
+        const locked = archived || phaseArchived;
         const streak = gridStreak();
         const cells = info.dates.map((dateKey) => {
           const day = Number(dateKey.slice(8, 10));
@@ -4290,7 +4427,7 @@
           const isPast = dateKey < state.todayKey;
           const isFuture = dateKey > state.todayKey;
           const done = isGridDayDone(dateKey);
-          const disabled = isFuture || archived;
+          const disabled = isFuture || locked;
           const classes = [
             "daily-grid-cell",
             isToday ? "is-today" : "",
@@ -4315,7 +4452,7 @@
              <blockquote class="daily-grid-quote">${
                escapeHtml(getQuoteForDate(state.todayKey))
              }</blockquote>`;
-        return `<section class="daily-grid-section" aria-label="今日格子打卡">
+        const currentSection = `<section class="daily-grid-section" aria-label="今日格子打卡">
           <div class="daily-grid-head">
             <div>
               <p class="daily-grid-kicker">TODAY GRID / ${escapeHtml(PHASE_NAMES[info.phase])}</p>
@@ -4326,12 +4463,28 @@
           </div>
           <div class="daily-grid-cells">${cells}</div>
           <p class="daily-grid-hint">${
-            archived
+            phaseArchived
               ? "本阶段已归档，补卡不可用。"
+              : archived
+              ? "本月已归档，补卡不可用。"
               : "点今天的格子完成；过去未完成的日期可补卡。"
           }</p>
           ${quote}
         </section>`;
+        const makeupSections = [1, 2, 3]
+          .filter((phase) => (
+            phase !== info.phase &&
+            phaseHasEnded(info.monthKey, phase) &&
+            !archived &&
+            !isPhaseArchived(info.monthKey, phase)
+          ))
+          .map((phase) => renderGridPhaseHtml(
+            info.monthKey,
+            phase,
+            { makeupOnly: true }
+          ))
+          .join("");
+        return `${currentSection}${makeupSections}`;
       }
 
       /* T1a: onboarding */
@@ -4492,6 +4645,7 @@
         annual.coreGoal = onboardingState.goal.slice(0, 1000);
         persistAnnualDocument(annual);
         markOnboardingDone();
+        ensurePhaseSettlementDrafts();
         state.view = "home";
         renderAll();
         pendingDailyAfterOnboarding = true;
@@ -4829,11 +4983,99 @@
             return;
           }
           if (typeof value === "object") {
+            const archivedAt = Math.max(0, Number(value.archivedAt) || 0);
+            const archiveLevel = String(value.archiveLevel || "");
+            const phaseArchived = value.phaseArchived === true ||
+              archiveLevel === "phase" ||
+              archivedAt > 0;
             output[phase] = {
               text: String(value.text || "").trim().slice(0, 3000),
-              updatedAt: Number(value.updatedAt || value.savedAt) || 0
+              updatedAt: Number(value.updatedAt || value.savedAt) || 0,
+              archivedAt,
+              phaseArchived,
+              archiveLevel: phaseArchived ? "phase" : archiveLevel,
+              archiveMarker: phaseArchived
+                ? String(value.archiveMarker || "阶段级归档")
+                : String(value.archiveMarker || ""),
+              autoGenerated: value.autoGenerated === true
             };
           }
+        });
+        return output;
+      }
+
+      function safePhaseCount(value, fallback = 0) {
+        const number = Number(value);
+        return Number.isFinite(number)
+          ? Math.max(0, Math.min(31, Math.round(number)))
+          : fallback;
+      }
+
+      function normalizePhaseSettlementDrafts(raw) {
+        const output = {};
+        if (!raw || typeof raw !== "object") return output;
+        [1, 2, 3].forEach((phase) => {
+          const value = raw[phase] ?? raw[String(phase)];
+          if (!value || typeof value !== "object") return;
+          const total = safePhaseCount(value.total);
+          const completed = Math.min(total, safePhaseCount(value.completed));
+          const due = Math.max(0, total - completed);
+          output[phase] = {
+            text: String(value.text || "").trim().slice(0, 3000),
+            completed,
+            total,
+            due,
+            rate: total > 0 ? Math.round(completed / total * 100) : 0,
+            autoGenerated: true,
+            generatedAt: Math.max(0, Number(value.generatedAt) || 0),
+            updatedAt: Math.max(0, Number(value.updatedAt) || 0)
+          };
+        });
+        return output;
+      }
+
+      function normalizePhaseArchives(raw, monthKey) {
+        const output = {};
+        if (!raw || typeof raw !== "object") return output;
+        const safeMonth = validMonthKey(monthKey) ? monthKey : "";
+        [1, 2, 3].forEach((phase) => {
+          const value = raw[phase] ?? raw[String(phase)];
+          if (!value || typeof value !== "object") return;
+          const metrics = value.metrics && typeof value.metrics === "object"
+            ? value.metrics
+            : {};
+          const range = phaseRange(safeMonth || state.todayKey.slice(0, 7), phase);
+          const total = range.end - range.start + 1;
+          const completed = Math.min(
+            total,
+            safePhaseCount(value.completed ?? metrics.completed)
+          );
+          const due = Math.max(0, total - completed);
+          const archivedAt = Math.max(
+            0,
+            Number(value.archivedAt || value.updatedAt) || 0
+          );
+          output[phase] = {
+            schemaVersion: 1,
+            recordId: String(value.recordId || `${safeMonth}-P${phase}`),
+            module: "F",
+            month: safeMonth,
+            phase,
+            startDate: `${safeMonth}-${pad(range.start)}`,
+            endDate: `${safeMonth}-${pad(range.end)}`,
+            completed,
+            total,
+            due,
+            rate: total > 0 ? Math.round(completed / total * 100) : 0,
+            summaryText: String(
+              value.summaryText || value.text || ""
+            ).trim().slice(0, 3000),
+            archiveMarker: String(value.archiveMarker || "阶段级归档"),
+            archiveLevel: "phase",
+            readyForExcerpt: value.readyForExcerpt !== false,
+            generatedAt: Math.max(0, Number(value.generatedAt) || 0),
+            archivedAt
+          };
         });
         return output;
       }
@@ -4854,6 +5096,13 @@
           coreGoal: String((raw && raw.coreGoal) || "").trim().slice(0, 2000),
           tasks,
           phaseSummaries: normalizePhaseSummaries(raw && raw.phaseSummaries),
+          phaseSettlementDrafts: normalizePhaseSettlementDrafts(
+            raw && raw.phaseSettlementDrafts
+          ),
+          phaseArchives: normalizePhaseArchives(
+            raw && raw.phaseArchives,
+            safeMonth
+          ),
           archivedAt: Number(raw && raw.archivedAt) || 0,
           revision: Number(raw && raw.revision) || 0,
           createdAt: Number(raw && raw.createdAt) || 0,
@@ -4867,6 +5116,8 @@
           month: monthKey,
           tasks: [],
           phaseSummaries: {},
+          phaseSettlementDrafts: {},
+          phaseArchives: {},
           createdAt: now,
           updatedAt: now
         }, monthKey);
@@ -5207,6 +5458,128 @@
           total,
           done,
           rate: total ? Math.round((done / total) * 100) : 0
+        };
+      }
+
+      function isPhaseSummaryArchived(summary) {
+        return Boolean(
+          summary &&
+          (
+            summary.phaseArchived === true ||
+            summary.archiveLevel === "phase" ||
+            Number(summary.archivedAt) > 0
+          )
+        );
+      }
+
+      function isPhaseArchived(monthKey, phase) {
+        const documentData = getMonthDocument(monthKey);
+        return isPhaseSummaryArchived(documentData.phaseSummaries[phase]);
+      }
+
+      function syncPhaseSettlementDraftsForDocument(documentData, now = Date.now()) {
+        let changed = false;
+        if (!documentData.phaseSettlementDrafts ||
+          typeof documentData.phaseSettlementDrafts !== "object") {
+          documentData.phaseSettlementDrafts = {};
+        }
+        [1, 2, 3].forEach((phase) => {
+          const existing = documentData.phaseSettlementDrafts[phase];
+          const archived = isPhaseSummaryArchived(
+            documentData.phaseSummaries[phase]
+          );
+          const ended = phaseHasEnded(documentData.month, phase);
+          if (!ended || archived) {
+            if (existing) {
+              delete documentData.phaseSettlementDrafts[phase];
+              changed = true;
+            }
+            return;
+          }
+
+          const metrics = phaseGridMetrics(documentData.month, phase);
+          const text = phaseSettlementText(metrics, phase);
+          if (
+            !existing ||
+            existing.text !== text ||
+            existing.completed !== metrics.completed ||
+            existing.total !== metrics.total ||
+            existing.due !== metrics.due ||
+            existing.rate !== metrics.rate
+          ) {
+            documentData.phaseSettlementDrafts[phase] = {
+              text,
+              completed: metrics.completed,
+              total: metrics.total,
+              due: metrics.due,
+              rate: metrics.rate,
+              autoGenerated: true,
+              generatedAt: Number(existing && existing.generatedAt) || now,
+              updatedAt: now
+            };
+            changed = true;
+          }
+        });
+        return changed;
+      }
+
+      function syncPhaseSettlementDraftsForMonth(monthKey) {
+        if (!validMonthKey(monthKey)) return false;
+        try {
+          const documentData = getMonthDocument(monthKey);
+          if (!syncPhaseSettlementDraftsForDocument(documentData)) return false;
+          persistMonthDocument(documentData);
+          return true;
+        } catch (error) {
+          console.warn("刷新阶段结算草稿失败：", error);
+          return false;
+        }
+      }
+
+      function ensurePhaseSettlementDrafts() {
+        let changedMonths = 0;
+        const monthKeys = new Set([
+          state.todayKey.slice(0, 7),
+          ...readIndex().months,
+          ...scanStoredMonths()
+        ]);
+        monthKeys.forEach((monthKey) => {
+          if (!validMonthKey(monthKey)) return;
+          try {
+            const documentData = getMonthDocument(monthKey);
+            if (!syncPhaseSettlementDraftsForDocument(documentData)) return;
+            persistMonthDocument(documentData);
+            changedMonths += 1;
+          } catch (error) {
+            console.warn(`阶段结算草稿生成失败（${monthKey}）：`, error);
+          }
+        });
+        return changedMonths;
+      }
+
+      function buildPhaseArchiveRecord(documentData, phase, summaryText, archivedAt) {
+        const monthKey = documentData.month;
+        const range = phaseRange(monthKey, phase);
+        const metrics = phaseGridMetrics(monthKey, phase);
+        const draft = documentData.phaseSettlementDrafts[phase];
+        return {
+          schemaVersion: 1,
+          recordId: `${monthKey}-P${phase}`,
+          module: "F",
+          month: monthKey,
+          phase,
+          startDate: `${monthKey}-${pad(range.start)}`,
+          endDate: `${monthKey}-${pad(range.end)}`,
+          completed: metrics.completed,
+          total: metrics.total,
+          due: metrics.due,
+          rate: metrics.rate,
+          summaryText: String(summaryText || "").trim().slice(0, 3000),
+          archiveMarker: "阶段级归档",
+          archiveLevel: "phase",
+          readyForExcerpt: true,
+          generatedAt: Number(draft && draft.generatedAt) || 0,
+          archivedAt
         };
       }
 
@@ -6417,25 +6790,57 @@
         );
         const stats = taskStats(tasks);
         const summary = documentData.phaseSummaries[phase] || { text: "" };
+        const phaseArchived = isPhaseSummaryArchived(summary);
+        const phaseEnded = phaseHasEnded(documentData.month, phase);
+        const locked = archived || phaseArchived;
+        const metrics = phaseGridMetrics(documentData.month, phase);
+        const draft = documentData.phaseSettlementDrafts[phase];
+        const textValue = phaseArchived
+          ? summary.text || ""
+          : phaseEnded
+            ? (draft && draft.text) || phaseSettlementText(metrics, phase)
+            : summary.text || "";
+        const statusCopy = archived
+          ? "本月已归档，阶段小结与归档快照只读。"
+          : phaseArchived
+            ? "阶段级归档 · 只读；不会被自动草稿覆盖，阶段内补卡已锁定。"
+            : phaseEnded
+              ? "阶段已结束 · 自动草稿可编辑，保存后写入阶段级归档。"
+              : "本阶段尚未结束 · 仅显示进度，不生成最终稿。";
+        const title = phaseEnded ? "阶段结算" : "阶段小结";
         return `
           <form class="summary-block" data-summary-form
-            data-phase="${phase}" data-dirty="false">
-            <h4>阶段小结</h4>
+            data-phase="${phase}" data-phase-ended="${phaseEnded}"
+            data-phase-archived="${phaseArchived}" data-dirty="false">
+            <h4>${title}${
+              phaseArchived
+                ? ' <span class="phase-count">阶段级归档</span>'
+                : ""
+            }</h4>
             <p class="summary-stats">
-              当前完成 ${stats.done}/${stats.total} · ${stats.rate}%${
+              任务完成 ${stats.done}/${stats.total} · 打卡完成 ${
+                metrics.completed
+              }/${metrics.total} · 欠 ${metrics.due}${
                 summary.updatedAt
                   ? ` · 上次保存于 ${escapeHtml(formatSavedTime(summary.updatedAt))}`
                   : ""
               }
             </p>
+            <p class="field-hint">${escapeHtml(statusCopy)}</p>
             <textarea class="summary-editor" name="summaryText"
-              maxlength="3000" ${archived ? "disabled" : ""}
-              placeholder="记录本阶段反思与下阶段调整">${
-                escapeHtml(summary.text || "")
+              maxlength="3000" ${locked ? 'disabled aria-readonly="true"' : ""}
+              placeholder="${
+                phaseEnded
+                  ? "检查并补充自动生成的阶段结算"
+                  : "可先记录本阶段反思，结束后会自动生成结算草稿"
+              }">${
+                escapeHtml(textValue)
               }</textarea>
             <div class="summary-actions">
               <button class="button compact" type="submit"
-                ${archived ? "disabled" : ""}>保存小结</button>
+                ${locked ? "disabled" : ""}>${
+                  locked ? "已归档" : phaseEnded ? "保存并归档阶段" : "保存小结"
+                }</button>
             </div>
           </form>
         `;
@@ -7247,6 +7652,13 @@
             metadata.set(monthKey, {
               coreGoal: String(rawDocument.coreGoal || "").trim().slice(0, 2000),
               phaseSummaries: normalizePhaseSummaries(rawDocument.phaseSummaries),
+              phaseSettlementDrafts: normalizePhaseSettlementDrafts(
+                rawDocument.phaseSettlementDrafts
+              ),
+              phaseArchives: normalizePhaseArchives(
+                rawDocument.phaseArchives,
+                monthKey
+              ),
               archivedAt: Number(rawDocument.archivedAt) || 0,
               createdAt: Number(rawDocument.createdAt) || 0,
               updatedAt: Number(rawDocument.updatedAt) || 0
@@ -7285,6 +7697,8 @@
             month: monthKey,
             coreGoal: item.coreGoal || "",
             phaseSummaries: item.phaseSummaries || {},
+            phaseSettlementDrafts: item.phaseSettlementDrafts || {},
+            phaseArchives: item.phaseArchives || {},
             archivedAt: monthKey === state.todayKey.slice(0, 7)
               ? 0
               : Number(item.archivedAt) || 0,
@@ -7372,12 +7786,18 @@
           [1, 2, 3].forEach((phase) => {
             const importedSummary = importedDocument.phaseSummaries[phase];
             const existingSummary = existing.phaseSummaries[phase];
+            if (isPhaseSummaryArchived(existingSummary)) return;
             if (
               importedSummary &&
               (!existingSummary ||
-                importedSummary.updatedAt > existingSummary.updatedAt)
+                importedSummary.updatedAt > existingSummary.updatedAt ||
+                isPhaseSummaryArchived(importedSummary))
             ) {
               existing.phaseSummaries[phase] = importedSummary;
+              if (importedDocument.phaseArchives[phase]) {
+                existing.phaseArchives[phase] =
+                  importedDocument.phaseArchives[phase];
+              }
             }
           });
           if (importedDocument.archivedAt && monthKey !== state.todayKey.slice(0, 7)) {
@@ -7504,6 +7924,7 @@
             );
           }
 
+          ensurePhaseSettlementDrafts();
           renderMain();
           if (dom.dailyDialog.open) renderDaily();
           renderDrawer({ preserveScroll: false, focusEditor: false });
@@ -7823,6 +8244,9 @@
           startApp();
         } else {
           applyMutedState();
+          if (isOnboardingDone() || hasUserContentData()) {
+            ensurePhaseSettlementDrafts();
+          }
           renderAll();
           maybeShowOnboarding();
         }
@@ -7834,6 +8258,9 @@
         state.settings = loadSettings();
         loadDailyGrid();
         const migrationReport = ensureStorage();
+        if (isOnboardingDone() || hasUserContentData()) {
+          ensurePhaseSettlementDrafts();
+        }
         applyMutedState();
         renderAll();
         updateViewportMetrics();
@@ -7873,6 +8300,9 @@
             if (dom.appShell.hidden) {
               renderLockScreenDate();
             } else {
+              if (isOnboardingDone() || hasUserContentData()) {
+                ensurePhaseSettlementDrafts();
+              }
               renderMain();
               if (dom.dailyDialog.open) renderDaily();
               if (dom.drawerDialog.open) {
@@ -8601,14 +9031,60 @@
             try {
               const documentData = getMonthDocument(state.drawer.month);
               assertMonthEditable(state.drawer.month);
-              documentData.phaseSummaries[phase] = {
-                text: textarea.value.trim().slice(0, 3000),
-                updatedAt: Date.now()
-              };
+              const existingSummary = documentData.phaseSummaries[phase] || {};
+              if (isPhaseSummaryArchived(existingSummary)) {
+                throw new Error("该阶段已归档，阶段小结只读。");
+              }
+              const now = Date.now();
+              const text = textarea.value.trim().slice(0, 3000);
+              const phaseEnded = phaseHasEnded(documentData.month, phase);
+              if (phaseEnded) {
+                const metrics = phaseGridMetrics(documentData.month, phase);
+                const draft = documentData.phaseSettlementDrafts[phase];
+                documentData.phaseSummaries[phase] = {
+                  ...existingSummary,
+                  text,
+                  updatedAt: now,
+                  archivedAt: now,
+                  phaseArchived: true,
+                  archiveLevel: "phase",
+                  archiveMarker: "阶段级归档",
+                  autoGenerated: Boolean(draft && draft.autoGenerated),
+                  settlement: {
+                    completed: metrics.completed,
+                    total: metrics.total,
+                    due: metrics.due,
+                    rate: metrics.rate
+                  }
+                };
+                documentData.phaseArchives[phase] = buildPhaseArchiveRecord(
+                  documentData,
+                  phase,
+                  text,
+                  now
+                );
+                delete documentData.phaseSettlementDrafts[phase];
+              } else {
+                documentData.phaseSummaries[phase] = {
+                  ...existingSummary,
+                  text,
+                  updatedAt: now,
+                  archivedAt: 0,
+                  phaseArchived: false,
+                  archiveLevel: "",
+                  archiveMarker: "",
+                  autoGenerated: false
+                };
+              }
               persistMonthDocument(documentData);
               summaryForm.dataset.dirty = "false";
               renderDrawer({ preserveScroll: true, focusEditor: false });
-              showToast(`${PHASE_NAMES[phase]}小结已保存。`);
+              renderMain();
+              showToast(
+                phaseEnded
+                  ? `${PHASE_NAMES[phase]}小结已保存并归档。`
+                  : `${PHASE_NAMES[phase]}小结已保存。`
+              );
             } catch (error) {
               showToast(error.message || "小结保存失败。", 3600);
             }
@@ -8699,6 +9175,9 @@
               return;
             }
             if (syncTodayContext(nextToday)) {
+              if (isOnboardingDone() || hasUserContentData()) {
+                ensurePhaseSettlementDrafts();
+              }
               renderMain();
               if (dom.dailyDialog.open) renderDaily();
             }
