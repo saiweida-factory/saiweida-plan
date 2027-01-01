@@ -6,7 +6,7 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E0B07">
   <meta name="description" content="把日子过成作品。人生编辑器，记录目标、月度计划与年度成长。">
-  <meta name="app-version" content="v1.0.3-t1b">
+  <meta name="app-version" content="v1.0.4-t2">
   <meta name="application-name" content="人生编辑器">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3159,8 +3159,466 @@
       accent-color: var(--gold);
     }
 
+    /* T2: time capsules, yearbook and configurable media */
+    .archive-entry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .archive-entry {
+      display: flex;
+      min-height: 72px;
+      padding: 13px 14px;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-align: left;
+      background:
+        linear-gradient(145deg, rgba(246, 212, 122, 0.08), transparent 58%),
+        #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .archive-entry-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .archive-entry strong,
+    .archive-entry small {
+      display: block;
+    }
+
+    .archive-entry strong {
+      color: var(--gold-light);
+      font-size: 0.93rem;
+    }
+
+    .archive-entry small {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .capsule-due-banner[hidden] {
+      display: none !important;
+    }
+
+    .capsule-due-banner {
+      position: fixed;
+      top: max(64px, calc(env(safe-area-inset-top) + 54px));
+      left: 50%;
+      z-index: 79;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(560px, calc(100vw - 24px));
+      padding: 12px 12px 12px 16px;
+      color: #fff3d1;
+      background:
+        linear-gradient(120deg, rgba(140, 94, 30, 0.96),
+          rgba(38, 27, 12, 0.98));
+      border: 1px solid rgba(255, 216, 107, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48);
+      font-size: 0.86rem;
+      font-weight: 760;
+      transform: translateX(-50%);
+    }
+
+    .capsule-due-banner > span:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .capsule-due-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 6px;
+    }
+
+    .capsule-due-actions button {
+      min-height: 34px;
+      padding: 0 10px;
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border: 1px solid rgba(255, 244, 207, 0.58);
+      border-radius: 9px;
+      font-weight: 850;
+    }
+
+    .capsule-due-actions button:last-child {
+      width: 34px;
+      padding: 0;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.2);
+      border-color: rgba(246, 212, 122, 0.22);
+    }
+
+    .capsule-dialog .layer-surface,
+    .yearbook-dialog .layer-surface {
+      background:
+        radial-gradient(circle at 90% 0, rgba(246, 212, 122, 0.12),
+          transparent 24rem),
+        #14100a;
+    }
+
+    .capsule-dialog .scroll-area,
+    .yearbook-dialog .scroll-area {
+      padding: 18px 16px calc(34px + env(safe-area-inset-bottom));
+    }
+
+    .capsule-hero,
+    .yearbook-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      color: var(--ink);
+      background:
+        linear-gradient(140deg, rgba(246, 212, 122, 0.11),
+          rgba(28, 22, 13, 0.96) 62%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .capsule-hero h3,
+    .yearbook-hero h3,
+    .yearbook-section h3 {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: 1.03rem;
+    }
+
+    .capsule-hero p,
+    .yearbook-hero p,
+    .yearbook-section-copy {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .capsule-quota {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .capsule-actions,
+    .yearbook-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .capsule-form-card,
+    .yearbook-section {
+      margin-top: 14px;
+      padding: 16px;
+      color: var(--ink);
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+    }
+
+    .capsule-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(110px, 0.35fr);
+      gap: 11px;
+    }
+
+    .capsule-form-grid .field {
+      margin-top: 0;
+    }
+
+    .capsule-form-card textarea {
+      min-height: 150px;
+    }
+
+    .capsule-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .capsule-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .capsule-card {
+      padding: 16px;
+      color: var(--ink);
+      background:
+        linear-gradient(145deg, rgba(246, 212, 122, 0.07), transparent 58%),
+        #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .capsule-card.is-archived {
+      border-color: rgba(246, 212, 122, 0.44);
+      box-shadow: inset 0 0 0 1px rgba(246, 212, 122, 0.08);
+    }
+
+    .capsule-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .capsule-card h4 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .capsule-card-meta {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .capsule-status {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      color: var(--gold-light);
+      background: rgba(246, 212, 122, 0.09);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 820;
+    }
+
+    .capsule-card.is-archived .capsule-status {
+      color: #1a1207;
+      background: var(--gold-gradient);
+      border-color: transparent;
+    }
+
+    .capsule-locked-note {
+      margin: 12px 0 0;
+      padding: 11px 12px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      font-size: 0.82rem;
+    }
+
+    .capsule-letter {
+      margin: 12px 0 0;
+      padding: 13px 14px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      background: rgba(246, 212, 122, 0.06);
+      border-left: 2px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .yearbook-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .yearbook-toolbar button {
+      width: 42px;
+      min-height: 42px;
+      color: var(--gold-light);
+      background: #1c160d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 1.25rem;
+    }
+
+    .yearbook-toolbar h3 {
+      margin: 0;
+      color: var(--gold-light);
+    }
+
+    .yearbook-kicker {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 820;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .yearbook-rate {
+      min-width: 96px;
+      color: var(--gold-light);
+      text-align: right;
+    }
+
+    .yearbook-rate strong {
+      display: block;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .yearbook-month-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .yearbook-month {
+      min-height: 86px;
+      padding: 11px;
+      color: var(--ink);
+      background: #0f0c08;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .yearbook-month.is-empty {
+      opacity: 0.62;
+    }
+
+    .yearbook-month strong,
+    .yearbook-month span {
+      display: block;
+    }
+
+    .yearbook-month strong {
+      color: var(--gold-light);
+    }
+
+    .yearbook-month span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .yearbook-month i {
+      display: block;
+      height: 4px;
+      margin-top: 9px;
+      overflow: hidden;
+      background: rgba(246, 212, 122, 0.12);
+      border-radius: 999px;
+    }
+
+    .yearbook-month i::after {
+      display: block;
+      width: var(--month-rate, 0%);
+      height: 100%;
+      content: "";
+      background: var(--gold-gradient);
+      border-radius: inherit;
+    }
+
+    .yearbook-phase-list,
+    .yearbook-receipt-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .yearbook-phase,
+    .yearbook-receipt {
+      padding: 11px 12px;
+      background: #0f0c08;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .yearbook-phase.is-empty {
+      color: var(--muted);
+    }
+
+    .yearbook-phase-head,
+    .yearbook-receipt {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .yearbook-phase-head strong,
+    .yearbook-receipt strong {
+      color: var(--gold-light);
+      font-size: 0.84rem;
+    }
+
+    .yearbook-phase-head span,
+    .yearbook-receipt span {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .yearbook-phase p {
+      margin: 8px 0 0;
+      color: var(--ink);
+      white-space: pre-wrap;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .yearbook-empty {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .export-lock {
+      margin-left: 4px;
+      opacity: 0.78;
+    }
+
+    @media (max-width: 560px) {
+      .capsule-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .yearbook-month-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .capsule-hero,
+      .yearbook-hero {
+        align-items: flex-start;
+      }
+
+      .capsule-quota {
+        display: none;
+      }
+    }
+
     @media (max-width: 420px) {
       .onboarding-template-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .archive-entry-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -3183,7 +3641,7 @@
             <span>LIFE EDITOR</span>
           </div>
         </div>
-        <span class="app-version" data-app-version>v1.0.3-t1b</span>
+        <span class="app-version" data-app-version>v1.0.4-t2</span>
       </div>
       <p class="password-kicker">PRIVATE WORKSPACE / LIFE EDITOR</p>
       <p class="lock-date" id="lockDate">正在读取今日日期</p>
@@ -3231,6 +3689,15 @@
       <span>发现新版本，更新后会刷新页面</span>
       <button id="updateNowButton" type="button">点击更新</button>
     </div>
+    <div class="capsule-due-banner" id="capsuleDueBanner" role="status"
+      aria-live="polite" hidden>
+      <span id="capsuleDueText">你的时间胶囊已到期并归档。</span>
+      <span class="capsule-due-actions">
+        <button id="capsuleDueOpenButton" type="button">查看</button>
+        <button id="capsuleDueDismissButton" type="button"
+          aria-label="本次关闭到期提醒">×</button>
+      </span>
+    </div>
     <div class="home-view" id="homeView">
       <header class="brand-rail">
         <div class="brand-lockup">
@@ -3276,6 +3743,23 @@
         <span class="annual-entry-mark" aria-hidden="true">✦</span>
         年度任务
       </button>
+
+      <div class="archive-entry-grid" aria-label="人生档案">
+        <button class="archive-entry" id="timeCapsulesButton" type="button">
+          <span class="archive-entry-mark" aria-hidden="true">⌛</span>
+          <span>
+            <strong>时间胶囊</strong>
+            <small>写给未来</small>
+          </span>
+        </button>
+        <button class="archive-entry" id="yearbookButton" type="button">
+          <span class="archive-entry-mark" aria-hidden="true">▤</span>
+          <span>
+            <strong>年度册</strong>
+            <small>年度产出</small>
+          </span>
+        </button>
+      </div>
     </div>
 
     <div id="monthView" hidden>
@@ -3457,6 +3941,12 @@
               显示今日一句
             </label>
           </div>
+          <div class="field">
+            <label class="security-check" for="backgroundMusicEnabledInput">
+              <input id="backgroundMusicEnabledInput" type="checkbox" checked>
+              播放背景音乐
+            </label>
+          </div>
           <p class="security-note">
             忘记私人密钥时，只能清除本机数据后重新设置；清除前请先回到
             “总任务 → 本机与数据”导出 JSON 备份。
@@ -3464,7 +3954,10 @@
           <p class="field-hint" id="securityStatus" role="status"
             aria-live="polite"></p>
           <p class="field-hint">
-            人生编辑器 <span data-app-version>v1.0.3-t1b</span>
+            当前权益：<span id="entitlementStatus">免费版</span>
+          </p>
+          <p class="field-hint">
+            人生编辑器 <span data-app-version>v1.0.4-t2</span>
           </p>
           <div class="security-actions">
             <button class="button" id="manualLockButton" type="button">
@@ -3486,14 +3979,41 @@
     </div>
   </dialog>
 
+  <dialog class="layer-dialog drawer-dialog capsule-dialog"
+    id="capsuleDialog" aria-labelledby="capsuleTitle">
+    <div class="layer-surface">
+      <header class="layer-header">
+        <button class="layer-close" type="button" data-close-layer="capsule"
+          aria-label="关闭时间胶囊">‹</button>
+        <h2 id="capsuleTitle">时间胶囊</h2>
+        <span></span>
+      </header>
+      <div class="scroll-area" id="capsuleBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="layer-dialog drawer-dialog yearbook-dialog"
+    id="yearbookDialog" aria-labelledby="yearbookTitle">
+    <div class="layer-surface">
+      <header class="layer-header">
+        <button class="layer-close" type="button" data-close-layer="yearbook"
+          aria-label="关闭年度册">‹</button>
+        <h2 id="yearbookTitle">年度册</h2>
+        <span></span>
+      </header>
+      <div class="scroll-area" id="yearbookBody"></div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <audio id="backgroundMusic" src="./bgm.mp3" loop preload="none"></audio>
+  <audio id="backgroundMusic" src="./assets/bgm/bgm.mp3" loop
+    preload="none"></audio>
 
   <script>
     (() => {
       "use strict";
 
-      const APP_VERSION = "v1.0.3-t1b";
+      const APP_VERSION = "v1.0.4-t2";
       const DEFAULT_PASSWORD = "712518";
       const SCHEMA_VERSION = 2;
       const LEGACY_TASK_KEY = "monthly-battle-board-v1";
@@ -3505,375 +4025,12 @@
       const SECURITY_KEY = "life-editor-security-v1";
       const ONBOARDING_KEY = "life-editor-onboarding-v1";
       const DAILY_GRID_KEY = "life-editor-daily-grid-v1";
+      const TIME_CAPSULES_KEY = "life-editor-time-capsules-v1";
+      const YEARBOOKS_KEY = "life-editor-yearbooks-v1";
+      const ENTITLEMENT_KEY = "life-editor-entitlement-v1";
       const HISTORY_LAYER_KEY = "planBoardLayer";
       const REMINDER_WINDOW_MS = 10 * 60 * 1000;
-      const DAILY_QUOTES = [
-        "你怎样过一天，就怎样过一生。",
-        "人生不是等待风暴过去，而是学会在雨中起舞。",
-        "把目标写下来，它就从愿望变成了路线。",
-        "每天向前一小步，一年后就是巨大的改变。",
-        "时间会奖励长期主义者。",
-        "记录，是对抗遗忘最温柔的方式。",
-        "先完成，再完美。",
-        "你不需要很厉害才能开始，但需要开始才会很厉害。",
-        "把大目标拆成今天能完成的一小步。",
-        "真正的自由，是能掌控自己的注意力。",
-        "种一棵树最好的时间是十年前，其次是现在。",
-        "你的未来，藏在今天的习惯里。",
-        "别高估一天，别低估一年。",
-        "努力不是为了感动谁，而是为了随时有选择。",
-        "每一次复盘，都是下一次进步的起点。",
-        "允许自己慢，但不要停。",
-        "专注当下，答案会在行动里出现。",
-        "小事做扎实，大事自然来。",
-        "愿你保持热爱，奔赴下一场山海。",
-        "人生的编辑权，永远在你自己手里。",
-        "把日子过成作品，而不是流水账。",
-        "今天的坚持，是明天的底气。",
-        "慢慢来，比较快。",
-        "星光不问赶路人，时光不负有心人。",
-        "你的时间花在哪里，人生的花就开在哪里。",
-        "自律不是束缚，而是给未来更多自由。",
-        "每一个不曾起舞的日子，都是对生命的辜负。",
-        "不必一口气走完，只要每天向前。",
-        "目标让时间有了方向。",
-        "写下来、拆开它、完成它。",
-        "微小的进步，乘以365也很惊人。",
-        "与其焦虑未来，不如编辑今天。",
-        "人生没有白走的路，每一步都算数。",
-        "先种下习惯，再收获结果。",
-        "保持专注，时间会给你答案。",
-        "今天比昨天好一点，就是进步。",
-        "把复杂留给自己，把清晰留给行动。",
-        "你只管努力，剩下的交给时间。",
-        "人生最好的状态，是清醒地向前。",
-        "记录当下，就是收藏未来。",
-        "行动是焦虑的解药。",
-        "先把第一步迈出去。",
-        "完成比空想更接近答案。",
-        "今天的事，不留给明天。",
-        "做一点，也比原地不动强。",
-        "开始了，困难就会变小。",
-        "用行动代替反复犹豫。",
-        "把想做的事排进日程。",
-        "先做最重要的那一件。",
-        "进度比速度更重要。",
-        "每一天都值得认真对待。",
-        "把注意力放回手边的事。",
-        "不拖延，是对自己的尊重。",
-        "先动手，再边做边改。",
-        "迈小步，也是在前进。",
-        "行动会带来新的可能。",
-        "别让计划只停在纸上。",
-        "做下去，才知道行不行。",
-        "今天多走一步，明天更从容。",
-        "把想法变成具体动作。",
-        "先解决眼前这一小步。",
-        "做事有始有终。",
-        "不要让完美拦住开始。",
-        "行动本身就有力量。",
-        "把“以后”改成“现在”。",
-        "一点一点做，也能做完。",
-        "先完成，再优化。",
-        "每完成一件，信心多一点。",
-        "别等状态，先进入状态。",
-        "把手头的事做出结果。",
-        "行动让时间有了重量。",
-        "先做起来，再找节奏。",
-        "今天认真做一件小事。",
-        "不空想，去落实。",
-        "用完成感推动下一步。",
-        "迈出去，路会慢慢清晰。",
-        "坚持不是硬撑，是持续靠近。",
-        "每天重复一点点。",
-        "习惯是安静的力量。",
-        "不间断，比偶尔猛烈更有效。",
-        "把坚持变成日常。",
-        "今天也守住自己的节奏。",
-        "慢一点，但别停下。",
-        "重复做对的事。",
-        "坚持会留下痕迹。",
-        "不怕进步小，就怕不持续。",
-        "让习惯替你工作。",
-        "每天留一点时间给目标。",
-        "坚持到最后的人，才有故事。",
-        "把简单的事重复做好。",
-        "日拱一卒，功不唐捐。",
-        "长期做，才会有复利。",
-        "别小看每天十分钟。",
-        "稳定输出，比灵感可靠。",
-        "坚持是一种选择。",
-        "把目标放进每一天。",
-        "今天不断，明天继续。",
-        "重复是精通的开始。",
-        "耐心，是成长的必修课。",
-        "让行动成为惯性。",
-        "每天推进一点进度。",
-        "坚持做难而正确的事。",
-        "别轻易中断好习惯。",
-        "时间会放大你的坚持。",
-        "把热爱落实到日程里。",
-        "保持节奏，不急于求成。",
-        "每天完成一个小目标。",
-        "重复积累，才有质变。",
-        "坚持不是口号，是安排。",
-        "把想放弃的时刻熬过去。",
-        "持续做，就会越来越顺。",
-        "让每一天都有积累。",
-        "复盘不是否定，是校准方向。",
-        "今天哪里可以更好？",
-        "记录经验，减少重复踩坑。",
-        "复盘让努力更有效。",
-        "把错误变成方法。",
-        "停下来想一想，再出发。",
-        "每日一省，日日精进。",
-        "复盘是给未来的礼物。",
-        "找出问题，也找出亮点。",
-        "不重复昨天的失误。",
-        "复盘让目标更清晰。",
-        "把经历沉淀成经验。",
-        "回头看看，走了多远。",
-        "修正方向，比盲目加速重要。",
-        "复盘是为了轻装前行。",
-        "写下收获，也写下教训。",
-        "每次复盘都更了解自己。",
-        "从结果反推行动。",
-        "定期清理无效努力。",
-        "复盘不是自责，是优化。",
-        "让每一次尝试都有价值。",
-        "把经验写进下一次计划。",
-        "复盘让成长可视化。",
-        "停下来复盘，是为了走更远。",
-        "找到关键动作，重复它。",
-        "复盘让选择更有依据。",
-        "别只埋头赶路，也要看路。",
-        "复盘后，计划要更新。",
-        "把问题拆开，逐个解决。",
-        "复盘是进步的加速器。",
-        "从失败里提炼方法。",
-        "复盘让时间不白费。",
-        "定期回顾自己的目标。",
-        "让每次经历都留下结论。",
-        "复盘让下一步更笃定。",
-        "复盘，是为了下一次更好。",
-        "专注，是把心放回当下。",
-        "一次只做一件事。",
-        "少即是多，慢即是快。",
-        "把注意力留给重要的事。",
-        "不被消息牵着走。",
-        "专注是一种稀缺能力。",
-        "做事时，把手机放远一点。",
-        "让心静下来，效率自然来。",
-        "专注当下这一刻。",
-        "别让分心偷走时间。",
-        "进入深度工作状态。",
-        "把任务切成小段。",
-        "专注做，比匆忙做更好。",
-        "给自己一段不被打扰的时间。",
-        "心不散，事就不难。",
-        "把注意力放在可控的事上。",
-        "专注过程，结果会来。",
-        "一次专注一小时。",
-        "减少切换，保持心流。",
-        "专心做好眼前的事。",
-        "专注能减少焦虑。",
-        "把“同时做”改成“依次做”。",
-        "让注意力回到呼吸。",
-        "专注让小事也发光。",
-        "屏蔽噪音，听见自己。",
-        "专注当下，不预演烦恼。",
-        "一次投入，胜过多次敷衍。",
-        "把精力用在刀刃上。",
-        "让专注成为习惯。",
-        "专心吃饭，专心走路。",
-        "做一件事，就把它做好。",
-        "专注是给自己的礼物。",
-        "把心收回来，继续。",
-        "深度专注一小时。",
-        "专注能创造时间。",
-        "心无旁骛，事有所成。",
-        "自律是温柔地管理自己。",
-        "先照顾自己，再谈坚持。",
-        "休息不是放弃。",
-        "允许自己偶尔慢下来。",
-        "自我关怀，是长期主义的开始。",
-        "不和别人比节奏。",
-        "今天照顾好身体。",
-        "好好吃饭，好好睡觉。",
-        "别把疲惫当成失败。",
-        "对自己多一点耐心。",
-        "压力大时，先深呼吸。",
-        "允许自己不完美。",
-        "你的感受也重要。",
-        "先恢复能量，再出发。",
-        "给自己留一点空白。",
-        "休息好，才走得更远。",
-        "不苛责，才能走更稳。",
-        "关注情绪，也照顾它。",
-        "做自己的支持者。",
-        "今天也要好好生活。",
-        "不必时刻高效。",
-        "给自己一个轻松时刻。",
-        "慢下来，听听内心。",
-        "健康是长期的本钱。",
-        "对自己说一句辛苦了。",
-        "休息是计划的一部分。",
-        "别忽略身体信号。",
-        "自我关怀不是放纵。",
-        "把生活过得可持续。",
-        "允许今天只做一点。",
-        "先稳定，再成长。",
-        "照顾内心，才能远行。",
-        "给自己一点正反馈。",
-        "不内耗，向前走。",
-        "你的节奏也值得尊重。",
-        "温柔地对待当下的自己。",
-        "目标不是压力，是方向。",
-        "先确定最重要的事。",
-        "让目标具体一点。",
-        "把年度目标拆到每月。",
-        "每月只抓几个重点。",
-        "目标要能衡量。",
-        "给目标设一个截止点。",
-        "先做最难的一项。",
-        "目标需要复盘和调整。",
-        "方向对了，慢一点也没关系。",
-        "不追所有目标，抓关键目标。",
-        "把计划写进日历。",
-        "选择不做什么也很重要。",
-        "给重要的事留时间。",
-        "让目标与生活相连。",
-        "一年只专注几个主题。",
-        "把大目标拆成动作。",
-        "目标清晰，行动才轻。",
-        "先完成一个里程碑。",
-        "给目标一个最小起点。",
-        "计划要留有余地。",
-        "目标越具体，越容易实现。",
-        "别让目标变成比较。",
-        "选对方向，再谈效率。",
-        "专注核心目标。",
-        "每天确认今天的重点。",
-        "让目标看得见。",
-        "用小成果推动大目标。",
-        "给目标做减法。",
-        "重要的目标要反复看。",
-        "目标需要行动支撑。",
-        "先定优先级。",
-        "让计划贴近现实。",
-        "完成比设定更难。",
-        "目标不是许愿，是安排。",
-        "每月给目标一次校准。",
-        "选择，是人生的编辑键。",
-        "把时间给值得的人和事。",
-        "不选也是一种选择。",
-        "选择长期有价值的事。",
-        "把精力留给重要的事。",
-        "取舍让生活更清晰。",
-        "做一个清醒的选择。",
-        "选择能让你成长的路。",
-        "不为无关的事耗能。",
-        "把“想要”整理成“需要”。",
-        "给生活做一次减法。",
-        "选择后，就承担它。",
-        "离开不合适的关系。",
-        "把注意力留给值得的事。",
-        "选择让时间更有方向。",
-        "不被他人的期待绑住。",
-        "选择自己的节奏。",
-        "取舍之间见自己。",
-        "把选择变成行动。",
-        "不纠结不能改变的事。",
-        "选重要的事，慢慢做。",
-        "放弃无效的忙碌。",
-        "选择让未来更自由。",
-        "给生活留一点主动权。",
-        "把时间用在自己身上。",
-        "有选择地投入。",
-        "选择让心更安静的路。",
-        "取舍不是失去，是聚焦。",
-        "不把所有事都接下来。",
-        "选择让你更有力量的事。",
-        "把优先级放在第一位。",
-        "选择当下最该做的。",
-        "取舍让目标更近。",
-        "不因小事打乱大局。",
-        "把选择落在日程里。",
-        "学会拒绝，才有空间。",
-        "勇气不是不怕，是带着怕也往前走。",
-        "敢开始，才有故事。",
-        "别怕从零开始。",
-        "先试一次，再判断。",
-        "勇敢地表达自己。",
-        "跨出舒适区一步。",
-        "不害怕新的尝试。",
-        "允许自己笨拙地开始。",
-        "敢向别人求助。",
-        "敢承认还不知道。",
-        "敢把想法说出来。",
-        "勇敢面对问题。",
-        "敢于给自己机会。",
-        "不因害怕错过行动。",
-        "先迈出一小步。",
-        "敢于停下错误的坚持。",
-        "敢做真实的自己。",
-        "不害怕别人看法。",
-        "敢于拒绝消耗。",
-        "相信自己的判断。",
-        "敢于重新选择。",
-        "敢在不确定中前行。",
-        "把害怕写下来。",
-        "怕什么，就先面对它。",
-        "勇气会越用越多。",
-        "不怕慢，就怕不敢。",
-        "敢于开始新一天。",
-        "敢向目标靠近。",
-        "勇敢不是逞强。",
-        "敢于承认需要休息。",
-        "不逃避重要的事。",
-        "敢为选择负责。",
-        "迈过去，就是新天地。",
-        "勇气让路变宽。",
-        "给自己一次勇敢。",
-        "勇敢一点，向前一点。",
-        "生活值得被认真记录。",
-        "把普通日子过出光。",
-        "记录一件小确幸。",
-        "给生活留一点仪式感。",
-        "珍惜眼前的人和事。",
-        "慢慢体会，慢慢收藏。",
-        "今天也值得一句日记。",
-        "把感受写下来。",
-        "平凡的日子也有意义。",
-        "生活不是赶路，是感受路。",
-        "给自己一点松弛。",
-        "记得抬头看看天空。",
-        "把喜欢的事留在日常。",
-        "给今天留一张照片。",
-        "把记忆存档。",
-        "认真生活，自有答案。",
-        "记录，是对生活的热爱。",
-        "别忽略了身边的风景。",
-        "把生活过成自己喜欢的样子。",
-        "小事也值得庆祝。",
-        "允许生活有慢节奏。",
-        "保持好奇心。",
-        "给生活一点新鲜感。",
-        "珍惜每一个当下。",
-        "把平凡过成独特。",
-        "生活需要一点留白。",
-        "记得感谢自己。",
-        "把幸福放在具体的小事里。",
-        "今天也有值得记住的瞬间。",
-        "好好感受当下。",
-        "给生活一个微笑。",
-        "慢慢走，风景会到。",
-        "记录当下，收藏时光。",
-        "把每一天当作馈赠。",
-        "生活是一场长期体验。",
-        "认真度过今天。",
-        "你正在编辑属于自己的人生。"
-      ];
+      const CAPSULE_TERMS = [1, 3, 5];
       const STATUS_LABELS = {
         todo: "未开始",
         doing: "进行中",
@@ -3932,6 +4089,8 @@
         currentMonthButton: document.getElementById("currentMonthButton"),
         currentMonthLabel: document.getElementById("currentMonthLabel"),
         annualTasksButton: document.getElementById("annualTasksButton"),
+        timeCapsulesButton: document.getElementById("timeCapsulesButton"),
+        yearbookButton: document.getElementById("yearbookButton"),
         securityOpenButton: document.getElementById("securityOpenButton"),
         homeQuoteCard: document.getElementById("homeQuoteCard"),
         monthBackButton: document.getElementById("monthBackButton"),
@@ -3970,6 +4129,10 @@
         annualDialog: document.getElementById("annualDialog"),
         annualTitle: document.getElementById("annualTitle"),
         annualBody: document.getElementById("annualBody"),
+        capsuleDialog: document.getElementById("capsuleDialog"),
+        capsuleBody: document.getElementById("capsuleBody"),
+        yearbookDialog: document.getElementById("yearbookDialog"),
+        yearbookBody: document.getElementById("yearbookBody"),
         securityDialog: document.getElementById("securityDialog"),
         securityForm: document.getElementById("securityForm"),
         currentPasswordInput: document.getElementById("currentPasswordInput"),
@@ -3978,11 +4141,23 @@
         autoLockSelect: document.getElementById("autoLockSelect"),
         securityStatus: document.getElementById("securityStatus"),
         showDailyQuoteInput: document.getElementById("showDailyQuoteInput"),
+        backgroundMusicEnabledInput: document.getElementById(
+          "backgroundMusicEnabledInput"
+        ),
+        entitlementStatus: document.getElementById("entitlementStatus"),
         manualLockButton: document.getElementById("manualLockButton"),
         onboardingDialog: document.getElementById("onboardingDialog"),
         onboardingBody: document.getElementById("onboardingBody"),
         updateBanner: document.getElementById("updateBanner"),
         updateNowButton: document.getElementById("updateNowButton"),
+        capsuleDueBanner: document.getElementById("capsuleDueBanner"),
+        capsuleDueText: document.getElementById("capsuleDueText"),
+        capsuleDueOpenButton: document.getElementById(
+          "capsuleDueOpenButton"
+        ),
+        capsuleDueDismissButton: document.getElementById(
+          "capsuleDueDismissButton"
+        ),
         audioDock: document.getElementById("audioDock"),
         audioRevealButton: document.getElementById("audioRevealButton"),
         audioPanel: document.getElementById("audioPanel"),
@@ -4012,6 +4187,26 @@
         version: 1,
         days: {}
       };
+      let timeCapsuleStore = {
+        version: 1,
+        capsules: []
+      };
+      let yearbookSnapshots = {
+        version: 1,
+        books: {}
+      };
+      let entitlementState = {
+        version: 1,
+        tier: "free",
+        active: true,
+        codeId: "",
+        activatedAt: 0
+      };
+      const quotesState = {
+        status: "idle",
+        quotes: [],
+        error: ""
+      };
       let onboardingState = {
         step: 1,
         templateId: "",
@@ -4033,10 +4228,14 @@
         dailyDetailId: "",
         annualEditingId: null,
         annualAdding: false,
+        capsuleAdding: false,
+        yearbookYear: String(new Date().getFullYear()),
+        capsuleReminderDismissed: false,
         settings: {
           muted: false,
           audioDockCollapsed: true,
-          showDailyQuote: true
+          showDailyQuote: true,
+          backgroundMusicEnabled: true
         },
         remindedThisSession: new Set(),
         drawer: {
@@ -4107,6 +4306,10 @@
       }
 
       function getQuoteForDate(dateKey) {
+        if (!quotesState.quotes.length) {
+          if (quotesState.status === "error") return "今日语录暂时无法读取。";
+          return "正在读取今日语录…";
+        }
         const [year, month, day] = dateKey.split("-").map(Number);
         const cycleStart = Date.UTC(2027, 0, 1);
         const dateNumber = Date.UTC(year, month - 1, day);
@@ -4114,10 +4317,61 @@
           (dateNumber - cycleStart) / 86400000
         );
         const index = (
-          dayOffset % DAILY_QUOTES.length +
-          DAILY_QUOTES.length
-        ) % DAILY_QUOTES.length;
-        return DAILY_QUOTES[index];
+          dayOffset % quotesState.quotes.length +
+          quotesState.quotes.length
+        ) % quotesState.quotes.length;
+        return quotesState.quotes[index];
+      }
+
+      async function loadQuotesIfNeeded(force = false) {
+        if (state.settings.showDailyQuote === false) {
+          quotesState.status = "idle";
+          quotesState.quotes = [];
+          quotesState.error = "";
+          return [];
+        }
+        if (
+          !force &&
+          (quotesState.status === "ready" || quotesState.status === "loading")
+        ) {
+          return quotesState.quotes;
+        }
+        quotesState.status = "loading";
+        quotesState.error = "";
+        try {
+          const response = await window.fetch("./data/quotes.json", {
+            credentials: "same-origin"
+          });
+          if (!response.ok) {
+            throw new Error(`语录资源加载失败（${response.status}）`);
+          }
+          const payload = await response.json();
+          const quotes = payload && Array.isArray(payload.quotes)
+            ? payload.quotes.map((quote) => String(quote || "").trim())
+            : [];
+          if (
+            payload.version !== 1 ||
+            quotes.length !== 365 ||
+            quotes.some((quote) => !quote) ||
+            new Set(quotes).size !== 365
+          ) {
+            throw new Error("语录资源应为 365 条非空且不重复的内容。");
+          }
+          quotesState.quotes = quotes;
+          quotesState.status = "ready";
+        } catch (error) {
+          quotesState.status = "error";
+          quotesState.quotes = [];
+          quotesState.error = error && error.message
+            ? error.message
+            : "语录资源加载失败。";
+          console.warn(quotesState.error, error);
+        }
+        if (!dom.appShell.hidden) {
+          renderHomeView();
+          if (dom.dailyDialog.open) renderDaily();
+        }
+        return quotesState.quotes;
       }
 
       function monthFromKey(dateKey) {
@@ -4515,7 +4769,8 @@
                 key.startsWith(ANNUAL_PREFIX) ||
                 key === LEGACY_TASK_KEY ||
                 key === LEGACY_OUTLINE_KEY ||
-                key === DAILY_GRID_KEY
+                key === DAILY_GRID_KEY ||
+                key === TIME_CAPSULES_KEY
               )
             ) {
               return true;
@@ -4865,7 +5120,9 @@
                 key === LEGACY_TASK_KEY ||
                 key === LEGACY_OUTLINE_KEY ||
                 key === ONBOARDING_KEY ||
-                key === DAILY_GRID_KEY
+                key === DAILY_GRID_KEY ||
+                key === TIME_CAPSULES_KEY ||
+                key === ENTITLEMENT_KEY
               )
             ) {
               return true;
@@ -5420,7 +5677,10 @@
           audioDockCollapsed: raw && raw.audioDockCollapsed === false
             ? false
             : true,
-          showDailyQuote: !(raw && raw.showDailyQuote === false)
+          showDailyQuote: !(raw && raw.showDailyQuote === false),
+          backgroundMusicEnabled: !(
+            raw && raw.backgroundMusicEnabled === false
+          )
         };
       }
 
@@ -5430,6 +5690,416 @@
         } catch (error) {
           console.warn("保存设备设置失败：", error);
         }
+      }
+
+      function normalizeEntitlement(raw) {
+        const value = raw && typeof raw === "object" ? raw : {};
+        const paid = value.tier === "paid" && value.active !== false;
+        return {
+          version: 1,
+          tier: paid ? "paid" : "free",
+          active: true,
+          codeId: paid ? String(value.codeId || "").trim().slice(0, 80) : "",
+          activatedAt: paid ? Math.max(0, Number(value.activatedAt) || 0) : 0,
+          updatedAt: Math.max(0, Number(value.updatedAt) || 0)
+        };
+      }
+
+      function loadEntitlement() {
+        entitlementState = normalizeEntitlement(
+          safeParse(storageGet(ENTITLEMENT_KEY), null)
+        );
+        return entitlementState;
+      }
+
+      function saveEntitlement() {
+        entitlementState.updatedAt = Date.now();
+        storageSet(ENTITLEMENT_KEY, JSON.stringify(entitlementState));
+      }
+
+      function isPaidVersion() {
+        return entitlementState.tier === "paid" &&
+          entitlementState.active !== false;
+      }
+
+      function addCalendarYears(dateKey, years) {
+        const [year, month, day] = dateKey.split("-").map(Number);
+        const targetYear = year + years;
+        const lastDay = new Date(targetYear, month, 0, 12).getDate();
+        return `${targetYear}-${pad(month)}-${pad(Math.min(day, lastDay))}`;
+      }
+
+      function daysBetweenDateKeys(fromKey, toKey) {
+        if (!validDateKey(fromKey) || !validDateKey(toKey)) return 0;
+        const [fromYear, fromMonth, fromDay] = fromKey.split("-").map(Number);
+        const [toYear, toMonth, toDay] = toKey.split("-").map(Number);
+        return Math.round((
+          Date.UTC(toYear, toMonth - 1, toDay) -
+          Date.UTC(fromYear, fromMonth - 1, fromDay)
+        ) / 86400000);
+      }
+
+      function normalizeTimeCapsule(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const title = String(raw.title || "").trim().slice(0, 80);
+        if (!title) return null;
+        const createdAt = Math.max(0, Number(raw.createdAt) || 0);
+        const createdDate = validDateKey(raw.createdDate)
+          ? raw.createdDate
+          : localDateKey(new Date(createdAt || Date.now()));
+        const termValue = Number(raw.termYears ?? raw.term);
+        const termYears = CAPSULE_TERMS.includes(termValue) ? termValue : 1;
+        const dueDate = validDateKey(raw.dueDate)
+          ? raw.dueDate
+          : addCalendarYears(createdDate, termYears);
+        const rawStatus = String(raw.status || "locked");
+        const status = ["locked", "unlocked", "archived"].includes(rawStatus)
+          ? rawStatus
+          : "locked";
+        const unlockedAt = Math.max(0, Number(raw.unlockedAt) || 0);
+        const archivedAt = Math.max(
+          0,
+          Number(raw.archivedAt) || (status === "archived" ? unlockedAt : 0)
+        );
+        const normalizedStatus = status === "unlocked" && archivedAt > 0
+          ? "archived"
+          : status;
+        return {
+          schemaVersion: 1,
+          id: String(raw.id || createId()),
+          title,
+          content: String(raw.content || "").trim().slice(0, 10000),
+          termYears,
+          createdDate,
+          createdYear: validYear(raw.createdYear)
+            ? String(raw.createdYear)
+            : createdDate.slice(0, 4),
+          dueDate,
+          status: normalizedStatus,
+          unlockedAt,
+          archivedAt,
+          readyForExcerpt: normalizedStatus !== "locked",
+          notifiedOn: String(raw.notifiedOn || ""),
+          createdAt: createdAt || Date.now(),
+          updatedAt: Math.max(0, Number(raw.updatedAt) || createdAt) || Date.now()
+        };
+      }
+
+      function normalizeTimeCapsuleStore(raw) {
+        const capsules = [];
+        const seen = new Set();
+        if (raw && Array.isArray(raw.capsules)) {
+          raw.capsules.forEach((item) => {
+            const capsule = normalizeTimeCapsule(item);
+            if (!capsule || seen.has(capsule.id)) return;
+            seen.add(capsule.id);
+            capsules.push(capsule);
+          });
+        }
+        capsules.sort((left, right) => {
+          if (left.status === "locked" && right.status !== "locked") return -1;
+          if (right.status === "locked" && left.status !== "locked") return 1;
+          return left.dueDate.localeCompare(right.dueDate);
+        });
+        return { version: 1, capsules };
+      }
+
+      function loadTimeCapsules() {
+        timeCapsuleStore = normalizeTimeCapsuleStore(
+          safeParse(storageGet(TIME_CAPSULES_KEY), null)
+        );
+      }
+
+      function saveTimeCapsules() {
+        timeCapsuleStore = normalizeTimeCapsuleStore(timeCapsuleStore);
+        try {
+          storageSet(
+            TIME_CAPSULES_KEY,
+            JSON.stringify(timeCapsuleStore)
+          );
+        } catch (error) {
+          console.warn("保存时间胶囊失败：", error);
+          showToast("时间胶囊保存失败，请检查本地存储。", 3600);
+          throw error;
+        }
+      }
+
+      function syncTimeCapsules(todayKey = state.todayKey) {
+        let changed = 0;
+        const now = Date.now();
+        timeCapsuleStore.capsules.forEach((capsule) => {
+          if (capsule.status === "locked" && capsule.dueDate <= todayKey) {
+            capsule.status = "archived";
+            capsule.unlockedAt = capsule.unlockedAt || now;
+            capsule.archivedAt = capsule.archivedAt || now;
+            capsule.readyForExcerpt = true;
+            capsule.updatedAt = now;
+            changed += 1;
+          } else if (
+            capsule.status === "unlocked" &&
+            capsule.dueDate <= todayKey &&
+            !capsule.archivedAt
+          ) {
+            capsule.status = "archived";
+            capsule.archivedAt = now;
+            capsule.readyForExcerpt = true;
+            capsule.updatedAt = now;
+            changed += 1;
+          }
+        });
+        if (changed) saveTimeCapsules();
+        return changed;
+      }
+
+      function capsuleYearCount(year, capsules = timeCapsuleStore.capsules) {
+        return capsules.filter(
+          (capsule) => capsule.createdYear === String(year)
+        ).length;
+      }
+
+      function createTimeCapsule(input) {
+        const title = String(input && input.title || "").trim().slice(0, 80);
+        const content = String(input && input.content || "").trim().slice(0, 10000);
+        const termYears = Number(input && input.termYears);
+        if (!title) throw new Error("请填写时间胶囊标题。");
+        if (!content) throw new Error("请写下要寄给未来的正文。");
+        if (!CAPSULE_TERMS.includes(termYears)) {
+          throw new Error("请选择 1 年、3 年或 5 年后到期。");
+        }
+        const createdYear = state.todayKey.slice(0, 4);
+        if (
+          !isPaidVersion() &&
+          capsuleYearCount(createdYear) >= 1
+        ) {
+          throw new Error(
+            `免费版每个自然年只能创建 1 个时间胶囊；${createdYear} 年额度已用完。`
+          );
+        }
+        const now = Date.now();
+        const capsule = normalizeTimeCapsule({
+          id: createId(),
+          title,
+          content,
+          termYears,
+          createdDate: state.todayKey,
+          createdYear,
+          dueDate: addCalendarYears(state.todayKey, termYears),
+          status: "locked",
+          createdAt: now,
+          updatedAt: now
+        });
+        timeCapsuleStore.capsules.push(capsule);
+        saveTimeCapsules();
+        syncTimeCapsules();
+        return capsule;
+      }
+
+      function dueTimeCapsules(todayKey = state.todayKey) {
+        return timeCapsuleStore.capsules.filter(
+          (capsule) => capsule.dueDate <= todayKey &&
+            capsule.status !== "locked"
+        );
+      }
+
+      function normalizeYearbookStore(raw) {
+        const books = {};
+        if (raw && raw.books && typeof raw.books === "object") {
+          Object.entries(raw.books).forEach(([year, value]) => {
+            if (validYear(year) && value && typeof value === "object") {
+              books[year] = value;
+            }
+          });
+        }
+        return { version: 1, books };
+      }
+
+      function loadYearbookSnapshots() {
+        yearbookSnapshots = normalizeYearbookStore(
+          safeParse(storageGet(YEARBOOKS_KEY), null)
+        );
+      }
+
+      function saveYearbookSnapshots() {
+        storageSet(YEARBOOKS_KEY, JSON.stringify(yearbookSnapshots));
+      }
+
+      function capsuleReceiptStatus(capsule) {
+        if (capsule.status === "archived") return "已解锁 / 已归档";
+        if (capsule.status === "unlocked") return "已解锁";
+        return "待到期";
+      }
+
+      function calculateYearbook(year) {
+        const safeYear = validYear(year)
+          ? String(year)
+          : String(new Date().getFullYear());
+        const annual = getAnnualDocument(safeYear);
+        const yearCompleted = Object.entries(dailyGrid.days)
+          .filter(([dateKey, day]) => (
+            dateKey.startsWith(`${safeYear}-`) && day && day.done === true
+          ))
+          .length;
+        const yearTotal = daysBetweenDateKeys(
+          `${safeYear}-01-01`,
+          `${safeYear}-12-31`
+        ) + 1;
+        const currentMonthKey = state.todayKey.slice(0, 7);
+        const months = Array.from({ length: 12 }, (_, index) => {
+          const month = index + 1;
+          const monthKey = `${safeYear}-${pad(month)}`;
+          const total = daysInMonth(monthKey);
+          const completed = Object.entries(dailyGrid.days).filter(
+            ([dateKey, day]) => (
+              dateKey.startsWith(`${monthKey}-`) && day && day.done === true
+            )
+          ).length;
+          const future = monthKey > currentMonthKey;
+          const hasData = completed > 0 || monthKey === currentMonthKey;
+          return {
+            month: month,
+            monthKey,
+            completed: Math.min(total, completed),
+            total,
+            rate: total ? Math.round(Math.min(total, completed) / total * 100) : 0,
+            empty: future || !hasData
+          };
+        });
+
+        const phases = [];
+        for (let month = 1; month <= 12; month += 1) {
+          const monthKey = `${safeYear}-${pad(month)}`;
+          const documentData = getMonthDocument(monthKey);
+          [1, 2, 3].forEach((phase) => {
+            const record = documentData.phaseArchives[phase];
+            const summary = documentData.phaseSummaries[phase];
+            const recordReady = Boolean(
+              record && record.readyForExcerpt !== false
+            );
+            const archived = recordReady || isPhaseSummaryArchived(summary);
+            const text = archived
+              ? String(
+                  (record && recordReady && record.summaryText) ||
+                  (isPhaseSummaryArchived(summary) && summary.text) ||
+                  ""
+                ).trim().slice(0, 3000)
+              : "";
+            phases.push({
+              month: month,
+              monthKey,
+              phase,
+              label: `${month}月 · ${PHASE_NAMES[phase]}`,
+              archived,
+              status: archived ? "已归档" : "未结算",
+              text: archived ? text : ""
+            });
+          });
+        }
+
+        const capsuleReceipts = timeCapsuleStore.capsules
+          .filter((capsule) => (
+            capsule.createdYear === safeYear ||
+            capsule.dueDate.slice(0, 4) === safeYear
+          ))
+          .map((capsule) => ({
+            id: capsule.id,
+            title: capsule.title,
+            dueDate: capsule.dueDate,
+            createdYear: capsule.createdYear,
+            status: capsule.status,
+            statusLabel: capsuleReceiptStatus(capsule)
+          }))
+          .sort((left, right) => left.dueDate.localeCompare(right.dueDate));
+
+        return {
+          schemaVersion: 1,
+          year: safeYear,
+          keyword: annual.keyword || "",
+          completion: {
+            completed: Math.min(yearTotal, yearCompleted),
+            total: yearTotal,
+            rate: yearTotal
+              ? Math.round(Math.min(yearTotal, yearCompleted) / yearTotal * 100)
+              : 0
+          },
+          months,
+          phases,
+          capsuleReceipts,
+          isPreview: Number(safeYear) >= Number(state.todayKey.slice(0, 4)),
+          autoGenerated: Number(safeYear) < Number(state.todayKey.slice(0, 4)),
+          generatedAt: Date.now()
+        };
+      }
+
+      function getYearbook(year) {
+        const safeYear = validYear(year)
+          ? String(year)
+          : String(new Date().getFullYear());
+        const stored = yearbookSnapshots.books[safeYear];
+        const liveBook = calculateYearbook(safeYear);
+        if (stored && Number(safeYear) < Number(state.todayKey.slice(0, 4))) {
+          liveBook.autoGenerated = true;
+          liveBook.generatedAt = Number(stored.generatedAt) || liveBook.generatedAt;
+        }
+        return liveBook;
+      }
+
+      function yearbookCandidateYears() {
+        const years = new Set([
+          String(Number(state.todayKey.slice(0, 4)) - 1)
+        ]);
+        scanAnnualYears().forEach((year) => years.add(year));
+        scanStoredMonths().forEach((monthKey) => years.add(monthKey.slice(0, 4)));
+        Object.keys(dailyGrid.days).forEach((dateKey) => {
+          years.add(dateKey.slice(0, 4));
+        });
+        timeCapsuleStore.capsules.forEach((capsule) => {
+          years.add(capsule.createdYear);
+          years.add(capsule.dueDate.slice(0, 4));
+        });
+        Object.keys(yearbookSnapshots.books).forEach((year) => years.add(year));
+        return [...years].filter((year) => (
+          validYear(year) &&
+          Number(year) < Number(state.todayKey.slice(0, 4))
+        ));
+      }
+
+      function ensureCompletedYearbooks() {
+        let generated = 0;
+        yearbookCandidateYears().forEach((year) => {
+          if (yearbookSnapshots.books[year]) return;
+          const snapshot = calculateYearbook(year);
+          snapshot.autoGenerated = true;
+          snapshot.generatedAt = Date.now();
+          yearbookSnapshots.books[year] = snapshot;
+          generated += 1;
+        });
+        if (generated) {
+          try {
+            saveYearbookSnapshots();
+          } catch (error) {
+            console.warn("自动生成年度册失败：", error);
+          }
+        }
+        return generated;
+      }
+
+      function rebuildCompletedYearbooks() {
+        let rebuilt = 0;
+        yearbookCandidateYears().forEach((year) => {
+          const snapshot = calculateYearbook(year);
+          snapshot.autoGenerated = true;
+          snapshot.generatedAt = Date.now();
+          yearbookSnapshots.books[year] = snapshot;
+          rebuilt += 1;
+        });
+        if (rebuilt) {
+          try {
+            saveYearbookSnapshots();
+          } catch (error) {
+            console.warn("刷新年度册失败：", error);
+          }
+        }
+        return rebuilt;
       }
 
       function sortedTasks(tasks) {
@@ -5753,14 +6423,19 @@
         if (dom.dailyDialog.open) renderDaily();
         if (dom.drawerDialog.open) renderDrawer();
         if (dom.annualDialog.open) renderAnnual();
+        if (dom.capsuleDialog.open) renderTimeCapsules();
+        if (dom.yearbookDialog.open) renderYearbook();
         renderAudioDock();
+        renderCapsuleDueBanner();
       }
 
       function renderHomeView() {
         const [year, month, day] = state.todayKey.split("-").map(Number);
         const currentMonth = state.todayKey.slice(0, 7);
         const quote = getQuoteForDate(state.todayKey);
-        const quoteKey = state.todayKey;
+        const quoteKey = `${state.todayKey}|${quotesState.status}|${
+          quotesState.quotes.length
+        }`;
         dom.homeDate.textContent = formatFullDate(state.todayKey);
         dom.currentMonthLabel.textContent = formatMonth(currentMonth);
         dom.currentMonthButton.setAttribute(
@@ -6062,6 +6737,841 @@
         `;
       }
 
+      function capsuleCountdownText(capsule) {
+        if (capsule.status !== "locked") {
+          return `已于 ${formatDate(capsule.dueDate, false)} 解锁并归档`;
+        }
+        const days = daysBetweenDateKeys(state.todayKey, capsule.dueDate);
+        if (days > 0) return `还有 ${days} 天到期`;
+        if (days === 0) return "今天到期，打开后将自动解锁归档";
+        return "已到期";
+      }
+
+      function capsuleNotificationPermission() {
+        if (!("Notification" in window) || !window.isSecureContext) {
+          return "unsupported";
+        }
+        return Notification.permission;
+      }
+
+      function renderTimeCapsules() {
+        syncTimeCapsules();
+        const capsules = timeCapsuleStore.capsules;
+        const year = state.todayKey.slice(0, 4);
+        const yearCount = capsuleYearCount(year);
+        const paid = isPaidVersion();
+        const permission = capsuleNotificationPermission();
+        const notificationLabel = permission === "granted"
+          ? "测试到期通知"
+          : permission === "denied"
+            ? "通知权限已拒绝"
+            : permission === "unsupported"
+              ? "浏览器通知不可用"
+              : "开启浏览器通知";
+        const formHtml = state.capsuleAdding
+          ? `
+            <form class="capsule-form-card" data-capsule-form
+              data-dirty="false">
+              <div class="capsule-form-grid">
+                <div class="field">
+                  <label for="capsuleTitleInput">胶囊标题</label>
+                  <input id="capsuleTitleInput" name="title" type="text"
+                    maxlength="80" required
+                    placeholder="例如：写给三年后的自己">
+                </div>
+                <div class="field">
+                  <label for="capsuleTermInput">到期时间</label>
+                  <select id="capsuleTermInput" name="termYears">
+                    <option value="1">1 年后</option>
+                    <option value="3">3 年后</option>
+                    <option value="5">5 年后</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="capsuleContentInput">正文</label>
+                <textarea id="capsuleContentInput" name="content"
+                  maxlength="10000" required
+                  placeholder="到期前正文保持锁定，只有到期后才会显示。"></textarea>
+              </div>
+              <p class="field-error" data-capsule-error role="alert"></p>
+              <div class="capsule-form-actions">
+                <button class="button compact" type="button"
+                  data-action="cancel-capsule">取消</button>
+                <button class="button primary compact" type="submit">
+                  封存胶囊
+                </button>
+              </div>
+            </form>
+          `
+          : "";
+        const cardsHtml = capsules.length
+          ? capsules.map((capsule) => {
+              const locked = capsule.status === "locked";
+              return `
+                <article class="capsule-card${locked ? " is-locked" : " is-archived"}"
+                  data-capsule-id="${escapeHtml(capsule.id)}"
+                  data-capsule-status="${escapeHtml(capsule.status)}">
+                  <div class="capsule-card-head">
+                    <div>
+                      <h4>${escapeHtml(capsule.title)}</h4>
+                      <p class="capsule-card-meta">
+                        创建于 ${escapeHtml(formatDate(capsule.createdDate, false))}
+                        · 到期日 ${escapeHtml(formatDate(capsule.dueDate, false))}
+                        · ${escapeHtml(capsuleCountdownText(capsule))}
+                      </p>
+                    </div>
+                    <span class="capsule-status">${
+                      locked ? "待到期 · 正文锁定" : "已解锁 · 已归档"
+                    }</span>
+                  </div>
+                  ${locked
+                    ? `<p class="capsule-locked-note">
+                        正文在到期日前保持锁定；应用会在到期日当天打开时自动解锁并归档。
+                      </p>`
+                    : `<div class="capsule-letter" data-capsule-content>${
+                        escapeHtml(capsule.content)
+                      }</div>`}
+                </article>
+              `;
+            }).join("")
+          : `<div class="empty-state">还没有时间胶囊。写一封给未来的信，交给时间保管。</div>`;
+
+        dom.capsuleBody.innerHTML = `
+          <section class="capsule-hero">
+            <div>
+              <p class="yearbook-kicker">LETTERS TO THE FUTURE</p>
+              <h3>把此刻交给未来</h3>
+              <p>仅支持 1 / 3 / 5 年后到期；到期前只显示标题、到期日与倒计时。</p>
+            </div>
+            <span class="capsule-quota">${
+              paid ? "付费版 · 不限" : `${year} 年 ${yearCount}/1`
+            }</span>
+          </section>
+          <div class="capsule-actions">
+            <button class="button primary compact" type="button"
+              data-action="new-capsule">＋ 写一封给未来</button>
+            <button class="button compact" type="button"
+              data-action="request-capsule-notification"
+              ${permission === "unsupported" || permission === "denied"
+                ? "disabled"
+                : ""}>${escapeHtml(notificationLabel)}</button>
+          </div>
+          ${formHtml}
+          <div class="capsule-list">${cardsHtml}</div>
+        `;
+        dom.capsuleDialog.setAttribute(
+          "data-free-year",
+          String(yearCount)
+        );
+      }
+
+      function openTimeCapsulesDialog() {
+        state.capsuleAdding = false;
+        syncTimeCapsules();
+        renderTimeCapsules();
+        openLayer(dom.capsuleDialog, "capsule");
+      }
+
+      function sendDueCapsuleNotifications() {
+        if (
+          capsuleNotificationPermission() !== "granted" ||
+          document.visibilityState !== "visible"
+        ) {
+          return 0;
+        }
+        let sent = 0;
+        dueTimeCapsules().forEach((capsule) => {
+          if (capsule.notifiedOn === state.todayKey) return;
+          try {
+            const notification = new Notification("时间胶囊已到期", {
+              body: `《${capsule.title}》已解锁并自动归档。`,
+              tag: `life-capsule-${capsule.id}`,
+              requireInteraction: false
+            });
+            notification.onclick = () => {
+              window.focus();
+              notification.close();
+              if (!dom.appShell.hidden) openTimeCapsulesDialog();
+            };
+            capsule.notifiedOn = state.todayKey;
+            sent += 1;
+          } catch (error) {
+            console.warn("时间胶囊系统通知失败：", error);
+          }
+        });
+        if (sent) saveTimeCapsules();
+        return sent;
+      }
+
+      async function requestCapsuleNotificationPermission() {
+        const permission = capsuleNotificationPermission();
+        if (permission === "unsupported") {
+          showToast("当前浏览器或连接不支持系统通知，站内提醒仍可正常使用。");
+          return;
+        }
+        if (permission === "denied") {
+          showToast("通知权限已被拒绝，可在浏览器站点设置中重新允许。");
+          return;
+        }
+        try {
+          await Notification.requestPermission();
+          const sent = sendDueCapsuleNotifications();
+          renderTimeCapsules();
+          showToast(
+            Notification.permission === "granted"
+              ? sent
+                ? `已发送 ${sent} 条到期通知。`
+                : "浏览器通知已开启。"
+              : "未获得系统通知权限，站内提醒仍可使用。",
+            3600
+          );
+        } catch (error) {
+          console.warn("申请时间胶囊通知权限失败：", error);
+          showToast("无法申请浏览器通知，站内提醒仍可正常使用。");
+        }
+      }
+
+      function renderCapsuleDueBanner() {
+        const due = dueTimeCapsules();
+        const visible = Boolean(
+          due.length &&
+          !state.capsuleReminderDismissed &&
+          !dom.appShell.hidden
+        );
+        dom.capsuleDueBanner.hidden = !visible;
+        if (!visible) return;
+        const titles = due.slice(0, 2).map(
+          (capsule) => `《${capsule.title}》`
+        ).join("、");
+        dom.capsuleDueText.textContent = due.length === 1
+          ? `你的时间胶囊 ${titles} 已到期并自动归档。`
+          : `${due.length} 个时间胶囊已到期并自动归档：${titles}${
+              due.length > 2 ? " 等" : ""
+            }。`;
+      }
+
+      function yearbookPhaseAnchor(item) {
+        return `${item.monthKey}-P${item.phase}`;
+      }
+
+      function renderYearbook() {
+        const year = validYear(state.yearbookYear)
+          ? String(state.yearbookYear)
+          : state.todayKey.slice(0, 4);
+        state.yearbookYear = year;
+        const book = getYearbook(year);
+        const stored = yearbookSnapshots.books[year];
+        const paid = isPaidVersion();
+        const generatedLabel = stored || book.autoGenerated
+          ? `年度册已自动生成 · ${new Intl.DateTimeFormat("zh-CN", {
+              year: "numeric",
+              month: "numeric",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            }).format(new Date(stored && stored.generatedAt || book.generatedAt))}`
+          : "当前年度预览 · 截至今日";
+        const monthsHtml = book.months.map((month) => `
+          <div class="yearbook-month${month.empty ? " is-empty" : ""}"
+            data-yearbook-month="${escapeHtml(month.monthKey)}"
+            style="--month-rate:${month.rate}%">
+            <strong>${month.month}月</strong>
+            <span>${
+              month.empty
+                ? `${month.monthKey > state.todayKey.slice(0, 7)
+                    ? "尚未开始"
+                    : "暂无记录"}`
+                : `${month.completed}/${month.total} 格 · ${month.rate}%`
+            }</span>
+            <i aria-hidden="true"></i>
+          </div>
+        `).join("");
+        const phasesHtml = book.phases.map((item) => `
+          <article class="yearbook-phase${item.archived ? "" : " is-empty"}"
+            data-yearbook-phase="${escapeHtml(yearbookPhaseAnchor(item))}">
+            <div class="yearbook-phase-head">
+              <strong>${escapeHtml(item.label)}</strong>
+              <span>${escapeHtml(item.status)}</span>
+            </div>
+            <p>${
+              item.archived
+                ? escapeHtml(item.text || "已归档，暂无摘录正文。")
+                : "未结算"
+            }</p>
+          </article>
+        `).join("");
+        const receiptsHtml = book.capsuleReceipts.length
+          ? book.capsuleReceipts.map((receipt) => `
+              <article class="yearbook-receipt"
+                data-yearbook-capsule="${escapeHtml(receipt.id)}">
+                <div>
+                  <strong>${escapeHtml(receipt.title)}</strong>
+                  <span>到期日 ${escapeHtml(receipt.dueDate)} · 创建于 ${
+                    escapeHtml(receipt.createdYear)
+                  } 年</span>
+                </div>
+                <span>${escapeHtml(receipt.statusLabel)}</span>
+              </article>
+            `).join("")
+          : `<p class="yearbook-empty">本年度暂无时间胶囊回执。</p>`;
+
+        dom.yearbookBody.innerHTML = `
+          <div class="yearbook-toolbar">
+            <button type="button" data-action="previous-yearbook-year"
+              aria-label="上一年">‹</button>
+            <h3>${escapeHtml(year)} 年度册</h3>
+            <button type="button" data-action="next-yearbook-year"
+              aria-label="下一年">›</button>
+          </div>
+          <p class="yearbook-kicker" data-yearbook-generated="${
+            stored || book.autoGenerated ? "true" : "false"
+          }">${escapeHtml(generatedLabel)}</p>
+
+          <section class="yearbook-hero" data-yearbook-section="keyword">
+            <div>
+              <p class="yearbook-kicker">ANNUAL KEYWORD</p>
+              <h3>${escapeHtml(book.keyword || "这一年尚未写下关键词")}</h3>
+              <p>年度关键词</p>
+            </div>
+            <div class="yearbook-rate">
+              <strong>${book.completion.rate}%</strong>
+              <p>${book.completion.completed}/${book.completion.total} 格</p>
+            </div>
+          </section>
+
+          <section class="yearbook-section" data-yearbook-section="completion">
+            <div class="yearbook-section-head">
+              <div>
+                <p class="yearbook-kicker">COMPLETION</p>
+                <h3>年度完成率</h3>
+              </div>
+            </div>
+            <p class="yearbook-section-copy">
+              按年度每日格子口径计算：完成 ${
+                book.completion.completed
+              } 格，年度应完成 ${
+                book.completion.total
+              } 格，完成率 ${book.completion.rate}%。
+              与年度任务完成率是两套独立指标。
+            </p>
+          </section>
+
+          <section class="yearbook-section" data-yearbook-section="months">
+            <p class="yearbook-kicker">12 MONTHS</p>
+            <h3>12 个月概览</h3>
+            <div class="yearbook-month-grid">${monthsHtml}</div>
+          </section>
+
+          <section class="yearbook-section" data-yearbook-section="phases">
+            <p class="yearbook-kicker">PHASE ARCHIVE</p>
+            <h3>阶段小结摘录</h3>
+            <p class="yearbook-section-copy">
+              只收录已保存并归档的阶段小结；未归档或未保存显示「未结算」，不展示草稿。
+            </p>
+            <div class="yearbook-phase-list">${phasesHtml}</div>
+          </section>
+
+          <section class="yearbook-section" data-yearbook-section="capsules">
+            <p class="yearbook-kicker">TIME CAPSULE RECEIPTS</p>
+            <h3>时间胶囊回执</h3>
+            <p class="yearbook-section-copy">
+              仅展示标题、到期日与状态，不包含胶囊正文。
+            </p>
+            <div class="yearbook-receipt-list">${receiptsHtml}</div>
+          </section>
+
+          <section class="yearbook-section" data-yearbook-section="export">
+            <p class="yearbook-kicker">OFFLINE EXPORT</p>
+            <h3>年度册导出</h3>
+            <p class="yearbook-section-copy">
+              导出在客户端离线完成，不包含身体记录、私人密钥、邮箱或云备份口令。
+              ${
+                paid
+                  ? "当前为付费版，可导出 PDF 与长图。"
+                  : "免费版可在线查看；PDF 与长图为付费版权益。"
+              }
+            </p>
+            <div class="yearbook-actions">
+              <button class="button compact" type="button"
+                data-action="export-yearbook-pdf">导出 A4 PDF${
+                  paid ? "" : '<span class="export-lock"> · 付费版</span>'
+                }</button>
+              <button class="button compact" type="button"
+                data-action="export-yearbook-png">导出 1080px 长图${
+                  paid ? "" : '<span class="export-lock"> · 付费版</span>'
+                }</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function openYearbookDialog() {
+        state.yearbookYear = state.todayKey.slice(0, 4);
+        renderYearbook();
+        openLayer(dom.yearbookDialog, "yearbook");
+      }
+
+      function truncateYearbookText(value, limit) {
+        const text = String(value || "").trim();
+        if (text.length <= limit) return text;
+        return `${text.slice(0, limit)}…（摘录）`;
+      }
+
+      function yearbookExportRows(book, mode) {
+        const excerptLimit = mode === "png" ? 260 : 720;
+        const rows = [
+          {
+            kind: "title",
+            text: `${book.year} 年度册`,
+            color: "#f6d47a",
+            size: mode === "png" ? 56 : 52,
+            height: mode === "png" ? 68 : 62
+          },
+          {
+            kind: "compact",
+            text: book.isPreview
+              ? "当前年度预览 · 数据按每日格子和已归档阶段实时汇总"
+              : "年度结束后自动生成 · 本地离线档案",
+            color: "#c9b48a",
+            size: mode === "png" ? 25 : 20,
+            height: mode === "png" ? 38 : 28
+          },
+          {
+            kind: "section",
+            text: "年度关键词",
+            size: mode === "png" ? 38 : 30,
+            height: mode === "png" ? 56 : 44
+          },
+          {
+            kind: "lead",
+            text: book.keyword || "这一年尚未写下关键词",
+            size: mode === "png" ? 31 : 25,
+            height: mode === "png" ? 44 : 35
+          },
+          {
+            kind: "section",
+            text: "年度完成率",
+            size: mode === "png" ? 38 : 30,
+            height: mode === "png" ? 56 : 44
+          },
+          {
+            kind: "body",
+            text: `完成 ${book.completion.completed} 格 / 应完成 ${
+              book.completion.total
+            } 格，完成率 ${book.completion.rate}%。该指标只按每日格子计算，与年度任务完成率不混算。`,
+            size: mode === "png" ? 27 : 22,
+            height: mode === "png" ? 41 : 33
+          },
+          {
+            kind: "section",
+            text: "12 个月概览",
+            size: mode === "png" ? 38 : 30,
+            height: mode === "png" ? 56 : 44
+          }
+        ];
+        book.months.forEach((month) => {
+          rows.push({
+            kind: "compact",
+            text: `${month.month}月 · ${
+              month.empty
+                ? (month.monthKey > state.todayKey.slice(0, 7)
+                    ? "尚未开始"
+                    : "暂无记录")
+                : `${month.completed}/${month.total} 格，${month.rate}%`
+            }`,
+            size: mode === "png" ? 26 : 21,
+            height: mode === "png" ? 36 : 29
+          });
+        });
+        rows.push({
+          kind: "section",
+          text: "阶段小结摘录",
+          size: mode === "png" ? 38 : 30,
+          height: mode === "png" ? 56 : 44
+        });
+        book.phases.forEach((item) => {
+          rows.push({
+            kind: "label",
+            text: `${item.label} · ${item.status}`,
+            size: mode === "png" ? 28 : 22,
+            height: mode === "png" ? 38 : 31
+          });
+          rows.push({
+            kind: "body",
+            text: item.archived
+              ? truncateYearbookText(
+                  item.text || "已归档，暂无摘录正文。",
+                  excerptLimit
+                )
+              : "未结算",
+            color: item.archived ? "#fff7e6" : "#9d8c69",
+            size: mode === "png" ? 25 : 20,
+            height: mode === "png" ? 38 : 30
+          });
+        });
+        rows.push({
+          kind: "section",
+          text: "时间胶囊回执",
+          size: mode === "png" ? 38 : 30,
+          height: mode === "png" ? 56 : 44
+        });
+        if (!book.capsuleReceipts.length) {
+          rows.push({
+            kind: "body",
+            text: "本年度暂无时间胶囊回执。",
+            color: "#c9b48a",
+            size: mode === "png" ? 27 : 22,
+            height: mode === "png" ? 41 : 33
+          });
+        }
+        book.capsuleReceipts.forEach((receipt) => {
+          rows.push({
+            kind: "compact",
+            text: `${receipt.title} · 到期日 ${receipt.dueDate} · ${
+              receipt.statusLabel
+            }`,
+            size: mode === "png" ? 26 : 21,
+            height: mode === "png" ? 38 : 30
+          });
+        });
+        return rows;
+      }
+
+      function wrapCanvasText(context, text, maxWidth) {
+        const paragraphs = String(text || "").split(/\r?\n/);
+        const lines = [];
+        paragraphs.forEach((paragraph) => {
+          if (!paragraph) {
+            lines.push("");
+            return;
+          }
+          let line = "";
+          for (const character of paragraph) {
+            const candidate = line + character;
+            if (
+              line &&
+              context.measureText(candidate).width > maxWidth
+            ) {
+              lines.push(line);
+              line = character;
+            } else {
+              line = candidate;
+            }
+          }
+          if (line) lines.push(line);
+        });
+        return lines.length ? lines : [""];
+      }
+
+      function canvasFont(row) {
+        const weight = row.kind === "section" ||
+          row.kind === "title" ||
+          row.kind === "lead"
+          ? 800
+          : 500;
+        return `${weight} ${row.size}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+      }
+
+      function layoutYearbookRows(context, rows, maxWidth, options = {}) {
+        const visualRows = [];
+        rows.forEach((row) => {
+          context.font = canvasFont(row);
+          const lines = wrapCanvasText(context, row.text, maxWidth);
+          lines.forEach((line, index) => {
+            visualRows.push({
+              ...row,
+              text: line,
+              gapBefore: index === 0
+                ? row.kind === "section"
+                  ? options.sectionGap ?? 24
+                  : options.rowGap ?? 4
+                : 0,
+              height: row.height
+            });
+          });
+        });
+        return visualRows;
+      }
+
+      function drawYearbookRow(context, row, x, y, width) {
+        if (row.kind === "section") {
+          context.fillStyle = "rgba(246, 212, 122, 0.12)";
+          context.fillRect(x, y + row.height - 13, width, 1);
+          context.fillStyle = "#f6d47a";
+          context.fillRect(x, y + row.height - 18, 34, 4);
+        }
+        context.font = canvasFont(row);
+        context.fillStyle = row.color || (
+          row.kind === "section" ? "#f6d47a" : "#fff7e6"
+        );
+        context.textBaseline = "top";
+        context.fillText(row.text, x, y);
+      }
+
+      function drawYearbookPageChrome(context, width, height, year, page, total) {
+        context.fillStyle = "#0e0b07";
+        context.fillRect(0, 0, width, height);
+        context.fillStyle = "#c9963a";
+        context.fillRect(0, 0, width, 8);
+        context.font = `700 ${Math.round(width * 0.025)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+        context.fillStyle = "#c9b48a";
+        context.textBaseline = "top";
+        context.fillText(
+          `人生编辑器 · ${year} 年度册`,
+          Math.round(width * 0.07),
+          Math.round(width * 0.045)
+        );
+        context.fillStyle = "rgba(246, 212, 122, 0.24)";
+        context.fillRect(
+          Math.round(width * 0.07),
+          Math.round(width * 0.09),
+          Math.round(width * 0.86),
+          1
+        );
+        context.fillStyle = "#8f7b56";
+        context.fillText(
+          `${page} / ${total}`,
+          width - Math.round(width * 0.18),
+          height - Math.round(width * 0.07)
+        );
+      }
+
+      function paginateYearbookRows(rows, width, height, top, bottom) {
+        const pages = [];
+        let page = [];
+        let y = top;
+        rows.forEach((row) => {
+          const required = row.gapBefore + row.height;
+          if (page.length && y + required > bottom) {
+            pages.push(page);
+            page = [];
+            y = top;
+          }
+          page.push({ ...row, y: y + row.gapBefore });
+          y += required;
+        });
+        if (page.length) pages.push(page);
+        return pages.length ? pages : [[]];
+      }
+
+      function createYearbookPdfPages(book) {
+        const width = 1240;
+        const height = 1754;
+        const marginX = Math.round(width * 0.07);
+        const top = Math.round(height * 0.095);
+        const bottom = height - Math.round(height * 0.075);
+        const measure = document.createElement("canvas");
+        const measureContext = measure.getContext("2d");
+        const rows = layoutYearbookRows(
+          measureContext,
+          yearbookExportRows(book, "pdf"),
+          width - marginX * 2,
+          { sectionGap: 28, rowGap: 5 }
+        );
+        const pages = paginateYearbookRows(rows, width, height, top, bottom);
+        return pages.map((pageRows, index) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext("2d");
+          drawYearbookPageChrome(
+            context,
+            width,
+            height,
+            book.year,
+            index + 1,
+            pages.length
+          );
+          pageRows.forEach((row) => {
+            drawYearbookRow(context, row, marginX, row.y, width - marginX * 2);
+          });
+          return canvas;
+        });
+      }
+
+      function createYearbookLongCanvas(book) {
+        const width = 1080;
+        const marginX = 76;
+        const contentWidth = width - marginX * 2;
+        const measure = document.createElement("canvas");
+        const measureContext = measure.getContext("2d");
+        const rows = layoutYearbookRows(
+          measureContext,
+          yearbookExportRows(book, "png"),
+          contentWidth,
+          { sectionGap: 34, rowGap: 7 }
+        );
+        const top = 132;
+        const bottomPadding = 74;
+        let height = top;
+        rows.forEach((row) => {
+          height += row.gapBefore + row.height;
+        });
+        height += bottomPadding;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = Math.min(32000, Math.max(1600, height));
+        const context = canvas.getContext("2d");
+        drawYearbookPageChrome(context, width, canvas.height, book.year, 1, 1);
+        let y = top;
+        rows.forEach((row) => {
+          if (y + row.height > canvas.height - bottomPadding) return;
+          const positioned = { ...row, y: y + row.gapBefore };
+          drawYearbookRow(
+            context,
+            positioned,
+            marginX,
+            positioned.y,
+            contentWidth
+          );
+          y += row.gapBefore + row.height;
+        });
+        return canvas;
+      }
+
+      function canvasToBlob(canvas, type, quality) {
+        return new Promise((resolve, reject) => {
+          if (typeof canvas.toBlob !== "function") {
+            reject(new Error("当前浏览器不支持生成导出文件。"));
+            return;
+          }
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("导出图像生成失败。"));
+          }, type, quality);
+        });
+      }
+
+      function buildPdfFromJpegPages(pages) {
+        const chunks = [];
+        let byteLength = 0;
+        const offsets = [0];
+        const encoder = new TextEncoder();
+
+        function pushBytes(bytes) {
+          chunks.push(bytes);
+          byteLength += bytes.length;
+        }
+
+        function pushText(text) {
+          pushBytes(encoder.encode(text));
+        }
+
+        function startObject(id) {
+          offsets[id] = byteLength;
+          pushText(`${id} 0 obj\n`);
+        }
+
+        pushText("%PDF-1.4\n%âãÏÓ\n");
+        startObject(1);
+        pushText("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        startObject(2);
+        const kids = pages.map((_, index) => `${3 + index * 3} 0 R`).join(" ");
+        pushText(`<< /Type /Pages /Kids [${kids}] /Count ${
+          pages.length
+        } >>\nendobj\n`);
+
+        pages.forEach((page, index) => {
+          const pageId = 3 + index * 3;
+          const imageId = pageId + 1;
+          const contentId = pageId + 2;
+          const content = encoder.encode(
+            "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n"
+          );
+          startObject(pageId);
+          pushText(
+            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ` +
+            `/Resources << /XObject << /Im0 ${imageId} 0 R >> ` +
+            `/ProcSet [/PDF /ImageC] >> /Contents ${contentId} 0 R >>\nendobj\n`
+          );
+          startObject(imageId);
+          pushText(
+            `<< /Type /XObject /Subtype /Image /Width ${page.width} ` +
+            `/Height ${page.height} /ColorSpace /DeviceRGB ` +
+            `/BitsPerComponent 8 /Filter /DCTDecode /Length ${
+              page.bytes.length
+            } >>\nstream\n`
+          );
+          pushBytes(page.bytes);
+          pushText("\nendstream\nendobj\n");
+          startObject(contentId);
+          pushText(`<< /Length ${content.length} >>\nstream\n`);
+          pushBytes(content);
+          pushText("endstream\nendobj\n");
+        });
+
+        const xrefOffset = byteLength;
+        const objectCount = offsets.length - 1;
+        pushText(`xref\n0 ${objectCount + 1}\n`);
+        pushText("0000000000 65535 f \n");
+        for (let id = 1; id <= objectCount; id += 1) {
+          pushText(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
+        }
+        pushText(
+          `trailer\n<< /Size ${objectCount + 1} /Root 1 0 R >>\n` +
+          `startxref\n${xrefOffset}\n%%EOF\n`
+        );
+
+        const output = new Uint8Array(byteLength);
+        let offset = 0;
+        chunks.forEach((chunk) => {
+          output.set(chunk, offset);
+          offset += chunk.length;
+        });
+        return output;
+      }
+
+      function downloadBlobFile(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      async function exportYearbookPdf(year) {
+        if (!isPaidVersion()) {
+          showToast("PDF 年度册为付费版权益；免费版可继续在线查看。", 3600);
+          return;
+        }
+        const book = getYearbook(year);
+        const canvases = createYearbookPdfPages(book);
+        const jpegPages = [];
+        for (const canvas of canvases) {
+          const blob = await canvasToBlob(canvas, "image/jpeg", 0.9);
+          jpegPages.push({
+            width: canvas.width,
+            height: canvas.height,
+            bytes: new Uint8Array(await blob.arrayBuffer())
+          });
+        }
+        const pdfBytes = buildPdfFromJpegPages(jpegPages);
+        downloadBlobFile(
+          new Blob([pdfBytes], { type: "application/pdf" }),
+          `人生编辑器-${year}-年度册.pdf`
+        );
+        showToast(`已导出 ${jpegPages.length} 页 A4 PDF 年度册。`, 3200);
+      }
+
+      async function exportYearbookPng(year) {
+        if (!isPaidVersion()) {
+          showToast("长图年度册为付费版权益；免费版可继续在线查看。", 3600);
+          return;
+        }
+        const book = getYearbook(year);
+        const canvas = createYearbookLongCanvas(book);
+        const blob = await canvasToBlob(canvas, "image/png");
+        downloadBlobFile(
+          blob,
+          `人生编辑器-${year}-年度册-1080长图.png`
+        );
+        showToast("已导出 1080px 宽年度册长图。", 3200);
+      }
+
       function openAnnualDialog() {
         state.annualEditingId = null;
         state.annualAdding = false;
@@ -6073,6 +7583,11 @@
         dom.securityForm.reset();
         dom.autoLockSelect.value = String(securityState.autoLockMinutes);
         dom.showDailyQuoteInput.checked = state.settings.showDailyQuote !== false;
+        dom.backgroundMusicEnabledInput.checked =
+          state.settings.backgroundMusicEnabled !== false;
+        dom.entitlementStatus.textContent = isPaidVersion()
+          ? "付费版 · 本地已授权"
+          : "免费版";
         dom.securityStatus.textContent =
           "当前设备已启用私人密钥。建议使用 8 位以上、未在其他地方使用的密钥。";
         openLayer(dom.securityDialog, "security");
@@ -7269,8 +8784,13 @@
 
       function applyMutedState() {
         dom.backgroundMusic.muted = Boolean(state.settings.muted);
-        if (state.settings.muted) {
+        if (
+          state.settings.muted ||
+          state.settings.backgroundMusicEnabled === false
+        ) {
           dom.backgroundMusic.pause();
+        }
+        if (state.settings.muted) {
           if (voiceSupported()) window.speechSynthesis.cancel();
         }
       }
@@ -7278,24 +8798,29 @@
       function renderAudioDock() {
         const collapsed = state.settings.audioDockCollapsed === true;
         const muted = state.settings.muted === true;
+        const enabled = state.settings.backgroundMusicEnabled !== false;
         dom.audioRevealButton.hidden = !collapsed;
         dom.audioPanel.hidden = collapsed;
         dom.audioRevealButton.setAttribute("aria-expanded", String(!collapsed));
-        dom.audioRevealButton.textContent = muted ? "静" : "♪";
+        dom.audioRevealButton.textContent = !enabled ? "关" : muted ? "静" : "♪";
         dom.audioRevealButton.setAttribute(
           "aria-label",
-          `展开音乐控制${muted ? "，当前已静音" : ""}`
+          `展开音乐控制${
+            !enabled ? "，背景音乐已关闭" : muted ? "，当前已静音" : ""
+          }`
         );
         dom.muteToggle.textContent = muted ? "取消静音" : "静音";
         dom.muteToggle.setAttribute("aria-pressed", String(muted));
-        dom.musicToggle.disabled = muted;
+        dom.musicToggle.disabled = muted || !enabled;
         dom.musicToggle.setAttribute(
           "aria-pressed",
           String(!dom.backgroundMusic.paused)
         );
-        dom.musicToggle.textContent = dom.backgroundMusic.paused
-          ? "播放音乐"
-          : "暂停音乐";
+        dom.musicToggle.textContent = !enabled
+          ? "音乐已关闭"
+          : dom.backgroundMusic.paused
+            ? "播放音乐"
+            : "暂停音乐";
       }
 
       function setAudioDockCollapsed(collapsed) {
@@ -7318,6 +8843,10 @@
           showToast("当前已静音，请先取消静音。");
           return;
         }
+        if (state.settings.backgroundMusicEnabled === false) {
+          showToast("背景音乐已在隐私与设置中关闭。");
+          return;
+        }
         if (!dom.backgroundMusic.paused) {
           dom.backgroundMusic.pause();
           renderAudioDock();
@@ -7328,7 +8857,10 @@
           await dom.backgroundMusic.play();
         } catch (error) {
           console.warn("背景音乐播放失败：", error);
-          showToast("背景音乐无法播放，请确认 bgm.mp3 可访问。", 3400);
+          showToast(
+            "背景音乐无法播放，请确认 /assets/bgm/bgm.mp3 可访问。",
+            3400
+          );
         }
         renderAudioDock();
       }
@@ -7491,9 +9023,15 @@
           months,
           annual,
           dailyGrid: normalizeDailyGrid(dailyGrid),
+          timeCapsules: normalizeTimeCapsuleStore(timeCapsuleStore),
+          yearbooks: normalizeYearbookStore(yearbookSnapshots),
+          entitlement: normalizeEntitlement(entitlementState),
           settings: {
             muted: state.settings.muted,
-            audioDockCollapsed: state.settings.audioDockCollapsed
+            audioDockCollapsed: state.settings.audioDockCollapsed,
+            showDailyQuote: state.settings.showDailyQuote !== false,
+            backgroundMusicEnabled:
+              state.settings.backgroundMusicEnabled !== false
           }
         };
       }
@@ -7605,7 +9143,8 @@
           skippedTasks: 0,
           regroupedTasks: 0,
           duplicateTasks: 0,
-          dailyDays: 0
+          dailyDays: 0,
+          capsules: 0
         };
         const groups = new Map();
 
@@ -7712,10 +9251,29 @@
         report.months = documents.size;
         const importedDailyGrid = normalizeDailyGrid(payload.dailyGrid);
         report.dailyDays = Object.keys(importedDailyGrid.days).length;
-        if (!documents.size && !report.dailyDays) {
-          throw new Error("文件中没有可导入的月份数据。");
+        const importedTimeCapsules = normalizeTimeCapsuleStore(
+          payload.timeCapsules
+        );
+        report.capsules = importedTimeCapsules.capsules.length;
+        const hasAnnualData = Boolean(
+          payload.annual &&
+          typeof payload.annual === "object" &&
+          Object.keys(payload.annual).length
+        );
+        if (
+          !documents.size &&
+          !report.dailyDays &&
+          !report.capsules &&
+          !hasAnnualData
+        ) {
+          throw new Error("文件中没有可导入的本地数据。");
         }
-        return { documents, report, dailyGrid: importedDailyGrid };
+        return {
+          documents,
+          report,
+          dailyGrid: importedDailyGrid,
+          timeCapsules: importedTimeCapsules
+        };
       }
 
       function dailyGridTimestamp(day) {
@@ -7756,6 +9314,83 @@
           dailyGrid = previous;
           throw error;
         }
+      }
+
+      function mergeImportedTimeCapsules(importedStore) {
+        const normalized = normalizeTimeCapsuleStore(importedStore);
+        const byId = new Map(
+          timeCapsuleStore.capsules.map((capsule) => [capsule.id, capsule])
+        );
+        let added = 0;
+        let updated = 0;
+        normalized.capsules.forEach((capsule) => {
+          const existing = byId.get(capsule.id);
+          if (!existing) {
+            byId.set(capsule.id, capsule);
+            added += 1;
+          } else if (capsule.updatedAt > existing.updatedAt) {
+            byId.set(capsule.id, capsule);
+            updated += 1;
+          }
+        });
+        timeCapsuleStore = normalizeTimeCapsuleStore({
+          version: 1,
+          capsules: [...byId.values()]
+        });
+        if (added || updated) saveTimeCapsules();
+        syncTimeCapsules();
+        return { added, updated };
+      }
+
+      function replaceAllImportedTimeCapsules(importedStore) {
+        const previous = normalizeTimeCapsuleStore(timeCapsuleStore);
+        timeCapsuleStore = normalizeTimeCapsuleStore(importedStore);
+        try {
+          saveTimeCapsules();
+          syncTimeCapsules();
+        } catch (error) {
+          timeCapsuleStore = previous;
+          throw error;
+        }
+      }
+
+      function importedYearbookBooks(rawStore) {
+        return normalizeYearbookStore(rawStore).books;
+      }
+
+      function mergeImportedYearbooks(rawStore) {
+        const imported = importedYearbookBooks(rawStore);
+        let added = 0;
+        Object.entries(imported).forEach(([year, book]) => {
+          if (!yearbookSnapshots.books[year]) {
+            yearbookSnapshots.books[year] = book;
+            added += 1;
+          }
+        });
+        if (added) saveYearbookSnapshots();
+        return added;
+      }
+
+      function replaceAllImportedYearbooks(rawStore) {
+        const previous = normalizeYearbookStore(yearbookSnapshots);
+        yearbookSnapshots = normalizeYearbookStore(rawStore);
+        try {
+          saveYearbookSnapshots();
+        } catch (error) {
+          yearbookSnapshots = previous;
+          throw error;
+        }
+      }
+
+      function normalizeImportedSettings(rawSettings) {
+        if (!rawSettings || typeof rawSettings !== "object") return null;
+        return {
+          muted: rawSettings.muted === true,
+          audioDockCollapsed: rawSettings.audioDockCollapsed !== false,
+          showDailyQuote: rawSettings.showDailyQuote !== false,
+          backgroundMusicEnabled:
+            rawSettings.backgroundMusicEnabled !== false
+        };
       }
 
       function mergeImportedDocuments(documents) {
@@ -7880,9 +9515,14 @@
           const {
             documents,
             report,
-            dailyGrid: importedDailyGrid
+            dailyGrid: importedDailyGrid,
+            timeCapsules: importedTimeCapsules
           } = normalizeImportedBackup(payload);
           const annualDocuments = normalizeAnnualBackup(payload.annual);
+          const importedSettings = normalizeImportedSettings(payload.settings);
+          const importedEntitlement = payload.entitlement
+            ? normalizeEntitlement(payload.entitlement)
+            : null;
           const modeElement = document.getElementById("importMode");
           const mode = modeElement ? modeElement.value : "merge";
           const summary = `检测到 ${report.months} 个月、${report.tasks} 条任务` +
@@ -7890,12 +9530,13 @@
               ? `、${annualDocuments.size} 个年度计划`
               : "") +
             (report.dailyDays ? `、${report.dailyDays} 个每日格子` : "") +
+            (report.capsules ? `、${report.capsules} 个时间胶囊` : "") +
             (report.skippedTasks ? `，跳过 ${report.skippedTasks} 条无效任务` : "") +
             (report.regroupedTasks ? `，按日期重分组 ${report.regroupedTasks} 条` : "");
 
           if (mode === "replace") {
             if (!window.confirm(
-              `${summary}。将替换当前全部本地任务数据，是否继续？`
+              `${summary}。将替换当前全部本地数据，是否继续？`
             )) {
               return;
             }
@@ -7907,6 +9548,8 @@
             replaceAllImportedDocuments(documents);
             replaceAllImportedAnnualDocuments(annualDocuments);
             replaceAllImportedDailyGrid(importedDailyGrid);
+            replaceAllImportedTimeCapsules(importedTimeCapsules);
+            replaceAllImportedYearbooks(payload.yearbooks || {});
             showToast("导入完成，已替换现有数据。", 3200);
           } else {
             if (!window.confirm(
@@ -7917,18 +9560,44 @@
             const result = mergeImportedDocuments(documents);
             mergeImportedAnnualDocuments(annualDocuments);
             const dailyResult = mergeImportedDailyGrid(importedDailyGrid);
+            const capsuleResult = mergeImportedTimeCapsules(
+              importedTimeCapsules
+            );
+            mergeImportedYearbooks(payload.yearbooks || {});
             showToast(
               `导入完成：新增 ${result.addedTasks}，更新 ${result.updatedTasks}；` +
-                `格子新增 ${dailyResult.addedDays}，更新 ${dailyResult.updatedDays}。`,
-              3400
+                `格子新增 ${dailyResult.addedDays}，更新 ${dailyResult.updatedDays}；` +
+                `胶囊新增 ${capsuleResult.added}，更新 ${capsuleResult.updated}。`,
+              3800
             );
           }
 
+          if (importedSettings) {
+            state.settings = importedSettings;
+            saveSettings();
+            applyMutedState();
+            if (state.settings.showDailyQuote) {
+              loadQuotesIfNeeded();
+            } else {
+              quotesState.status = "idle";
+              quotesState.quotes = [];
+            }
+          }
+          if (importedEntitlement && importedEntitlement.tier === "paid") {
+            entitlementState = importedEntitlement;
+            saveEntitlement();
+          }
           ensurePhaseSettlementDrafts();
+          syncTimeCapsules();
+          rebuildCompletedYearbooks();
           renderMain();
           if (dom.dailyDialog.open) renderDaily();
           renderDrawer({ preserveScroll: false, focusEditor: false });
           if (dom.annualDialog.open) renderAnnual();
+          if (dom.capsuleDialog.open) renderTimeCapsules();
+          if (dom.yearbookDialog.open) renderYearbook();
+          renderAudioDock();
+          renderCapsuleDueBanner();
         } catch (error) {
           console.warn("导入失败：", error);
           showToast(
@@ -8002,7 +9671,7 @@
 
       function clearAllDataAndReset() {
         if (!window.confirm(
-          "确定清空全部月份、核心目标、任务、阶段小结和每日格子吗？旧版本地数据也会删除，此操作不可恢复。"
+          "确定清空全部月份、年度任务、阶段小结、每日格子、时间胶囊和年度册吗？旧版本地数据也会删除，此操作不可恢复。"
         )) {
           return;
         }
@@ -8025,7 +9694,10 @@
                 key === SETTINGS_KEY ||
                 key === LEGACY_TASK_KEY ||
                 key === LEGACY_OUTLINE_KEY ||
-                key === DAILY_GRID_KEY
+                key === DAILY_GRID_KEY ||
+                key === TIME_CAPSULES_KEY ||
+                key === YEARBOOKS_KEY ||
+                key === ENTITLEMENT_KEY
               )
             ) {
               keysToRemove.push(key);
@@ -8033,16 +9705,24 @@
           }
           keysToRemove.forEach(storageRemove);
           dailyGrid = { version: 1, days: {} };
+          timeCapsuleStore = { version: 1, capsules: [] };
+          yearbookSnapshots = { version: 1, books: {} };
+          entitlementState = normalizeEntitlement(null);
 
           state.settings = {
             muted: false,
-            audioDockCollapsed: true
+            audioDockCollapsed: true,
+            showDailyQuote: true,
+            backgroundMusicEnabled: true
           };
           applyMutedState();
+          loadQuotesIfNeeded();
           state.selectedMonth = state.todayKey.slice(0, 7);
           state.selectedYear = new Date().getFullYear();
           state.annualEditingId = null;
           state.annualAdding = false;
+          state.capsuleAdding = false;
+          state.capsuleReminderDismissed = false;
           state.drawer.month = state.selectedMonth;
           state.drawer.openPhases = new Set([
             phaseForDay(Number(state.todayKey.slice(8, 10)))
@@ -8188,13 +9868,17 @@
         dom.dailyBody.textContent = "";
         dom.drawerBody.textContent = "";
         dom.annualBody.textContent = "";
+        dom.capsuleBody.textContent = "";
+        dom.yearbookBody.textContent = "";
         dom.onboardingBody.textContent = "";
+        dom.capsuleDueBanner.hidden = true;
         dom.dailyListChrome.hidden = false;
         dom.todayCount.textContent = "0/0";
         dom.tomorrowCount.textContent = "0/0";
         dom.stageCount.textContent = "0/0";
         state.dailyEditing = null;
         state.dailyDetailId = "";
+        state.capsuleAdding = false;
       }
 
       function lockWorkspace(message = "", options = {}) {
@@ -8243,11 +9927,18 @@
         if (!appStarted) {
           startApp();
         } else {
+          state.capsuleReminderDismissed = false;
+          loadEntitlement();
           applyMutedState();
           if (isOnboardingDone() || hasUserContentData()) {
             ensurePhaseSettlementDrafts();
           }
+          loadTimeCapsules();
+          syncTimeCapsules();
+          loadYearbookSnapshots();
+          ensureCompletedYearbooks();
           renderAll();
+          sendDueCapsuleNotifications();
           maybeShowOnboarding();
         }
       }
@@ -8256,13 +9947,20 @@
         if (appStarted) return;
         appStarted = true;
         state.settings = loadSettings();
+        loadEntitlement();
         loadDailyGrid();
+        loadTimeCapsules();
+        loadYearbookSnapshots();
         const migrationReport = ensureStorage();
         if (isOnboardingDone() || hasUserContentData()) {
           ensurePhaseSettlementDrafts();
         }
+        syncTimeCapsules();
+        ensureCompletedYearbooks();
+        loadQuotesIfNeeded();
         applyMutedState();
         renderAll();
+        sendDueCapsuleNotifications();
         updateViewportMetrics();
         maybeShowOnboarding();
 
@@ -8303,12 +10001,18 @@
               if (isOnboardingDone() || hasUserContentData()) {
                 ensurePhaseSettlementDrafts();
               }
+              syncTimeCapsules();
+              ensureCompletedYearbooks();
               renderMain();
               if (dom.dailyDialog.open) renderDaily();
               if (dom.drawerDialog.open) {
                 renderDrawer({ preserveScroll: true, focusEditor: false });
               }
               if (dom.annualDialog.open) renderAnnual();
+              if (dom.capsuleDialog.open) renderTimeCapsules();
+              if (dom.yearbookDialog.open) renderYearbook();
+              renderCapsuleDueBanner();
+              sendDueCapsuleNotifications();
             }
           }
           checkReminders();
@@ -8351,6 +10055,11 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
         dom.annualTasksButton.addEventListener("click", openAnnualDialog);
+        dom.timeCapsulesButton.addEventListener(
+          "click",
+          openTimeCapsulesDialog
+        );
+        dom.yearbookButton.addEventListener("click", openYearbookDialog);
         dom.securityOpenButton.addEventListener("click", openSecurityDialog);
         dom.todayEntry.addEventListener("click", () => openDailyPanel("today"));
         dom.tomorrowEntry.addEventListener("click", () => {
@@ -8358,6 +10067,14 @@
         });
         dom.totalTasksButton.addEventListener("click", openDrawer);
         dom.updateNowButton.addEventListener("click", requestServiceWorkerUpdate);
+        dom.capsuleDueOpenButton.addEventListener(
+          "click",
+          openTimeCapsulesDialog
+        );
+        dom.capsuleDueDismissButton.addEventListener("click", () => {
+          state.capsuleReminderDismissed = true;
+          renderCapsuleDueBanner();
+        });
       }
 
       function bindLayerEvents() {
@@ -8370,6 +10087,8 @@
           dom.dailyDialog,
           dom.drawerDialog,
           dom.annualDialog,
+          dom.capsuleDialog,
+          dom.yearbookDialog,
           dom.securityDialog,
           dom.onboardingDialog
         ].forEach((dialog) => {
@@ -8724,6 +10443,114 @@
         });
       }
 
+      function bindCapsuleEvents() {
+        dom.capsuleBody.addEventListener("click", (event) => {
+          const actionElement = event.target.closest("[data-action]");
+          if (!actionElement) return;
+          const action = actionElement.dataset.action;
+          if (action === "new-capsule") {
+            if (!state.capsuleAdding && layerHasDirtyForm()) return;
+            state.capsuleAdding = true;
+            renderTimeCapsules();
+            window.requestAnimationFrame(() => {
+              const input = document.getElementById("capsuleTitleInput");
+              if (input) input.focus();
+            });
+            return;
+          }
+          if (action === "cancel-capsule") {
+            if (!confirmDiscardEditor()) return;
+            state.capsuleAdding = false;
+            renderTimeCapsules();
+            return;
+          }
+          if (action === "request-capsule-notification") {
+            requestCapsuleNotificationPermission();
+          }
+        });
+
+        dom.capsuleBody.addEventListener("submit", (event) => {
+          const form = event.target.closest("[data-capsule-form]");
+          if (!form) return;
+          event.preventDefault();
+          const errorElement = form.querySelector("[data-capsule-error]");
+          if (errorElement) errorElement.textContent = "";
+          try {
+            const capsule = createTimeCapsule({
+              title: form.querySelector('[name="title"]').value,
+              content: form.querySelector('[name="content"]').value,
+              termYears: Number(
+                form.querySelector('[name="termYears"]').value
+              )
+            });
+            form.dataset.dirty = "false";
+            state.capsuleAdding = false;
+            renderTimeCapsules();
+            renderAll();
+            showToast(
+              `时间胶囊已封存，将于 ${formatDate(capsule.dueDate, false)} 到期。`,
+              3400
+            );
+          } catch (error) {
+            const message = error && error.message
+              ? error.message
+              : "时间胶囊保存失败。";
+            if (errorElement) errorElement.textContent = message;
+            showToast(message, 3800);
+          }
+        });
+      }
+
+      function bindYearbookEvents() {
+        dom.yearbookBody.addEventListener("click", async (event) => {
+          const actionElement = event.target.closest("[data-action]");
+          if (!actionElement) return;
+          const action = actionElement.dataset.action;
+          if (
+            action === "previous-yearbook-year" ||
+            action === "next-yearbook-year"
+          ) {
+            const current = Number(state.yearbookYear);
+            const next = current + (
+              action === "next-yearbook-year" ? 1 : -1
+            );
+            if (next < 1900 || next > 2999) return;
+            state.yearbookYear = String(next);
+            renderYearbook();
+            return;
+          }
+          if (action === "export-yearbook-pdf") {
+            actionElement.disabled = true;
+            try {
+              await exportYearbookPdf(state.yearbookYear);
+            } catch (error) {
+              console.warn("PDF 年度册导出失败：", error);
+              showToast(
+                error.message || "PDF 年度册导出失败，请重试。",
+                3800
+              );
+            } finally {
+              actionElement.disabled = false;
+            }
+            return;
+          }
+          if (action === "export-yearbook-png") {
+            actionElement.disabled = true;
+            try {
+              await exportYearbookPng(state.yearbookYear);
+            } catch (error) {
+              console.warn("长图年度册导出失败：", error);
+              showToast(
+                error.message || "长图年度册导出失败，请重试。",
+                3800
+              );
+            } finally {
+              actionElement.disabled = false;
+            }
+          }
+        });
+      }
+
       function bindAnnualEvents() {
         dom.annualBody.addEventListener("click", (event) => {
           const actionElement = event.target.closest("[data-action]");
@@ -8944,10 +10771,20 @@
             securityState.autoLockMinutes = 15;
           }
           try {
+            const previousQuoteSetting = state.settings.showDailyQuote;
             saveSecurityState();
             state.settings.showDailyQuote =
               dom.showDailyQuoteInput.checked !== false;
+            state.settings.backgroundMusicEnabled =
+              dom.backgroundMusicEnabledInput.checked !== false;
             saveSettings();
+            applyMutedState();
+            if (state.settings.showDailyQuote) {
+              if (previousQuoteSetting === false) loadQuotesIfNeeded();
+            } else {
+              quotesState.status = "idle";
+              quotesState.quotes = [];
+            }
             renderAll();
             lastActivityAt = Date.now();
             dom.currentPasswordInput.value = "";
@@ -9147,6 +10984,9 @@
             event.key !== INDEX_KEY &&
             event.key !== SETTINGS_KEY &&
             event.key !== DAILY_GRID_KEY &&
+            event.key !== TIME_CAPSULES_KEY &&
+            event.key !== YEARBOOKS_KEY &&
+            event.key !== ENTITLEMENT_KEY &&
             !event.key.startsWith(MONTH_PREFIX) &&
             !event.key.startsWith(ANNUAL_PREFIX)
           ) {
@@ -9154,9 +10994,23 @@
           }
           if (activeLayer && layerHasDirtyForm()) return;
           if (event.key === DAILY_GRID_KEY) loadDailyGrid();
+          if (event.key === TIME_CAPSULES_KEY) {
+            loadTimeCapsules();
+            syncTimeCapsules();
+            ensureCompletedYearbooks();
+          }
+          if (event.key === YEARBOOKS_KEY) loadYearbookSnapshots();
+          if (event.key === ENTITLEMENT_KEY) loadEntitlement();
           if (event.key === SETTINGS_KEY) {
+            const wasShowingQuote = state.settings.showDailyQuote !== false;
             state.settings = loadSettings();
             applyMutedState();
+            if (state.settings.showDailyQuote) {
+              if (!wasShowingQuote) loadQuotesIfNeeded();
+            } else {
+              quotesState.status = "idle";
+              quotesState.quotes = [];
+            }
           }
           renderMain();
           if (dom.dailyDialog.open) renderDaily();
@@ -9164,6 +11018,10 @@
             renderDrawer({ preserveScroll: true, focusEditor: false });
           }
           if (dom.annualDialog.open) renderAnnual();
+          if (dom.capsuleDialog.open) renderTimeCapsules();
+          if (dom.yearbookDialog.open) renderYearbook();
+          renderAudioDock();
+          renderCapsuleDueBanner();
         });
 
         document.addEventListener("visibilitychange", () => {
@@ -9181,6 +11039,14 @@
               renderMain();
               if (dom.dailyDialog.open) renderDaily();
             }
+            const capsuleChanged = syncTimeCapsules();
+            const yearbookGenerated = ensureCompletedYearbooks();
+            if (capsuleChanged || yearbookGenerated) {
+              renderAll();
+            } else {
+              renderCapsuleDueBanner();
+            }
+            sendDueCapsuleNotifications();
             updateViewportMetrics();
             checkReminders();
           }
@@ -9244,6 +11110,8 @@
       bindDailyEvents();
       bindDrawerEvents();
       bindAnnualEvents();
+      bindCapsuleEvents();
+      bindYearbookEvents();
       bindSecurityEvents();
       bindOnboardingEvents();
       bindTaskForms();
