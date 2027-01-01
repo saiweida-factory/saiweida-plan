@@ -1,4 +1,4 @@
-const CACHE_NAME = "saiweda-life-editor-v1.0.4-t2";
+const CACHE_NAME = "saiweda-life-editor-v1.0.4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const APP_SHELL = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/icon.svg",
-  "./assets/bgm/bgm.mp3"
+  "./assets/bgm/bgm.mp3",
+  "./src/version.js",
+  "./trust.html"
 ];
 
 self.addEventListener("install", (event) => {

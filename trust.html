@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0B07">
+  <meta name="app-version" content="v1.0.4">
+  <title>信任承诺｜人生编辑器</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #0e0b07;
+      --paper: #1c160d;
+      --ink: #fff7e6;
+      --muted: #c9b48a;
+      --gold: #f6d47a;
+      --line: rgba(246, 212, 122, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(246, 212, 122, 0.13),
+          transparent 28%),
+        var(--canvas);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.75;
+    }
+
+    main {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    header {
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      line-height: 1.12;
+    }
+
+    .lead {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 16px;
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 8px 0 0;
+    }
+
+    .commitments {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .commitments li {
+      padding: 14px;
+      background: #100d08;
+      border: 1px solid rgba(246, 212, 122, 0.15);
+      border-radius: 14px;
+    }
+
+    .commitments strong {
+      color: #fff2ce;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 44px;
+      margin-top: 18px;
+      padding: 0 16px;
+      align-items: center;
+      color: #1a1207;
+      background: linear-gradient(135deg, #ffe6a1, #c9963a);
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 24px 14px 52px;
+      }
+
+      section {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">TRUST / PRICING / TERMS</p>
+      <h1>信任承诺</h1>
+      <p class="lead">以下四句同时作为定价说明与条款摘要，固定展示。</p>
+    </header>
+
+    <section id="pricing" aria-labelledby="pricingTitle">
+      <h2 id="pricingTitle">定价页：永久买断承诺</h2>
+      <ol class="commitments">
+        <li><strong>永久买断</strong>：一次取得，永久使用，不按年续费。</li>
+        <li><strong>14天无理由退款</strong>：自取得完整版起 14 天内，可提出无理由退款。</li>
+        <li><strong>停服可读</strong>：即使未来停止在线服务，已保存在本机的数据仍可离线打开。</li>
+        <li><strong>随时导出</strong>：全部本地数据可随时导出为通用 JSON 文件，不依赖线上账号。</li>
+      </ol>
+      <p class="note">
+        定价说明：完整版采用一次性永久买断方式；具体价格与开放时间以正式发布时的公示为准。
+        备案通过前，本页仅展示承诺与边界，不提供站内交易入口。
+      </p>
+    </section>
+
+    <section id="terms" aria-labelledby="termsTitle">
+      <h2 id="termsTitle">条款页：无锁屏与本地优先</h2>
+      <p>
+        默认打开本机工作区，不设置前置锁屏步骤。你可以按需自行开启本机访问验证；
+        无论是否开启，数据都保存在当前设备，并可离线读取或导出。
+      </p>
+    </section>
+
+    <section id="expiry" aria-labelledby="expiryTitle">
+      <h2 id="expiryTitle">到期必达边界</h2>
+      <p>
+        时间胶囊按本机日期计算，到期后只要打开本机页面即可读到正文。
+        页面未运行时，不承诺后台定时唤醒、跨设备送达或云端同步。
+      </p>
+    </section>
+
+    <a href="./index.html">返回人生编辑器</a>
+  </main>
+</body>
+</html>
